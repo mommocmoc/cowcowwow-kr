@@ -1,0 +1,423 @@
+/* ---------------------------------------------------------------------------
+   Portfolio — minimal, media-first.
+   --------------------------------------------------------------------------- */
+
+:root {
+  --bg: #0d0d0f;
+  --bg-soft: #16161a;
+  --fg: #f2f2f0;
+  --fg-dim: #9a9a9f;
+  --line: #2a2a30;
+  --accent: #f5f5f5;
+  --maxw: 1200px;
+  --detailw: 880px;
+  --gap: clamp(1rem, 3vw, 2.5rem);
+  --radius: 4px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+img, video { display: block; max-width: 100%; }
+
+/* --- Header / footer ------------------------------------------------------- */
+.site-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4vw, 3rem) var(--gap) 1rem;
+}
+
+.logo {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  font-size: 1.15rem;
+}
+
+.tagline, .back { color: var(--fg-dim); font-size: 0.9rem; }
+.back { text-decoration: none; }
+.back:hover { color: var(--fg); }
+
+/* Main page: name (largest), role + belief as quiet lines beneath. */
+.home-header {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+  margin-bottom: 1.5rem;
+}
+.home-header .logo { font-size: 1.25rem; }   /* name is the largest thing */
+.home-header .role {
+  margin: 0.3rem 0 0;
+  color: var(--fg-dim);
+  font-size: 0.9rem;
+}
+.home-header .belief {                        /* whisper: matches the role tone */
+  margin: 0.1rem 0 0;
+  color: var(--fg-dim);
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem 1.5rem;
+  max-width: var(--maxw);
+  margin: 4rem auto 0;
+  padding: 2rem var(--gap);
+  border-top: 1px solid var(--line);
+  color: var(--fg-dim);
+  font-size: 0.85rem;
+}
+.site-footer p { margin: 0; }
+.belief-foot { color: var(--fg-dim); } /* same whisper tone as the copyright */
+
+/* --- Grid (main page) ------------------------------------------------------ */
+.grid {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 1rem var(--gap) 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--gap);
+}
+
+.card {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--bg-soft);
+  transition: opacity 0.35s ease;
+}
+
+/* Spotlight: hovering the grid dims the rest so focus follows the pointer. */
+.grid:hover .card { opacity: 0.5; }
+.grid:hover .card:hover { opacity: 1; }
+
+.card-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background-color: #000;
+  overflow: hidden;            /* imagery scales inside this fixed frame */
+}
+
+.card-poster,
+.card-media video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* Slow cinematic push-in on hover. */
+  transition: transform 0.6s cubic-bezier(0.2, 0.6, 0.2, 1);
+}
+
+.card-poster {
+  background-size: cover;
+  background-position: center;
+}
+
+.card-media video {
+  object-fit: cover;
+  opacity: 0;                  /* hidden until this card is playing */
+  transition: transform 0.6s cubic-bezier(0.2, 0.6, 0.2, 1), opacity 0.45s ease;
+}
+
+.card-media.is-playing video { opacity: 1; }
+
+.card:hover .card-poster,
+.card:hover video { transform: scale(1.05); }
+
+/* Subtle "this moves" affordance — fades out once the video takes over. */
+.play-badge {
+  position: absolute;
+  bottom: 0.7rem;
+  right: 0.7rem;
+  width: 2rem;
+  height: 2rem;
+  display: grid;
+  place-items: center;
+  font-size: 0.7rem;
+  color: var(--fg);
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(4px);
+  border-radius: 999px;
+  opacity: 0.85;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.card-media.is-playing .play-badge { opacity: 0; }
+
+.card-meta { padding: 1rem 1.15rem 1.35rem; }
+
+.card-year { color: var(--fg-dim); font-size: 0.8rem; letter-spacing: 0.05em; }
+
+.card-title {
+  margin: 0.15rem 0 0.35rem;
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+/* Quiet "this opens" cue — no bouncing box needed. */
+.card-title::after {
+  content: "\2197"; /* ↗ */
+  font-size: 0.8em;
+  color: var(--fg-dim);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.card:hover .card-title::after { opacity: 1; transform: none; }
+
+.card-summary { margin: 0; color: var(--fg-dim); font-size: 0.95rem; }
+
+/* --- Detail page ----------------------------------------------------------- */
+.detail {
+  max-width: var(--detailw);
+  margin: 0 auto;
+  padding: 1rem var(--gap) 0;
+}
+
+.detail-media {
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #000;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 2rem;
+}
+
+.detail-media { position: relative; }
+.detail-media video { width: 100%; height: 100%; object-fit: cover; }
+
+.sound-toggle {
+  position: absolute;
+  bottom: 1rem;
+  right: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.85rem;
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--fg);
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+}
+.sound-toggle:hover { background: rgba(0, 0, 0, 0.7); border-color: var(--fg); }
+.sound-toggle:active { transform: scale(0.96); }
+.sound-toggle .sound-icon { font-size: 1rem; line-height: 1; }
+
+.detail-head { margin-bottom: 2.5rem; }
+
+.detail-year { color: var(--fg-dim); font-size: 0.85rem; letter-spacing: 0.05em; }
+
+.detail-title {
+  margin: 0.25rem 0 0.5rem;
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.detail-role { color: var(--fg-dim); margin: 0 0 0.75rem; }
+.detail-summary { font-size: 1.15rem; margin: 0 0 1.25rem; }
+
+.detail-links { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.detail-links a {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.35rem 0.95rem;
+  font-size: 0.85rem;
+  text-decoration: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+.detail-links a:hover { border-color: var(--fg); background: var(--bg-soft); }
+
+.detail-body .block { margin-bottom: 2.25rem; }
+.detail-body h2 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--fg-dim);
+  margin: 0 0 0.75rem;
+}
+.detail-body p { margin: 0 0 1rem; }
+.detail-body ul { margin: 0; padding-left: 1.2rem; }
+.detail-body li { margin-bottom: 0.4rem; }
+
+.detail-nav {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 1rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1.5rem;
+  margin-top: 1rem;
+}
+.detail-nav a { color: var(--fg-dim); text-decoration: none; font-size: 0.95rem; }
+.detail-nav a:hover { color: var(--fg); }
+.detail-nav .nav-side:last-child { text-align: right; }
+
+.detail-nav .nav-home {
+  justify-self: center;
+  color: var(--fg);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.4rem 1.1rem;
+  transition: border-color 0.2s, background 0.2s;
+}
+.detail-nav .nav-home:hover { border-color: var(--fg); background: var(--bg-soft); }
+
+/* --- Back-to-top ----------------------------------------------------------- */
+.to-top {
+  position: fixed;
+  /* Hug the content column on wide screens; fall back to the edge on mobile. */
+  right: max(1.25rem, calc((100vw - var(--detailw)) / 2 + 1rem));
+  bottom: max(1.25rem, env(safe-area-inset-bottom, 1.25rem));
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  font-size: 1.15rem;
+  color: var(--fg);
+  background: rgba(22, 22, 26, 0.85);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+  z-index: 50;
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease, background 0.2s, border-color 0.2s;
+}
+.to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+.to-top:hover { background: var(--bg-soft); border-color: var(--fg); }
+
+.notfound { text-align: center; padding: 4rem 0; }
+.notfound a { color: var(--fg-dim); }
+
+/* The dot "dial" indicator only exists on the mobile feed. */
+.feed-dots { display: none; }
+
+/* --- Mobile: full-screen vertical snap "dial" feed ------------------------- */
+@media (max-width: 700px) {
+  html { scroll-snap-type: y mandatory; }
+
+  /* Only the main feed header floats over the first panel. */
+  .home-header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 10;
+    padding: 1.1rem var(--gap);
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent);
+    pointer-events: none;
+  }
+  .home-header .logo { pointer-events: auto; }
+  .home-header .role { display: none; }
+  .home-header .belief { font-size: 0.8rem; margin-top: 0.2rem; }
+
+  .grid {
+    display: block;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Each project = one full-viewport panel that snaps into place. */
+  .card {
+    position: relative;
+    height: 100vh;       /* fallback */
+    height: 100svh;      /* avoids the mobile address-bar jump */
+    border-radius: 0;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+  }
+
+  .card-media {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+    height: 100%;
+  }
+
+  /* Meta sits over the video on a bottom scrim. */
+  .card-meta {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 2rem var(--gap) calc(2.5rem + env(safe-area-inset-bottom, 0px));
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+  }
+  .card-title { font-size: 1.6rem; }
+  .card-title::after { display: none; }   /* tap-to-open is implicit here */
+  .card-summary { font-size: 1rem; }
+
+  .play-badge { display: none; }
+  .home-footer { display: none; }         /* feed ends on the last project */
+
+  /* The dial: vertical position track on the right edge. */
+  .feed-dots {
+    position: fixed;
+    right: 0.7rem;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+  }
+  .feed-dot {
+    width: 6px;
+    height: 6px;
+    padding: 0;
+    border: none;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.4);
+    cursor: pointer;
+    transition: height 0.3s ease, background 0.3s ease;
+  }
+  .feed-dot.active {
+    height: 20px;
+    background: #fff;
+  }
+}
+
+/* --- Motion preference ----------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .card,
+  .card-poster,
+  .card-media video,
+  .card-title::after { transition: none; }
+  .card:hover .card-poster,
+  .card:hover video { transform: none; }
+}

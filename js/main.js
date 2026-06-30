@@ -1,0 +1,165 @@
+// Main page: render the project grid with "motion on intent".
+//   Desktop (hover-capable): poster by default; the hovered card plays.
+//   Touch (no hover): only the card nearest the viewport center plays.
+//   Reduced motion: poster only, with native controls.
+
+(function () {
+  const grid = document.getElementById("grid");
+  const yearEl = document.getElementById("year");
+  if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  // --- Build the cards -------------------------------------------------------
+  const items = PROJECTS.map((p) => {
+    const card = document.createElement("a");
+    card.className = "card";
+    card.href = `project.html?id=${encodeURIComponent(p.id)}`;
+    card.setAttribute("aria-label", `${p.title} (${p.year})`);
+
+    const media = document.createElement("div");
+    media.className = "card-media";
+
+    const poster = document.createElement("div");
+    poster.className = "card-poster"; // always visible underneath; scales on hover
+    if (p.poster) poster.style.backgroundImage = `url("${p.poster}")`;
+
+    const video = document.createElement("video");
+    video.muted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.preload = "none";
+    video.setAttribute("muted", "");
+    if (p.video) video.dataset.src = p.video; // load on demand
+
+    const badge = document.createElement("span");
+    badge.className = "play-badge";
+    badge.setAttribute("aria-hidden", "true");
+    badge.textContent = "▶";
+
+    media.append(poster, video, badge);
+
+    const meta = document.createElement("div");
+    meta.className = "card-meta";
+    meta.innerHTML = `
+      <span class="card-year">${p.year}</span>
+      <h2 class="card-title">${escapeHtml(p.title)}</h2>
+      <p class="card-summary">${escapeHtml(p.summary || "")}</p>
+    `;
+
+    card.append(media, meta);
+    grid.appendChild(card);
+    return { card, media, video };
+  });
+
+  // --- Reduced motion: don't move anything ----------------------------------
+  if (reduceMotion) {
+    items.forEach(({ video }) => {
+      if (video.dataset.src && !video.src) video.src = video.dataset.src;
+      video.controls = true;
+    });
+    return;
+  }
+
+  function play(video, media) {
+    if (video.dataset.src && !video.src) video.src = video.dataset.src;
+    const r = video.play();
+    if (r && r.catch) r.catch(() => {});
+    media.classList.add("is-playing");
+  }
+  function stop(video, media) {
+    video.pause();
+    video.currentTime = 0; // reveal the poster again
+    media.classList.remove("is-playing");
+  }
+
+  // --- Desktop: hover to play -----------------------------------------------
+  if (canHover) {
+    items.forEach(({ card, media, video }) => {
+      card.addEventListener("mouseenter", () => play(video, media));
+      card.addEventListener("mouseleave", () => stop(video, media));
+      card.addEventListener("focus", () => play(video, media)); // keyboard nav
+      card.addEventListener("blur", () => stop(video, media));
+    });
+    return;
+  }
+
+  // --- Touch: full-screen snap "dial" — the centered project plays ----------
+  let current = null;
+  const visible = new Set();
+
+  // Vertical dot indicator: shows position in the dial; tap a dot to jump.
+  const dots = document.createElement("nav");
+  dots.className = "feed-dots";
+  dots.setAttribute("aria-label", "Projects");
+  const dotEls = items.map(({ card }, i) => {
+    const d = document.createElement("button");
+    d.type = "button";
+    d.className = "feed-dot";
+    d.setAttribute("aria-label", `Go to project ${i + 1}`);
+    d.addEventListener("click", () =>
+      card.scrollIntoView({ behavior: "smooth", block: "start" })
+    );
+    dots.appendChild(d);
+    return d;
+  });
+  document.body.appendChild(dots);
+
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) visible.add(e.target);
+        else visible.delete(e.target);
+      });
+      schedule();
+    },
+    { threshold: [0, 0.25, 0.5, 0.75, 1] }
+  );
+  items.forEach(({ card }) => io.observe(card));
+
+  let ticking = false;
+  function schedule() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(pickCentered);
+  }
+
+  function pickCentered() {
+    ticking = false;
+    const center = window.innerHeight / 2;
+    let best = null;
+    let bestDist = Infinity;
+
+    visible.forEach((card) => {
+      const r = card.getBoundingClientRect();
+      const dist = Math.abs(r.top + r.height / 2 - center);
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = card;
+      }
+    });
+
+    if (best === current) return;
+    if (current) {
+      const prev = items.find((i) => i.card === current);
+      if (prev) stop(prev.video, prev.media);
+    }
+    current = best;
+    const idx = items.findIndex((i) => i.card === current);
+    dotEls.forEach((d, k) => d.classList.toggle("active", k === idx));
+    if (current) {
+      const next = items.find((i) => i.card === current);
+      if (next) play(next.video, next.media);
+    }
+  }
+
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule, { passive: true });
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, (c) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+    }[c]));
+  }
+})();

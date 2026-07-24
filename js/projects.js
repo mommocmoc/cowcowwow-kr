@@ -62,6 +62,71 @@ const PROJECTS = [
     links: [],
   },
   {
+    id: "forrest-2018",
+    year: 2018,
+    title: "ForRest",
+    summary: "A querencia in a box — a smart rest device that nudges desk workers to breathe, with light and scent instead of another buzzing alarm.",
+    poster: "media/2018-forrest.jpg",
+    video: "media/2018-forrest.mp4",
+    role: "Creative Technologist · Product Designer & Hardware/IoT Builder (final-semester capstone)",
+    background: [
+      "I wanted to communicate with a machine. Not the AI kind of story — I mean the Internet of Things. In 2018, before AI ate the room, IoT was the hot keyword, and making a thing that talks to the internet and talks back to you just felt cool.",
+      "It was my final semester, and querencia was the phrase of the year. It's a Spanish word — originally the spot in the bullring where a tired bull instinctively returns to catch its breath, and today a term for the space or ritual where you step out of stress and truly rest. I needed one badly: I was preparing for a wedding and job-hunting at the same time. So I built the rest I couldn't find.",
+      "ForRest is a rest-care device for desk workers, themed on querencia. A smart cushion measures how long you've been sitting and reports it to the main device on your desk. When you cross the time you set, the main unit quietly glows and breathes out an aroma — a cue to step away, not a nag.",
+    ],
+    sections: [
+      {
+        heading: "Design decisions",
+        list: [
+          "No annoying alarm — I didn't want another buzzer fighting for attention, so the break cue is a soft light and a puff of scent instead of sound.",
+          "Actually 'smart' — the point was that you never set a timer per rest. A pressure-sensing cushion talks to the main device, so sitting down starts the clock automatically.",
+          "One-time setup — you set your rest interval once in the app; after that the cushion and the device handle the rest between them.",
+        ],
+      },
+      {
+        heading: "How it works",
+        list: [
+          "Set your rest interval once in the app (built on Blynk).",
+          "Sit down — the cushion's pressure sensor detects you and the timer starts on its own.",
+          "When your set time passes, the desk unit lights up softly and a fan pushes aroma into the air — your signal to take a micro-break.",
+        ],
+      },
+    ],
+    gallery: [
+      {
+        video: "media/2018-forrest-mvp.mp4",
+        poster: "media/2018-forrest-mvp.jpg",
+        caption: "Early MVP — a potentiometer sets the sitting-time threshold, a button simulates sitting down, and a DC motor spins the propeller. Proving the sit → timer → break loop before anything got smart.",
+      },
+      {
+        video: "media/2018-forrest-demo.mp4",
+        poster: "media/2018-forrest-demo.jpg",
+        caption: "Live demo (prototype v2) — an IoT link test: hold the toggle button on the Pro Micro and the fan wired to the WeMos D1 spins in response over the network.",
+      },
+      {
+        video: "media/2018-forrest-circuit.mp4",
+        poster: "media/2018-forrest-circuit.jpg",
+        caption: "Final circuit — the real physical build running live, triggered from the app I made in Blynk.",
+      },
+    ],
+    stack: [
+      "Wemos D1 (ESP8266)",
+      "Pressure Sensor",
+      "BLDC Motor Fan",
+      "NeoPixel Ring",
+      "Blynk (IoT platform)",
+      "3D Printing",
+      "Product Modeling",
+    ],
+    learned: [
+      "Designed, modeled, printed, and assembled the entire product body myself — from CAD to a thing you can put on a desk.",
+      "Chose a BLDC motor fan specifically to keep the aroma diffusion quiet, so the 'rest' cue never became noise.",
+      "Wired two devices to talk over the cloud with Blynk — the cushion reporting sitting time and the main unit acting on it.",
+      "The hardest part of a 'smart' object isn't the electronics — it's deciding what it should never ask the user to do. Removing every manual timer was the real design work.",
+    ],
+    links: [],
+  },
+  {
     id: "sample-2021",
     year: 2021,
     title: "Mid-career Project",

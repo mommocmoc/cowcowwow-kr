@@ -44,6 +44,7 @@
       <div class="detail-body">
         ${section("Background", paragraphs(p.background))}
         ${customSections(p.sections)}
+        ${gallery(p.gallery)}
         ${section("Tech stack", list(p.stack))}
         ${section("What I learned", list(p.learned))}
       </div>
@@ -67,6 +68,35 @@
       icon.textContent = on ? "🔊" : "🔇";
       label.textContent = on ? "Sound on" : "Sound off";
     });
+  }
+
+  // --- Gallery: lazy-play each clip only while it's in view ------------------
+  const clips = root.querySelectorAll(".gallery-item video");
+  if (clips.length) {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) {
+      clips.forEach((v) => {
+        if (v.dataset.src && !v.src) v.src = v.dataset.src;
+        v.controls = true;
+      });
+    } else {
+      const gio = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            const v = e.target;
+            if (e.isIntersecting) {
+              if (v.dataset.src && !v.src) v.src = v.dataset.src;
+              const r = v.play();
+              if (r && r.catch) r.catch(() => {});
+            } else {
+              v.pause();
+            }
+          });
+        },
+        { threshold: 0.5 }
+      );
+      clips.forEach((v) => gio.observe(v));
+    }
   }
 
   // --- Back to top (appears after scrolling down, once scrolling pauses) ------
@@ -110,6 +140,23 @@
         section(esc(s.heading), s.list ? list(s.list) : paragraphs(s.body))
       )
       .join("");
+  }
+
+  // Optional video gallery: [{ video, poster, caption }].
+  function gallery(items) {
+    if (!items || !items.length) return "";
+    const cells = items
+      .map(
+        (g) => `
+        <figure class="gallery-item">
+          <video ${g.poster ? `poster="${attr(g.poster)}"` : ""}
+                 muted loop playsinline preload="none"
+                 ${g.video ? `data-src="${attr(g.video)}"` : ""}></video>
+          ${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ""}
+        </figure>`
+      )
+      .join("");
+    return `<section class="block"><h2>Process &amp; demo</h2><div class="gallery">${cells}</div></section>`;
   }
 
   function paragraphs(val) {

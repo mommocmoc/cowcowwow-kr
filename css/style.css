@@ -55,6 +55,29 @@ img, video { display: block; max-width: 100%; }
 .back { text-decoration: none; }
 .back:hover { color: var(--fg); }
 
+/* Top navigation (all pages) */
+.site-nav { display: flex; gap: 0.35rem; }
+.site-nav a {
+  color: var(--fg-dim);
+  font-size: 0.9rem;
+  text-decoration: none;
+  padding: 0.3rem 0.85rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+.site-nav a:hover { color: var(--fg); }
+.site-nav a[aria-current="page"] { color: var(--fg); border-color: var(--line); }
+
+/* Home header keeps its stacked layout; the first row holds logo + nav. */
+.header-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+}
+
 /* Main page: name (largest), role + belief as quiet lines beneath. */
 .home-header {
   flex-direction: column;
@@ -346,6 +369,134 @@ img, video { display: block; max-width: 100%; }
 .notfound { text-align: center; padding: 4rem 0; }
 .notfound a { color: var(--fg-dim); }
 
+/* --- Blog list -------------------------------------------------------------- */
+.blog {
+  max-width: var(--detailw);
+  margin: 0 auto;
+  padding: 1rem var(--gap) 0;
+}
+
+.page-title {
+  margin: 0 0 0.35rem;
+  font-size: clamp(1.8rem, 5vw, 2.4rem);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.page-lede { margin: 0 0 2.5rem; color: var(--fg-dim); }
+
+.post-list { list-style: none; margin: 0; padding: 0; }
+.post-empty { color: var(--fg-dim); padding: 1.5rem 0; }
+
+.post-item { border-top: 1px solid var(--line); }
+.post-item:last-child { border-bottom: 1px solid var(--line); }
+
+.post-link {
+  display: block;
+  padding: 1.5rem 0.25rem;
+  text-decoration: none;
+}
+
+.post-date {
+  display: block;
+  color: var(--fg-dim);
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+}
+
+.post-title {
+  margin: 0.15rem 0 0.35rem;
+  font-size: 1.3rem;
+  letter-spacing: -0.01em;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+}
+
+/* Same quiet "this opens" cue as the project cards. */
+.post-title::after {
+  content: "\2197"; /* ↗ */
+  font-size: 0.8em;
+  color: var(--fg-dim);
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.post-link:hover .post-title::after { opacity: 1; transform: none; }
+
+.post-summary { margin: 0; color: var(--fg-dim); font-size: 0.95rem; }
+
+.post-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.post-tags li {
+  color: var(--fg-dim);
+  font-size: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.1rem 0.6rem;
+}
+
+/* --- Blog post body (rendered Markdown) ------------------------------------- */
+.post-cover {
+  width: 100%;
+  border-radius: var(--radius);
+  margin-bottom: 2rem;
+}
+
+.post-body { font-size: 1.02rem; }
+.post-body h1, .post-body h2 {
+  margin: 2.2rem 0 0.8rem;
+  font-size: 1.4rem;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+.post-body h3, .post-body h4, .post-body h5, .post-body h6 {
+  margin: 1.8rem 0 0.6rem;
+  font-size: 1.1rem;
+}
+.post-body p { margin: 0 0 1.1rem; }
+.post-body a { text-underline-offset: 2px; }
+.post-body ul, .post-body ol { margin: 0 0 1.1rem; padding-left: 1.3rem; }
+.post-body li { margin-bottom: 0.4rem; }
+.post-body img { border-radius: var(--radius); }
+.post-body hr { border: none; border-top: 1px solid var(--line); margin: 2rem 0; }
+
+.post-body blockquote {
+  margin: 0 0 1.1rem;
+  padding: 0.2rem 0 0.2rem 1rem;
+  border-left: 2px solid var(--line);
+  color: var(--fg-dim);
+}
+.post-body blockquote p { margin: 0; }
+
+.post-body code {
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.1em 0.35em;
+  font-size: 0.88em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+.post-body pre {
+  background: var(--bg-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1rem 1.2rem;
+  margin: 0 0 1.1rem;
+  overflow-x: auto;
+}
+.post-body pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 0.85rem;
+}
+
 /* The dot "dial" indicator only exists on the mobile feed. */
 .feed-dots { display: none; }
 
@@ -365,6 +516,23 @@ img, video { display: block; max-width: 100%; }
   .home-header .logo { pointer-events: auto; }
   .home-header .role { display: none; }
   .home-header .belief { font-size: 0.8rem; margin-top: 0.2rem; }
+
+  /* Mobile nav: tappable pills floating over the feed's top scrim. */
+  .home-header .header-row { align-items: center; }
+  .home-header .site-nav { pointer-events: auto; }
+  .home-header .site-nav a {
+    color: var(--fg);
+    font-size: 0.8rem;
+    padding: 0.35rem 0.8rem;
+    background: rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(4px);
+    border-color: rgba(255, 255, 255, 0.18);
+  }
+  .home-header .site-nav a[aria-current="page"] {
+    background: rgba(255, 255, 255, 0.92);
+    border-color: transparent;
+    color: #000;
+  }
 
   .grid {
     display: block;

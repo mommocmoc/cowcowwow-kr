@@ -13,10 +13,16 @@
 
   // --- Build the cards -------------------------------------------------------
   const items = PROJECTS.map((p) => {
+    // Every user-facing field goes through t() first: it returns plain strings
+    // untouched and resolves { ko, en } pairs to the active language.
+    const title = t(p.title);
+    const summary = t(p.summary);
+
     const card = document.createElement("a");
     card.className = "card";
     card.href = `project.html?id=${encodeURIComponent(p.id)}`;
-    card.setAttribute("aria-label", `${p.title} (${p.year})`);
+    const yearText = t(p.yearLabel) || String(p.year);
+    card.setAttribute("aria-label", `${title} (${yearText})`);
 
     const media = document.createElement("div");
     media.className = "card-media";
@@ -38,14 +44,15 @@
     badge.setAttribute("aria-hidden", "true");
     badge.textContent = "▶";
 
-    media.append(poster, video, badge);
+    media.append(poster, video);
+    if (p.video) media.appendChild(badge); // no clip, nothing to play
 
     const meta = document.createElement("div");
     meta.className = "card-meta";
     meta.innerHTML = `
-      <span class="card-year">${p.year}</span>
-      <h2 class="card-title">${escapeHtml(p.title)}</h2>
-      <p class="card-summary">${escapeHtml(p.summary || "")}</p>
+      <span class="card-year">${escapeHtml(yearText)}</span>
+      <h2 class="card-title">${escapeHtml(title)}</h2>
+      <p class="card-summary">${escapeHtml(summary || "")}</p>
     `;
 
     card.append(media, meta);
@@ -92,12 +99,12 @@
   // Vertical dot indicator: shows position in the dial; tap a dot to jump.
   const dots = document.createElement("nav");
   dots.className = "feed-dots";
-  dots.setAttribute("aria-label", "Projects");
+  dots.setAttribute("aria-label", I18N.s("projects_label"));
   const dotEls = items.map(({ card }, i) => {
     const d = document.createElement("button");
     d.type = "button";
     d.className = "feed-dot";
-    d.setAttribute("aria-label", `Go to project ${i + 1}`);
+    d.setAttribute("aria-label", I18N.s("project_nth", { n: i + 1 }));
     d.addEventListener("click", () =>
       card.scrollIntoView({ behavior: "smooth", block: "start" })
     );

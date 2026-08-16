@@ -3,6 +3,7 @@ title: Hello, world
 date: 2026-07-23
 summary: A quiet corner for notes on building things.
 tags: [meta]
+lang: en
 ---
 
 The portfolio next door shows *what* I built. This blog is for everything

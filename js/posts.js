@@ -10,6 +10,10 @@
 //    summary  one line shown in the blog list — optional
 //    tags     [a, b] inline or "- item" block list — optional
 //    cover    header image path (media/xxx.jpg) — optional
+//    lang     ko | en — which language's blog list this post appears in.
+//             Omit it and the filename decides: `ko-*.md` is Korean, anything
+//             else is English. Setting it explicitly is preferred, since the
+//             filename is also the permalink slug.
 // ============================================================================
 
 const POSTS = [

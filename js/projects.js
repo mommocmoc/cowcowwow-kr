@@ -5,6 +5,8 @@
 //  Fields:
 //    id        unique slug (used in the URL: project.html?id=...)
 //    year      number — projects are grouped/sorted by this
+//    yearLabel optional string shown instead of `year` — for work that spans
+//              several years (e.g. "2017–2024"); `year` still does the sorting
 //    title     project name
 //    summary   one line shown on the card
 //    poster    image shown before the video loads (media/xxx.jpg) — optional
@@ -17,6 +19,23 @@
 //    stack     array of tech used
 //    learned   array of takeaways
 //    links     array of { label, url } — optional
+//
+//  --- Bilingual values ------------------------------------------------------
+//  Any user-facing value may be a plain string or a `{ ko, en }` pair. The
+//  pages render everything through `t()` (js/i18n.js), which resolves the pair
+//  to the active language and passes plain strings straight through — so
+//  language-neutral fields (id, year, poster, video, stack, link URLs, and
+//  project names that read the same either way) stay simple strings, and a
+//  half-translated entry still renders.
+//
+//  The pair may wrap a whole array as well as a single string, which is how
+//  the prose fields are written here — one `{ ko: [...], en: [...] }` per
+//  field rather than a pair per paragraph:
+//
+//    summary: { ko: "한 줄 요약", en: "One-line summary" },
+//    background: { ko: ["문단 1", "문단 2"], en: ["Para 1", "Para 2"] },
+//
+//  Korean is the site's default language.
 // ============================================================================
 
 const PROJECTS = [
@@ -24,24 +43,45 @@ const PROJECTS = [
     id: "vuze-2017",
     year: 2017,
     title: "VUZE",
-    summary: "A handmade gestural instrument for live performance. Let the light be a muse.",
+    summary: {
+      ko: "라이브 공연을 위해 직접 만든 제스처 악기. 빛을 뮤즈 삼아 연주하다.",
+      en: "A handmade gestural instrument for live performance. Let the light be a muse.",
+    },
     poster: "media/2017-vuze.jpg",
     video: "media/2017-VUZE Project.mp4",
-    role: "Creative Technologist · Interaction Developer & Hardware Builder (undergraduate class project)",
-    background: [
-      "In 2017, as an undergrad, I wanted to be the next Daft Punk or Disclosure. I learned to DJ and produce music, completely ready for stardom. The only problem? Nobody booked me.",
-      "Since the stage wouldn't have me, I built my own. VUZE is an interactive physical-computing system designed to give anyone — including myself — the ultimate live-performance experience, under the concept let the light be a muse.",
-      "At its core it's a real-time, contactless gestural interface that synchronizes spatial audio synthesis with physical lighting hardware. I couldn't afford commercial gear, so I handcrafted the entire interface from scratch with whatever I could find.",
-    ],
+    role: {
+      ko: "크리에이티브 테크놀로지스트 · 인터랙션 개발 및 하드웨어 제작 (학부 수업 프로젝트)",
+      en: "Creative Technologist · Interaction Developer & Hardware Builder (undergraduate class project)",
+    },
+    background: {
+      ko: [
+        "2017년 학부생 때, 다음 세대의 다프트 펑크나 디스클로저를 꿈꿨다. DJ를 배우고 곡을 쓰며 무대에 설 완벽한 준비를 마쳤지만, 불러주는 곳이 없었다.",
+        "무대가 나를 부르지 않으니 직접 만들어보기로 했다. VUZE는 '빛을 뮤즈 삼아'라는 개념 아래, 누구든 직관적이고 몰입감 넘치는 라이브 공연을 펼치도록 제작한 인터랙티브 피지컬 컴퓨팅 시스템이다.",
+        "공간 오디오 신디사이징과 조명 하드웨어를 실시간으로 동기화하는 비접촉 제스처 인터페이스가 핵심이다. 상용 장비를 살 형편이 되지 않아 손에 잡히는 재료로 인터페이스 전체를 처음부터 직접 만들었다.",
+      ],
+      en: [
+        "In 2017, as an undergrad, I wanted to be the next Daft Punk or Disclosure. I learned to DJ and produce music, completely ready for stardom. The only problem? Nobody booked me.",
+        "Since the stage wouldn't have me, I built my own. VUZE is an interactive physical-computing system designed to give anyone — including myself — the ultimate live-performance experience, under the concept let the light be a muse.",
+        "At its core it's a real-time, contactless gestural interface that synchronizes spatial audio synthesis with physical lighting hardware. I couldn't afford commercial gear, so I handcrafted the entire interface from scratch with whatever I could find.",
+      ],
+    },
     sections: [
       {
-        heading: "System architecture",
-        list: [
-          "Custom drum pads — built from leftover leather-craft materials paired with analog pressure sensors to capture tactile velocity.",
-          "Gesture capture — a non-contact motion sensor tracks 3D hand coordinates in the space above the interface.",
-          "Data mapping — a custom Max/MSP patch is the central brain, scaling raw coordinate and pressure inputs into MIDI and serial control data in real time.",
-          "Synchronized output — the processed signal drives two streams at once: live audio synthesis, and serial data to an Arduino that triggers dynamic NeoPixel lighting.",
-        ],
+        heading: { ko: "시스템 구조", en: "System architecture" },
+        list: {
+          ko: [
+            "커스텀 드럼 패드 — 가죽 공예를 하고 남은 자투리에 아날로그 압력 센서를 붙여 타격 세기를 읽어냈다.",
+            "제스처 인식 — 비접촉 모션 센서가 인터페이스 위 허공에서 손의 3D 좌표를 추적한다.",
+            "데이터 매핑 — 직접 짠 Max/MSP 패치가 중앙 두뇌 역할을 하며, 원시 좌표와 압력값을 실시간으로 MIDI와 시리얼 제어 신호로 변환한다.",
+            "동기화된 출력 — 처리된 신호가 두 갈래로 동시에 나간다. 하나는 실시간 오디오 신디사이징, 다른 하나는 아두이노로 보내는 시리얼 데이터로 네오픽셀 조명을 움직인다.",
+          ],
+          en: [
+            "Custom drum pads — built from leftover leather-craft materials paired with analog pressure sensors to capture tactile velocity.",
+            "Gesture capture — a non-contact motion sensor tracks 3D hand coordinates in the space above the interface.",
+            "Data mapping — a custom Max/MSP patch is the central brain, scaling raw coordinate and pressure inputs into MIDI and serial control data in real time.",
+            "Synchronized output — the processed signal drives two streams at once: live audio synthesis, and serial data to an Arduino that triggers dynamic NeoPixel lighting.",
+          ],
+        },
       },
     ],
     stack: [
@@ -53,60 +93,104 @@ const PROJECTS = [
       "Serial Communication",
       "MIDI",
     ],
-    learned: [
-      "Hand-soldered every NeoPixel and component into a custom housing — prototyping grit beats waiting for the perfect gear.",
-      "Diagnosed and resolved voltage-drop and power-delivery issues when driving large addressable LED arrays alongside multiple sensors.",
-      "Stabilized noisy analog data from the handmade pressure pads with software-side filtering in Max/MSP.",
-      "Being a Creative Technologist means bridging human experience with hardware and software — even one solder joint at a time. That guerrilla-prototyping mindset still drives how I build today.",
-    ],
+    learned: {
+      ko: [
+        "네오픽셀과 부품을 하나하나 직접 납땜해 커스텀 하우징에 넣었다. 완벽한 장비를 기다리는 것보다 일단 만들어보는 끈기가 낫다.",
+        "여러 센서와 대형 주소 지정 LED 어레이를 함께 구동할 때 생기는 전압 강하와 전력 공급 문제를 직접 진단하고 해결했다.",
+        "직접 만든 압력 패드에서 나오는 지저분한 아날로그 값을 Max/MSP의 소프트웨어 필터링으로 잡았다.",
+        "크리에이티브 테크놀로지스트란 납땜 한 점으로라도 사람의 경험과 하드웨어·소프트웨어를 잇는 사람이다. 그때의 게릴라식 프로토타이핑 감각은 지금도 내가 무언가를 만드는 방식의 바탕이다.",
+      ],
+      en: [
+        "Hand-soldered every NeoPixel and component into a custom housing — prototyping grit beats waiting for the perfect gear.",
+        "Diagnosed and resolved voltage-drop and power-delivery issues when driving large addressable LED arrays alongside multiple sensors.",
+        "Stabilized noisy analog data from the handmade pressure pads with software-side filtering in Max/MSP.",
+        "Being a Creative Technologist means bridging human experience with hardware and software — even one solder joint at a time. That guerrilla-prototyping mindset still drives how I build today.",
+      ],
+    },
     links: [],
   },
   {
     id: "forrest-2018",
     year: 2018,
     title: "ForRest",
-    summary: "A querencia in a box — a smart rest device that nudges desk workers to breathe, with light and scent instead of another buzzing alarm.",
+    summary: {
+      ko: "상자 속에 담아낸 나만의 안식처(케렌시아) — 재촉하는 알람 대신 은은한 빛과 향기로 책상 앞 현대인에게 잠깐의 휴식을 권하는 스마트 휴식 기기.",
+      en: "A querencia in a box — a smart rest device that nudges desk workers to breathe, with light and scent instead of another buzzing alarm.",
+    },
     poster: "media/2018-forrest.jpg",
     video: "media/2018-forrest.mp4",
-    role: "Creative Technologist · Product Designer & Hardware/IoT Builder (final-semester capstone)",
-    background: [
-      "I wanted to communicate with a machine. Not the AI kind of story — I mean the Internet of Things. In 2018, before AI ate the room, IoT was the hot keyword, and making a thing that talks to the internet and talks back to you just felt cool.",
-      "It was my final semester, and querencia was the phrase of the year. It's a Spanish word — originally the spot in the bullring where a tired bull instinctively returns to catch its breath, and today a term for the space or ritual where you step out of stress and truly rest. I needed one badly: I was preparing for a wedding and job-hunting at the same time. So I built the rest I couldn't find.",
-      "ForRest is a rest-care device for desk workers, themed on querencia. A smart cushion measures how long you've been sitting and reports it to the main device on your desk. When you cross the time you set, the main unit quietly glows and breathes out an aroma — a cue to step away, not a nag.",
-    ],
+    role: {
+      ko: "크리에이티브 테크놀로지스트 · 제품 디자인 및 하드웨어/IoT 제작 (졸업 학기 캡스톤)",
+      en: "Creative Technologist · Product Designer & Hardware/IoT Builder (final-semester capstone)",
+    },
+    background: {
+      ko: [
+        "기계와 대화하고 싶었다. AI 이야기가 아니라 사물인터넷(IoT) 이야기다. AI가 전면에 나서기 전인 2018년에는 IoT가 가장 뜨거운 키워드였고, 인터넷과 신호를 주고받는 물건을 만든다는 것 자체가 매력적으로 다가왔다.",
+        "졸업 학기 당시 화두는 '케렌시아'였다. 투우장에서 지친 소가 숨을 고르기 위해 본능적으로 찾는 장소를 뜻하는 스페인어로, 오늘날에는 스트레스에서 벗어나 온전히 쉴 수 있는 공간이나 의식을 의미한다. 결혼 준비와 취업 준비를 병행하며 지쳐 있던 나에게도 휴식이 절실했다. 어디에서도 찾지 못한 쉼을 직접 만들어보기로 했다.",
+        "ForRest는 케렌시아에서 영감을 얻은 책상 근무자용 스마트 휴식 케어 기기다. 스마트 방석이 착석 시간을 측정해 책상 위 본체에 전송하고, 설정한 시간이 지나면 본체가 은은하게 빛을 발하며 향을 내보낸다. 억지 알람이 아닌, 잠시 일어나 쉬어가라는 조용한 신호다.",
+      ],
+      en: [
+        "I wanted to communicate with a machine. Not the AI kind of story — I mean the Internet of Things. In 2018, before AI ate the room, IoT was the hot keyword, and making a thing that talks to the internet and talks back to you just felt cool.",
+        "It was my final semester, and querencia was the phrase of the year. It's a Spanish word — originally the spot in the bullring where a tired bull instinctively returns to catch its breath, and today a term for the space or ritual where you step out of stress and truly rest. I needed one badly: I was preparing for a wedding and job-hunting at the same time. So I built the rest I couldn't find.",
+        "ForRest is a rest-care device for desk workers, themed on querencia. A smart cushion measures how long you've been sitting and reports it to the main device on your desk. When you cross the time you set, the main unit quietly glows and breathes out an aroma — a cue to step away, not a nag.",
+      ],
+    },
     sections: [
       {
-        heading: "Design decisions",
-        list: [
-          "No annoying alarm — I didn't want another buzzer fighting for attention, so the break cue is a soft light and a puff of scent instead of sound.",
-          "Actually 'smart' — the point was that you never set a timer per rest. A pressure-sensing cushion talks to the main device, so sitting down starts the clock automatically.",
-          "One-time setup — you set your rest interval once in the app; after that the cushion and the device handle the rest between them.",
-        ],
+        heading: { ko: "설계 결정", en: "Design decisions" },
+        list: {
+          ko: [
+            "거슬리는 알람은 없다 — 주의를 끌겠다고 울려대는 부저를 하나 더 만들고 싶지 않아서, 휴식 신호를 소리 대신 부드러운 빛과 한 번의 향으로 정했다.",
+            "진짜 '스마트'하게 — 쉴 때마다 타이머를 맞추지 않아도 되는 게 핵심이었다. 압력 센서가 달린 방석이 본체와 통신하므로, 앉는 순간 시간이 저절로 흐르기 시작한다.",
+            "설정은 한 번뿐 — 앱에서 휴식 주기를 한 번만 정해두면, 그 다음부터는 방석과 본체가 알아서 처리한다.",
+          ],
+          en: [
+            "No annoying alarm — I didn't want another buzzer fighting for attention, so the break cue is a soft light and a puff of scent instead of sound.",
+            "Actually 'smart' — the point was that you never set a timer per rest. A pressure-sensing cushion talks to the main device, so sitting down starts the clock automatically.",
+            "One-time setup — you set your rest interval once in the app; after that the cushion and the device handle the rest between them.",
+          ],
+        },
       },
       {
-        heading: "How it works",
-        list: [
-          "Set your rest interval once in the app (built on Blynk).",
-          "Sit down — the cushion's pressure sensor detects you and the timer starts on its own.",
-          "When your set time passes, the desk unit lights up softly and a fan pushes aroma into the air — your signal to take a micro-break.",
-        ],
+        heading: { ko: "동작 방식", en: "How it works" },
+        list: {
+          ko: [
+            "앱(Blynk로 제작)에서 휴식 주기를 한 번 설정한다.",
+            "자리에 앉으면 방석의 압력 센서가 이를 감지하고 타이머가 저절로 시작된다.",
+            "설정한 시간이 지나면 책상 위 본체가 은은하게 켜지고 팬이 향을 퍼뜨린다. 잠깐 쉬어가라는 신호다.",
+          ],
+          en: [
+            "Set your rest interval once in the app (built on Blynk).",
+            "Sit down — the cushion's pressure sensor detects you and the timer starts on its own.",
+            "When your set time passes, the desk unit lights up softly and a fan pushes aroma into the air — your signal to take a micro-break.",
+          ],
+        },
       },
     ],
     gallery: [
       {
         video: "media/2018-forrest-mvp.mp4",
         poster: "media/2018-forrest-mvp.jpg",
-        caption: "Early MVP — a potentiometer sets the sitting-time threshold, a button simulates sitting down, and a DC motor spins the propeller. Proving the sit → timer → break loop before anything got smart.",
+        caption: {
+          ko: "초기 MVP — 가변저항으로 착석 시간 기준을 정하고, 버튼으로 앉는 동작을 흉내 내고, DC 모터가 프로펠러를 돌린다. 스마트해지기 전에 앉기 → 타이머 → 휴식으로 이어지는 흐름부터 검증했다.",
+          en: "Early MVP — a potentiometer sets the sitting-time threshold, a button simulates sitting down, and a DC motor spins the propeller. Proving the sit → timer → break loop before anything got smart.",
+        },
       },
       {
         video: "media/2018-forrest-demo.mp4",
         poster: "media/2018-forrest-demo.jpg",
-        caption: "Live demo (prototype v2) — an IoT link test: hold the toggle button on the Pro Micro and the fan wired to the WeMos D1 spins in response over the network.",
+        caption: {
+          ko: "라이브 데모 (프로토타입 v2) — IoT 연결 테스트다. Pro Micro의 토글 버튼을 누르고 있으면 네트워크 너머 WeMos D1에 물린 팬이 반응해 돌아간다.",
+          en: "Live demo (prototype v2) — an IoT link test: hold the toggle button on the Pro Micro and the fan wired to the WeMos D1 spins in response over the network.",
+        },
       },
       {
         video: "media/2018-forrest-circuit.mp4",
         poster: "media/2018-forrest-circuit.jpg",
-        caption: "Final circuit — the real physical build running live, triggered from the app I made in Blynk.",
+        caption: {
+          ko: "최종 회로 — 실제로 만든 물리 기기가 Blynk로 만든 앱의 신호를 받아 동작하는 모습.",
+          en: "Final circuit — the real physical build running live, triggered from the app I made in Blynk.",
+        },
       },
     ],
     stack: [
@@ -118,38 +202,403 @@ const PROJECTS = [
       "3D Printing",
       "Product Modeling",
     ],
-    learned: [
-      "Designed, modeled, printed, and assembled the entire product body myself — from CAD to a thing you can put on a desk.",
-      "Chose a BLDC motor fan specifically to keep the aroma diffusion quiet, so the 'rest' cue never became noise.",
-      "Wired two devices to talk over the cloud with Blynk — the cushion reporting sitting time and the main unit acting on it.",
-      "The hardest part of a 'smart' object isn't the electronics — it's deciding what it should never ask the user to do. Removing every manual timer was the real design work.",
-    ],
+    learned: {
+      ko: [
+        "제품 외형 전체를 직접 설계하고 모델링하고 출력하고 조립했다. CAD 파일에서 책상에 올려둘 수 있는 물건까지.",
+        "향을 퍼뜨리는 소리가 조용하도록 일부러 BLDC 모터 팬을 골랐다. '휴식' 신호가 소음이 되면 안 되니까.",
+        "Blynk를 활용해 두 기기가 클라우드로 서로 신호를 주고받도록 구현했다. 방석은 착석 시간을 보고하고, 본체는 그에 따라 작동한다.",
+        "'스마트'한 제품에서 가장 어려운 건 전자회로가 아니라, 사용자에게 시키지 말아야 할 일을 정하는 것이다. 수동 타이머를 완전히 없앤 게 진짜 디자인 작업이었다.",
+      ],
+      en: [
+        "Designed, modeled, printed, and assembled the entire product body myself — from CAD to a thing you can put on a desk.",
+        "Chose a BLDC motor fan specifically to keep the aroma diffusion quiet, so the 'rest' cue never became noise.",
+        "Wired two devices to talk over the cloud with Blynk — the cushion reporting sitting time and the main unit acting on it.",
+        "The hardest part of a 'smart' object isn't the electronics — it's deciding what it should never ask the user to do. Removing every manual timer was the real design work.",
+      ],
+    },
     links: [],
+  },
+  {
+    id: "teachable-arm-2019",
+    year: 2019,
+    title: "Teachable Arm",
+    summary: {
+      ko: "설치도 코딩도 없이 교사가 몇 분 만에 AI를 학습시킬 수 있는 브라우저 기반 머신러닝 앱과 로봇 팔 키트.",
+      en: "A browser-based machine-learning app and robot-arm kit that let teachers train an AI in minutes — no install, no code.",
+    },
+    poster: "media/2019-teachable-arm.jpg",
+    video: "media/2019-teachable-arm.mp4",
+    role: {
+      ko: "크리에이티브 테크놀로지스트 · AI/로보틱스 교육 연구 (아트센터 나비, 한국과학창의재단 융합인재교육 사업)",
+      en: "Creative Technologist · AI/Robotics Education Researcher (Art Center Nabi, KOFAC STEAM program)",
+    },
+    background: {
+      ko: [
+        "2019년 아트센터 나비에서 AI·로보틱스 융합 교육 프로그램을 개발했다. 'AI 로봇 팔과 함께 춤을'처럼 학생이 비전 모델을 학습시키면 로봇 팔이 동작으로 응답하는 수업이었다. 시범 수업에서 매번 벽에 부딪힌 것은 학생이 아닌 교사들이었다. 수업을 시작하기도 전에 설치와 환경 설정, 복잡한 배선 문제로 애를 먹었다.",
+        "이 문제를 해결하고자 Teachable Arm을 제작했다. 구글 Teachable Machine의 컨셉을 접목한 웹 앱과 하드웨어 키트 조합이다. 교사가 크롬 브라우저를 열고 웹캠으로 세 가지 이미지 클래스를 실시간 학습시키면, 해당 모델이 WebUSB를 통해 마이크로비트와 연결된 3축 서보 로봇 팔을 즉시 구동한다. 별도 설치 없이 브라우저 자체가 하나의 완결된 개발 환경이 된다.",
+        "이 키트 덕분에 AI 수업은 소프트웨어 설치와의 씨름에서 '손을 흔들면 로봇 팔이 춤추는' 직관적인 경험으로 탈바꿈했다. 교사의 수업 준비 시간은 절반 이하로 줄었고, 9개 학교 706명의 초·중학생을 대상으로 활발히 활용되었다.",
+      ],
+      en: [
+        "In 2019 I was developing AI·robotics STEAM programs at Art Center Nabi — sessions like 'Dancing with an AI Robot Arm', where students train a vision model and a robot arm answers with movement. The pilot classes had one recurring failure mode, and it wasn't the students: teachers hit a wall of installs, environments, and wiring before class even started.",
+        "So we built Teachable Arm: a web app inspired by Google's Teachable Machine, paired with a hardware kit. A teacher opens Chrome, trains three image classes on the webcam in real time — hands, poses, whatever the class invents — and the model drives a 3-axis servo robot arm through micro:bit over WebUSB. Nothing to install; the browser is the whole toolchain.",
+        "The kit turned 'AI class' from a software-setup ordeal into show-your-hand-and-the-arm-dances. Teacher onboarding time dropped by more than half, and the program scaled to 706 elementary and middle-school students across 9 schools.",
+      ],
+    },
+    sections: [
+      {
+        heading: { ko: "동작 방식", en: "How it works" },
+        list: {
+          ko: [
+            "학습 — 웹 앱이 웹캠 프레임을 세 개의 클래스로 모아 브라우저 내부에서 즉시 온디바이스 학습을 수행한다.",
+            "연결 — 클릭 한 번으로 WebUSB API를 통해 페이지와 마이크로비트를 연결한다(크롬 지원). 드라이버나 별도 IDE가 필요 없다.",
+            "실행 — 인식된 클래스마다 3축 팔의 서로 다른 동작이 실행된다. 마이크로비트와 모터 실드가 서보 모터로 구동되는 세 개의 관절을 움직인다.",
+            "위의 데모는 이 흐름을 웹상에서 재구현한 것이다. 학습된 분류기 대신 손 추적이, 물리 로봇 팔 대신 Three.js 3D 모델이 작동한다.",
+          ],
+          en: [
+            "Train — the web app captures webcam frames into three classes and learns them on-device, in the browser, Teachable Machine-style.",
+            "Connect — one click pairs the page with a micro:bit over the WebUSB API (hence Chrome-only); no drivers, no IDE.",
+            "Perform — each recognized class triggers a different motion on the 3-axis arm: micro:bit + motor shield driving three servo-actuated links.",
+            "The demo above re-creates this loop on the web: hand tracking stands in for the trained classifier, and a Three.js model stands in for the aluminium arm.",
+          ],
+        },
+      },
+      {
+        heading: { ko: "성과", en: "Impact" },
+        list: {
+          ko: [
+            "교사 기술 준비 시간 50% 이상 단축 — 키트 제작의 궁극적 목표 달성.",
+            "5개 프로그램, 총 18차시 수업 진행 (9개 학교 706명 학생 대상), 설문 조사 기반 교육 효과성 검증 완료.",
+            "한국과학예술융합학회지 제37권(2019년 12월) 논문 게재 — DBpia 기준 21회 인용.",
+            "한국과학창의재단 융합인재교육 학술대회에서 과학기술정보통신부 장관상(최우수 논문) 수상.",
+          ],
+          en: [
+            "Teacher tech-onboarding time cut by 50%+ — the barrier the kit was built to remove.",
+            "18 class sessions across 5 programs, taught to 706 students in 9 schools, with survey-based effectiveness validation.",
+            "Published as a co-authored paper in Korean Science & Art Forum Vol.37 (Dec 2019) — 21 citations on DBpia.",
+            "Awarded the Minister of Science and ICT Award (best paper) at the KOFAC STEAM conference.",
+          ],
+        },
+      },
+    ],
+    stack: [
+      "TensorFlow.js (Teachable Machine)",
+      "WebUSB",
+      "micro:bit",
+      "Servo Motors",
+      "JavaScript",
+      "MakeCode",
+    ],
+    learned: {
+      ko: [
+        "가장 다루기 힘든 사용자는 학생이 아니라, 수업 준비 시간이 10분 남짓에 불과한 지친 교사였다. 기술에 가장 서툰 사용자를 기준으로 도구를 설계했더니, 결과적으로 모두가 훨씬 편하게 쓰는 제품이 되었다.",
+        "브라우저는 피지컬 컴퓨팅을 배포하기에 과소평가된 환경이다. WebUSB와 온디바이스 ML 덕분에 수업 한 차시를 통째로 잡아먹던 설치 과정을 완전히 없앴다.",
+        "아이디어를 앱과 키트, 커리큘럼으로 함께 전달하면서, 기술 이전은 문서의 문제가 아니라 제품의 문제임을 배웠다.",
+      ],
+      en: [
+        "The hardest user isn't the student — it's the exhausted teacher with 10 minutes to set up. Designing for the least-technical stakeholder made the tool better for everyone.",
+        "The browser is an underrated deployment target for physical computing: WebUSB + on-device ML removed every install step that used to eat a class period.",
+        "Shipping the same idea as app + kit + curriculum taught me that technology transfer is a product problem, not a documentation problem.",
+      ],
+    },
+    links: [
+      { label: "GitHub", url: "https://github.com/mommocmoc/teachable-arm" },
+      {
+        label: { ko: "논문 (DOI)", en: "Paper (DOI)" },
+        url: "https://doi.org/10.17548/ksaf.2019.12.30.265",
+      },
+    ],
+  },
+  {
+    id: "smileface-2022",
+    year: 2022,
+    yearLabel: "2017–2024",
+    title: "Smileface",
+    summary: {
+      ko: "얼굴을 컨트롤러로 활용한 7년의 기록 — 수업 실험에서 시작해 STOVE 정식 출시, 오픈소스 유니티 SDK, 리더보드가 포함된 브라우저 아케이드로 이어진 프로젝트.",
+      en: "Seven years of making your face the controller — a class experiment that became a STOVE release, an open-source Unity SDK, and finally a browser arcade with leaderboards.",
+    },
+    poster: "media/2022-smileface.jpg",
+    video: "media/2022-smileface.mp4",
+    role: {
+      ko: "1인 개발 — 기획, 개발, 아트, 출시, 라이브 운영 전 과정 (스마일게이트 사내 창작 지원 프로그램, 팀 Utsang)",
+      en: "Solo developer — design, code, art, release, live ops (Smilegate internal creator program, Team Utsang)",
+    },
+    background: {
+      ko: [
+        "기존 키보드, 마우스, 게임패드는 모두 두 손으로 조작하는 것을 전제로 설계되어 있다. 하지만 모든 플레이어가 자유로운 두 손을 가진 것은 아니며, 조작에 편안함을 느끼는 것도 아니다. '웹캠이 이미 얼굴을 보고 있다면, 왜 얼굴은 컨트롤러가 될 수 없을까?'라는 질문에서 출발했다.",
+        "이 간단한 질문은 그 위에 빌드한 어떤 개별 프로젝트보다도 오래 유지되었다. 7년에 걸쳐 펼쳐진 하나의 아이디어 이야기다. 처음에는 학생의 작은 실험이었고, 이후 직접 출시한 게임이 되었으며, 다른 개발자들에게 공유한 도구를 거쳐 하나의 시리즈로 발전했다. 각 단계는 이전 단계가 직면한 한계를 넘어서기 위해 탄생했다.",
+      ],
+      en: [
+        "Keyboards, mice and gamepads are all designed around a pair of hands. Not everyone has that, and not everyone plays comfortably with it. I kept coming back to a simple question: if a webcam can already see your face, why isn't your face a controller?",
+        "That question outlasted every individual project built on it. What follows is one idea over seven years — first as a student experiment, then a game I shipped alone, then a tool I gave away, then a series. Each step existed because the previous one hit a wall.",
+      ],
+    },
+    sections: [
+      {
+        heading: { ko: "2017 · 첫 시도", en: "2017 · The first attempt" },
+        body: {
+          ko: "인터랙티브 디자인 수업에서 처음으로 얼굴 인식 조작을 시도했다. 얼굴 표정으로 연주하는 악기였지만 그다지 흥미롭지 않았다. 이에 방향을 틀어 「Getting Over It」 스타일의 의도적으로 가혹한 난이도의 게임으로 다시 제작했고, 언젠가 정식 출시하겠다는 목표를 세웠다. 3년 후, 나는 스마일게이트에서 일하고 있었다.",
+          en: "An interactive design class, and my first go at face recognition: an instrument you played with your face. It turned out to be no fun at all. So I rebuilt it as a deliberately punishing game in the spirit of Getting Over It, promised myself I'd release it properly one day — and then three years went by and I found myself working at Smilegate.",
+        },
+      },
+      {
+        heading: {
+          ko: "2021 · 사내 창작 리그를 통한 프로토타이핑",
+          en: "2021 · Prototype, via the internal creator league",
+        },
+        body: {
+          ko: "스마일게이트의 사내 창작 지원 프로그램에 '팀 Utsang'이라는 이름으로 아껴두었던 얼굴 조작 컨셉을 제출했다. Creative Challenger's League에서 3개월간 완성도 높은 프로토타입을 제작했고, 이어진 Master's League 진출권을 확보했다.",
+          en: "Smilegate runs an internal creator support program, and nobody from my department had ever entered. I took the old face-controller idea back into it as Team Utsang. Three months of Creative Challenger's League produced a working prototype, and that prototype won a place in the next stage, Master's League.",
+        },
+      },
+      {
+        heading: { ko: "2022 · Smileface.Legend 정식 출시", en: "2022 · Smileface.Legend ships" },
+        list: {
+          ko: [
+            "얼굴 표정이 곧 입력 키가 되는 유니티 어드벤처 플랫포머. 2022년 2월 STOVE 인디에 데모로 출시되어 유저 추천률 100%를 달성했다.",
+            "'표정이 곧 메인 게임 메커닉'이라는 원칙에 집중하고 불필요한 요소를 과감히 제거하여 3개월 만에 데모 빌드를 완성했다.",
+            "사내 개발자 및 아티스트 동료들과의 플레이 테스트 피드백을 바탕으로 업데이트 백로그의 우선순위를 재정립했다.",
+            "플레이를 방해하던 컨트롤러 UI 개선 작업을 최우선으로 배포한 뒤, '얼굴 탄막 회피' 모드를 추가했다.",
+            "기획부터 프로토타이핑, 테스트, 데모 출시, 라이브 운영까지 전체 서비스를 1인 개발로 완수했다.",
+          ],
+          en: [
+            "A Unity adventure platformer where your expression is the input — released as a demo on STOVE Indie in February 2022 with a 100% positive recommendation rate.",
+            "One person, one core idea: 'your expression is the game mechanic'. Everything that didn't serve it got cut, which is the only reason a demo build existed in three months.",
+            "Play-tested internally with developer and artist colleagues, then ordered the update backlog from their feedback rather than my own wish list.",
+            "Shipped the controller UI fix first because it blocked people from playing at all; the new 'dodge bullets with your face' mode came second.",
+            "Concept, prototype, play test, demo release, live update — the full cycle, solo. It's the cycle I now manage from the other side of the table.",
+          ],
+        },
+      },
+      {
+        heading: { ko: "2022 · 방향 전환 — SmileFace SDK", en: "2022 · The pivot — SmileFace SDK" },
+        body: {
+          ko: [
+            "풀타임 직장 생활과 게임 개발(레벨 디자인, 아트, 사운드, 프로그래밍)을 병행하며 프로젝트의 스케일이 감당하기 힘들 정도로 커졌다. 멘토의 조언에 따라 프로젝트의 핵심 가치인 '얼굴 조작 레이어'를 분리하여 공개하기로 결단했다.",
+            "얼굴 컨트롤러를 독립된 유니티 패키지로 재설계했다. 캔버스에 SmileFaceAnalyzer 프리팹을 배치하고 표정(기쁨, 화남, 놀람) 및 고개 각도를 기존 입력 시스템에 매핑하면 즉시 적용된다. (Unity 2020.3.28f1 기준 제작 및 검증 완료)",
+            "다른 개발자들이 복잡한 트래킹 레이어를 직접 구현하지 않고도 얼굴 조작 기법을 활용할 수 있도록 오픈소스로 공개했고, 이후 스마일게이트의 사내 기술 자산으로 이전되었다.",
+          ],
+          en: [
+            "Mid-project I could feel the game outrunning me: level design, art, sound and programming alone, alongside a full-time job. My mentor's advice was to stop guarding the game and give away the part that actually mattered.",
+            "So the face controller became a standalone Unity package — drop the SmileFaceAnalyzer prefab onto a canvas, copy the controller template, and map expressions (happy, angry, surprised) and head direction to whatever your game already reads as input. Built and tested on Unity 2020.3.28f1.",
+            "I released it open source so other creators could try face control without rebuilding the tracking layer, and Smilegate then acquired it as an internal technical asset — open-source release was a condition of the transfer. Building the tool other people could use turned out to be more exciting than shipping my own game.",
+          ],
+        },
+      },
+      {
+        heading: "2024 · Smileface.Arcade",
+        body: {
+          ko: [
+            "유니티 빌드는 다운로드와 설치의 장벽이 존재하지만, 얼굴 조작은 웹상에서 즉시 체감할 때 매력이 극대화된다. 이를 해결하기 위해 전체 시스템을 브라우저 전용으로 재구축한 'Smileface.Arcade'를 제작했다.",
+            "SmileFace.Dino.Run과 SmileFace.Bird 2종의 아케이드 게임을 출시했다. SvelteKit과 Phaser 3를 기반으로 작동하며, face-api.js를 도입해 자바스크립트로 트래킹 로직을 전환했다. 미소 점수가 0.8을 넘으면 점프 신호가 발송되며, 모델이 사이트 자체에서 제공되어 사용자의 이미지 데이터가 외부로 유출되지 않는다.",
+            "리더보드(Supabase), 표정 동기화 캐릭터 스프라이트, 개인정보 처리방침, Google AdSense 등을 통합하여 1인 개발 서비스로서의 자립 가능성까지 검증했다.",
+          ],
+          en: [
+            "The last wall was distribution. A Unity build means a download, a platform page, a decision — and face control is the kind of thing you have to feel to get. So I rebuilt the whole idea for the browser: Smileface.Arcade, a small arcade site where a link is the entire install step.",
+            "Two games shipped — SmileFace.Dino.Run and SmileFace.Bird, my takes on the endless runner and Flappy Bird. Both run on Phaser 3 inside SvelteKit, and the face controller was rewritten in JavaScript with face-api.js: a tiny face detector plus an expression model, polled ten times a second, firing a jump when your 'happy' score passes 0.8. The models are served from the site itself, so tracking never leaves the visitor's machine.",
+            "This time I built the parts around the game too, the ones a solo game demo never needs: weekly and all-time leaderboards on Supabase, sprites that smile back when you do, an analytics stack, a sitemap and privacy policy, and AdSense — an honest attempt to find out whether a face-controlled arcade could pay for itself.",
+          ],
+        },
+      },
+      {
+        heading: { ko: "위 데모에 대하여", en: "About the demo above" },
+        body: {
+          ko: "상단 데모는 SmileFace.Dino.Run을 본 페이지용으로 재구성한 버전이다. MediaPipe FaceLandmarker를 사용해 미소 블렌드셰이프 값을 감지하여 점프를 처리하며, 고개를 숙이는 모션을 새로 추가해 조작감을 한층 강화했다.",
+          en: "This is my re-creation of SmileFace.Dino.Run, rebuilt for this page: the original used face-api.js on Phaser, while here MediaPipe FaceLandmarker reads a smile blendshape for the jump. Ducking on a head tilt is new — that one comes from the head-direction input the Unity SDK exposed but the arcade games never used.",
+        },
+      },
+    ],
+    stack: [
+      "Unity",
+      "C#",
+      "OpenCV",
+      "SvelteKit",
+      "Phaser 3",
+      "face-api.js",
+      "Supabase",
+      "STOVE Indie",
+    ],
+    learned: {
+      ko: [
+        "개발 범위를 줄이는 것은 비전을 포기하는 것이 아니다. 핵심 메커닉 하나에 집중했기에 비로소 유저들에게 완결된 서비스를 제공할 수 있었다.",
+        "내가 만든 가장 가치 있는 자산은 게임 자체가 아닌 그 바탕이 된 인프라 레이어였다. SDK로의 전환이 서비스보다 긴 생명력을 부여해 주었다.",
+        "접근성은 단순 체크리스트가 아닌 디자인적 과제다. '두 손 조작이 어려운 사용자'라는 질문에서 시작했기에 보다 독창적인 매커닉이 탄생했다.",
+        "경험이 핵심인 아이디어일수록 유통 방식 자체가 제품 디자인의 일부가 된다. 설치형 빌드에서 웹 브라우저 링크로의 전환이 유저 접점을 폭발적으로 확장시켰다.",
+      ],
+      en: [
+        "Cutting scope isn't losing the vision — keeping exactly one core mechanic is what got a build in front of players at all.",
+        "The most valuable thing I made wasn't the game; it was the layer underneath it. Giving that away as an SDK outlived the game itself.",
+        "Accessibility is a design brief, not a checklist item. Starting from 'who can't use a gamepad' produced a more interesting game than starting from a genre.",
+        "For an idea people have to feel before they get it, distribution is part of the design. Moving from a Unity download to a browser link did more for reach than any feature I added.",
+        "Running the whole cycle as a maker — build, ship, read feedback, prioritize, update, then try to make it pay — is what lets me manage that process now without guessing at what it costs.",
+      ],
+    },
+    links: [
+      {
+        label: { ko: "Smileface.Arcade (웹 서비스)", en: "Smileface.Arcade (Web)" },
+        url: "https://smileface-arcade.cowcowwow.kr/",
+      },
+      { label: "SmileFace SDK (GitHub)", url: "https://github.com/mommocmoc/SmileFaceSDK" },
+      {
+        label: { ko: "STOVE 데모", en: "Demo on STOVE" },
+        url: "https://indie.onstove.com/ko/games/780",
+      },
+      {
+        label: { ko: "프로토타입 영상", en: "Prototype video" },
+        url: "https://youtu.be/YoOU4lEbE3k",
+      },
+    ],
+  },
+  {
+    id: "say-00-cam-2026",
+    year: 2026,
+    title: 'Say "00" Cam',
+    summary: {
+      ko: '"세이 ○○"라고 외치면 자동으로 셔터를 누르고, 사진 속 피사체를 지정한 재질로 실시간 합성해 내는 음성 AI 카메라.',
+      en: 'A voice-activated AI camera: say "Say ○○" out loud and it shoots, then rebuilds the subject in whatever material you named.',
+    },
+    role: {
+      ko: "1인 개발 — 에이전트 워크플로, 백엔드, 프런트엔드 (개인 프로젝트)",
+      en: "Solo developer — agent workflow, backend, frontend (personal project)",
+    },
+    background: {
+      ko: [
+        '카메라는 이미 우리를 말하도록 길들여 놓았다. "김치"나 "치즈" 같은 말은 단어의 탈을 쓴 셔터 신호다. 말하면 찍힌다. 여기서 아이디어를 얻었다. 내가 뱉은 단어가 단순한 셔터 역할을 넘어 사진 속 피사체가 무엇으로 변할지 정하는 명령어라면 어떨까?',
+        'Say "00" Cam은 음성을 지속해서 감지하는 아이폰 카메라 스타일의 웹 앱이다. "세이 치즈", "세이 돌", "세이 솜사탕"처럼 명령어를 인식하면 알아서 셔터를 누르고 그 프레임을 Gemini 에이전트에 전달한다. 에이전트는 구도와 배경을 유지한 채 메인 피사체만 해당 재질로 다시 생성한다.',
+        "동시에 구글 Agent Development Kit 2.0으로 완성도 높은 시스템을 구축해보려는 시도이기도 했다. 단순 챗봇이 아닌, 이미지 생성 모델 앞단에 안전 가드레일을 구축한 그래프 워크플로다.",
+      ],
+      en: [
+        'Every camera has already trained us to talk to it. "Say cheese" is a shutter cue disguised as a word — you say it, the photo happens. I wanted to take that literally: what if the word you say isn\'t just the trigger, but the instruction for what the photo becomes?',
+        'Say "00" Cam is an iPhone-camera-style web app that listens continuously. Say "Say cheese", "Say stone", "Say candy" — it hears the phrase, fires the shutter on its own, and hands the frame to a Gemini agent that re-renders the main subject in that material while keeping the composition and background intact.',
+        "It was also my excuse to build something real on Google's Agent Development Kit 2.0 — not a chatbot, but a graph workflow with a hard safety gate in front of an image model.",
+      ],
+    },
+    sections: [
+      {
+        heading: { ko: "ADK 2.0 그래프", en: "The ADK 2.0 graph" },
+        list: {
+          ko: [
+            "3개의 노드와 1개의 루트 Workflow로 구성. 안전 가드레일, 이미지 변환, 출력 포맷터를 ADK 2.0 튜플 엣지로 연결해 가드레일 판정에 따라 다음 노드가 동적으로 선택된다.",
+            "1번 노드 — 안전 가드레일: 2단계 하이브리드 검증 구조다. 1차 키워드 필터가 유해 요청을 모델 호출 없이 0.001초 만에 차단하고, 통과한 항목만 gemini-2.5-flash 문맥 검사로 넘어간다. 단어 블랙리스트 방식이 놓치기 쉬운 문맥상 유해 표현을 정밀하게 가려내면서도 멀쩡한 단어가 억울하게 차단되는 오탐을 최대로 줄였다.",
+            "2번 노드 — 변환 노드: gemini-3.1-flash-lite-image 모델이 지정된 재질로 피사체를 생성한다. 모델 응답 실패 시에도 PIL 기반 시각적 폴백을 적용해 안정성을 높였다.",
+            "3번 노드 — 포맷터: 정상 생성 및 차단 케이스의 응답 형식을 일관되게 정형화하여 프런트엔드에서 동일한 페이로드로 결과물 또는 경고 안내를 렌더링하도록 처리했다.",
+          ],
+          en: [
+            "Three nodes, one root Workflow: a safety guardrail, the image transform, and an output formatter — wired with ADK 2.0's dictionary-routed tuple edges so the guardrail's verdict picks the next node instead of an if-statement buried in a handler.",
+            "Node 1 — Safety guardrail: a two-stage hybrid. A keyword pass blocks nudity, gore and drug prompts in ~0.001s with no model call at all; only what survives goes to a gemini-2.5-flash context check, which catches the phrasings a word list can't while avoiding over-blocking innocent words.",
+            "Node 2 — Transform: gemini-3.1-flash-lite-image generates the subject in the requested material, with a PIL-based visual fallback so the app still returns something when the model call fails.",
+            "Node 3 — Format: normalizes both paths — a successful transform and a blocked request — into one response shape, so the frontend renders a result sheet or a guardrail toast from the same payload.",
+          ],
+        },
+      },
+      {
+        heading: {
+          ko: "계속 듣게 하되, 헛발질하지 않게",
+          en: "Making continuous listening not misfire",
+        },
+        body: {
+          ko: [
+            'Web Speech API를 연속 모드로 켜면 중간 결과가 계속 흘러들어온다. "솜사탕"을 말하면 "솜", "솜사", "솜사탕" 순으로 도착한다. 그대로 두면 한 문장에 사진 세 장이다.',
+            "해법은 규칙 두 개다. isFinal이 붙은 결과에만 반응할 것, 그리고 촬영 후 2.5초는 쉴 것. 이 둘이 합쳐지면 추측이 계속 갱신되는 시끄러운 스트림이 발화 한 번에 셔터 한 번으로 정리된다. 고장 난 것처럼 보이는 데모와 시리처럼 느껴지는 데모의 차이가 여기서 갈린다.",
+          ],
+          en: [
+            'Web Speech API in continuous mode streams interim results, which means the Korean word "솜사탕" (cotton candy) arrives as "솜", then "솜사", then "솜사탕". Naively, that\'s three photos for one sentence.',
+            "The fix is two rules: only act on results flagged isFinal, and hold a 2.5-second cooldown after each capture. Together they turn a noisy stream of partial guesses into exactly one shutter per utterance — the difference between a demo that looks broken and one that feels like Siri.",
+          ],
+        },
+      },
+      {
+        heading: {
+          ko: "아이폰 카메라 UI, 그리고 5MB의 벽",
+          en: "iOS camera UI, and the 5MB wall",
+        },
+        list: {
+          ko: [
+            "이중 링 셔터, 플래시 HUD, 그리드 토글, 전·후면 전환을 갖춘 풀스크린 뷰파인더. 글래스모피즘과 스프링 애니메이션을 입혀서, AI가 하는 일이 이미 손에 익은 인터페이스 안에서 벌어지게 했다.",
+            "결과는 iOS 스타일 슬라이드업 시트로 올라온다. 원본 ↔ 변환 탭으로 비교하고, 원본 해상도로 내려받는다.",
+            "히스토리는 LocalStorage에 남는데 용량이 5MB 남짓이라 생성 이미지 몇 장이면 QuotaExceededError가 난다. 그래서 저장본은 280px 썸네일로 압축한다. 갤러리는 기록을 다 들고 있고, 다운로드는 여전히 원본을 준다.",
+          ],
+          en: [
+            "A full-screen viewfinder with a double-ring shutter, flash HUD, grid toggle and front/back camera switch — glassmorphism and spring animations, so the AI part arrives inside an interface people already know how to hold.",
+            "Results open in an iOS-style slide-up sheet with Original ↔ Transformed tabs and a full-resolution download.",
+            "History lives in LocalStorage, which caps out around 5MB — a couple of generated images and it throws QuotaExceededError. Saved entries are compressed to 280px thumbnails, so the gallery keeps its whole history and the download still serves the full-size file.",
+          ],
+        },
+      },
+    ],
+    stack: [
+      "Google ADK 2.0",
+      "Gemini (3.1 Flash Lite Image / 2.5 Flash)",
+      "FastAPI",
+      "Python",
+      "Web Speech API",
+      "MediaDevices / getUserMedia",
+      "Vanilla JS + CSS",
+      "Docker · Cloud Run",
+    ],
+    learned: {
+      ko: [
+        "에이전트 그래프가 값을 하는 순간은 노드가 출력만 바꾸는 게 아니라 경로를 바꿀 때다. 가드레일을 나가는 엣지가 둘인 노드로 만들었더니, '차단'이 코드 어딘가에서 던져지는 예외가 아니라 시스템을 통과하는 정식 경로가 됐다.",
+        "싼 검사를 먼저. 키워드 목록은 공짜에 가깝고 뻔한 건 다 걸러내니, LLM은 애매한 것만 본다. 안전성은 그대로인데 지연 시간과 토큰 비용은 몇 분의 일이다.",
+        "음성 인식은 단어를 주지 않는다. 계속 고쳐 쓰는 추측의 흐름을 준다. 음성 트리거 작업의 대부분은 그 추측이 언제 끝났는지 판단하는 일이었다.",
+        "브라우저 저장 용량은 나중에 고칠 버그가 아니라 설계 조건이다. 무엇을 작게 저장하고 무엇을 원본으로 내줄지 정하는 데서 갤러리 구조가 나왔다.",
+        "생성 모델을 사람들이 이미 몸으로 아는 인터페이스로 감싸는 편이, 프롬프트를 다듬는 것보다 체감 사용성에 훨씬 크게 기여했다.",
+      ],
+      en: [
+        "An agent graph earns its keep when a node can change the route, not just the output. Making the guardrail a node with two outgoing edges meant 'blocked' became a first-class path through the system instead of an exception thrown somewhere in the middle.",
+        "Cheap checks first: a keyword list costs nothing and catches the obvious cases, so the LLM only sees the ambiguous ones. Same safety, a fraction of the latency and the token bill.",
+        "Speech recognition doesn't give you words, it gives you a stream of revised guesses. Most of the work in a voice trigger is deciding when the guess is done.",
+        "Browser storage limits are a design constraint, not a bug to fix later — deciding what gets stored small and what gets served full-size shaped the whole gallery.",
+        "Wrapping a generative model in an interface people already have muscle memory for does more for how usable it feels than any prompt tuning did.",
+      ],
+    },
+    links: [
+      {
+        label: { ko: 'Say "00" Cam (웹 서비스)', en: 'Say "00" Cam (Web)' },
+        url: "https://say-00-cam.cowcowwow.kr/",
+      },
+      {
+        label: { ko: "소스 코드 (GitHub)", en: "Source (GitHub)" },
+        url: "https://github.com/mommocmoc/say-00",
+      },
+    ],
   },
   {
     id: "sample-2021",
     year: 2021,
-    title: "Mid-career Project",
-    summary: "A bigger, more ambitious build.",
+    title: { ko: "중간 시기 프로젝트", en: "Mid-career Project" },
+    summary: { ko: "더 크고 야심찬 작업.", en: "A bigger, more ambitious build." },
     poster: "media/sample-2021.jpg",
     video: "media/sample-2021.mp4",
-    role: "Lead Developer",
-    background: "Replace this with the story behind the project.",
+    role: { ko: "리드 개발자", en: "Lead Developer" },
+    background: {
+      ko: "여기에 프로젝트의 이야기를 채우세요.",
+      en: "Replace this with the story behind the project.",
+    },
     stack: ["React", "Node.js", "WebGL"],
-    learned: ["What you'd do differently next time."],
+    learned: {
+      ko: ["다음에는 무엇을 다르게 할지."],
+      en: ["What you'd do differently next time."],
+    },
     links: [],
   },
   {
     id: "sample-2026",
     year: 2026,
-    title: "Latest Project",
-    summary: "What you're working on now.",
+    title: { ko: "최신 프로젝트", en: "Latest Project" },
+    summary: { ko: "지금 작업 중인 것.", en: "What you're working on now." },
     poster: "media/sample-2026.jpg",
     video: "media/sample-2026.mp4",
-    role: "Creative Technologist",
-    background: "The most recent work — keep this at the top.",
+    role: { ko: "크리에이티브 테크놀로지스트", en: "Creative Technologist" },
+    background: {
+      ko: "가장 최근 작업 — 맨 위에 두세요.",
+      en: "The most recent work — keep this at the top.",
+    },
     stack: ["TypeScript", "Three.js", "GLSL"],
-    learned: ["Where this is heading next."],
+    learned: {
+      ko: ["이 작업이 향하는 방향."],
+      en: ["Where this is heading next."],
+    },
     links: [],
   },
 ];

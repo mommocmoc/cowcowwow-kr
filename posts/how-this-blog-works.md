@@ -4,6 +4,7 @@ date: 2026-07-24
 summary: Plain Markdown files, a tiny parser, zero dependencies.
 tags: [meta, javascript]
 cover: media/2018-forrest.jpg
+lang: en
 ---
 
 This site has **no build step** — plain HTML, CSS, and vanilla JavaScript.

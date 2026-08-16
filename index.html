@@ -1,30 +1,32 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JaeHwan So</title>
-  <meta name="description" content="Selected work, 2017–2026." />
+  <title data-i18n="home_title">JaeHwan So</title>
+  <meta name="description" data-i18n-attr="content:home_desc" content="Selected work, 2017–2026." />
   <link rel="stylesheet" href="css/style.css" />
+  <!-- In <head> on purpose: sets <html lang> before the first paint. -->
+  <script src="js/i18n.js"></script>
 </head>
 <body>
   <header class="site-header home-header">
     <div class="header-row">
-      <a class="logo" href="index.html">JaeHwan So</a>
-      <nav class="site-nav" aria-label="Site">
-        <a href="index.html" aria-current="page">Portfolio</a>
-        <a href="blog.html">Blog</a>
+      <a class="logo" href="index.html" data-i18n="site_name">JaeHwan So</a>
+      <nav class="site-nav" data-i18n-attr="aria-label:nav_label" aria-label="Site">
+        <a href="index.html" aria-current="page" data-i18n="nav_portfolio">Portfolio</a>
+        <a href="blog.html" data-i18n="nav_blog">Blog</a>
       </nav>
     </div>
-    <p class="role">Creative Technologist</p>
-    <h1 class="belief">Creativity matters for all.</h1>
+    <p class="role" data-i18n="site_role">Creative Technologist</p>
+    <h1 class="belief" data-i18n="site_belief">Creativity matters for all.</h1>
   </header>
 
-  <main id="grid" class="grid" aria-label="Projects"></main>
+  <main id="grid" class="grid" data-i18n-attr="aria-label:projects_label" aria-label="Projects"></main>
 
   <footer class="site-footer home-footer">
-    <p>&copy; <span id="year"></span> JaeHwan So</p>
-    <p class="belief-foot">Creativity matters for all.</p>
+    <p>&copy; <span id="year"></span> <span data-i18n="site_name">JaeHwan So</span></p>
+    <p class="belief-foot" data-i18n="site_belief">Creativity matters for all.</p>
   </footer>
 
   <script src="js/projects.js"></script>

@@ -17,12 +17,17 @@
     .then((text) => {
       const { meta, body } = MD.parse(text);
       const tags = Array.isArray(meta.tags) ? meta.tags : [];
-      document.title = `${meta.title || id} — JaeHwan So`;
+      document.title = I18N.docTitle(meta.title || id);
+
+      // A post is only ever written in one language, and a direct link should
+      // open it whatever the site is set to — so don't filter here (that's the
+      // list page's job), just mark the language for the browser.
+      const postLang = I18N.postLang(id, meta);
 
       root.innerHTML = `
-        <article class="post">
+        <article class="post" lang="${esc(postLang)}">
           <header class="detail-head">
-            ${meta.date ? `<time class="detail-year" datetime="${esc(meta.date)}">${esc(fmtDate(meta.date))}</time>` : ""}
+            ${meta.date ? `<time class="detail-year" datetime="${esc(meta.date)}">${esc(I18N.fmtDate(meta.date))}</time>` : ""}
             <h1 class="detail-title">${esc(meta.title || id)}</h1>
             ${meta.summary ? `<p class="detail-role">${esc(meta.summary)}</p>` : ""}
             ${tags.length ? `<ul class="post-tags">${tags.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
@@ -31,7 +36,7 @@
           <div class="post-body">${MD.render(body)}</div>
           <nav class="detail-nav">
             <span class="nav-side"></span>
-            <a class="nav-home" href="blog.html">All posts</a>
+            <a class="nav-home" href="blog.html">${esc(I18N.s("post_all"))}</a>
             <span class="nav-side"></span>
           </nav>
         </article>`;
@@ -39,18 +44,12 @@
     .catch(notFound);
 
   function notFound() {
-    document.title = "Post not found — JaeHwan So";
+    document.title = I18N.docTitle(I18N.s("post_notfound_title"));
     root.innerHTML = `
       <div class="notfound">
-        <h1>Post not found</h1>
-        <p><a href="blog.html">&larr; Back to all posts</a></p>
+        <h1>${esc(I18N.s("post_notfound_head"))}</h1>
+        <p><a href="blog.html">${esc(I18N.s("post_notfound_back"))}</a></p>
       </div>`;
-  }
-
-  function fmtDate(iso) {
-    const d = new Date(`${iso}T00:00:00`);
-    if (isNaN(d)) return iso;
-    return d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
   }
 
   function esc(s) {

@@ -21,15 +21,32 @@
   const PINK = [255, 47, 160];
   const BLUE = [41, 197, 255];
 
+  // This demo's own copy. Each demo keeps its strings local rather than adding
+  // them to js/i18n.js, so a demo file stays self-contained and inert elsewhere.
+  const T = {
+    ko: {
+      heading: "직접 해보기 &mdash; 패드를 두드려 보세요",
+      hint: "패드를 클릭하거나 1&ndash;6 키를 누르세요. 어떤 조합이든 어울립니다 &mdash; 소리를 켜고 들어보세요.",
+      padsLabel: "VUZE 드럼 패드",
+      pad: (i, note) => `${i}번 패드, ${note}음`,
+    },
+    en: {
+      heading: "Try it &mdash; play the pads",
+      hint: "Click / tap the pads, or press keys 1&ndash;6. Every note harmonizes &mdash; sound on.",
+      padsLabel: "VUZE drum pads",
+      pad: (i, note) => `Pad ${i}, note ${note}`,
+    },
+  }[window.LANG === "ko" ? "ko" : "en"];
+
   // --- Markup (static literals only — no PROJECTS data interpolated) --------
   const demo = document.createElement("section");
   demo.className = "block vuze-demo";
   demo.innerHTML = `
-    <h2>Try it &mdash; play the pads</h2>
-    <p class="vuze-hint">Click / tap the pads, or press keys 1&ndash;6. Every note harmonizes &mdash; sound on.</p>
+    <h2>${T.heading}</h2>
+    <p class="vuze-hint">${T.hint}</p>
     <div class="vuze-stage">
       <canvas class="vuze-canvas" aria-hidden="true"></canvas>
-      <div class="vuze-pads" role="group" aria-label="VUZE drum pads">
+      <div class="vuze-pads" role="group" aria-label="${T.padsLabel}">
         ${clusterHtml("pink", 0)}
         ${clusterHtml("blue", 3)}
       </div>
@@ -43,7 +60,7 @@
       out += `
         <div class="vuze-padwrap">
           <button class="vuze-pad" type="button" data-pad="${i}"
-                  aria-label="Pad ${i + 1}, note ${PADS[i].note}"></button>
+                  aria-label="${T.pad(i + 1, PADS[i].note)}"></button>
           <span class="vuze-led" aria-hidden="true">${"<i></i>".repeat(8)}</span>
         </div>`;
     }

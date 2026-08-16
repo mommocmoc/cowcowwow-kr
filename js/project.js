@@ -9,44 +9,47 @@
   const p = PROJECTS.find((x) => x.id === id);
 
   if (!p) {
-    document.title = "Not found";
+    document.title = I18N.s("project_notfound_title");
     root.innerHTML = `
       <div class="notfound">
-        <h1>Project not found</h1>
-        <p><a href="index.html">&larr; Back to all work</a></p>
+        <h1>${esc(I18N.s("project_notfound_head"))}</h1>
+        <p><a href="index.html">${esc(I18N.s("project_notfound_back"))}</a></p>
       </div>`;
     return;
   }
 
-  document.title = `${p.title} — JaeHwan So`;
+  // Resolve the project's text once, into the active language. Language-neutral
+  // fields (id, year, poster, video, stack, link URLs) pass through unchanged.
+  const title = t(p.title);
+  document.title = I18N.docTitle(title);
 
   root.innerHTML = `
     <article>
-      <div class="detail-media">
+      ${p.video || p.poster ? `<div class="detail-media">
         <video ${p.poster ? `poster="${attr(p.poster)}"` : ""}
                autoplay muted loop playsinline preload="metadata">
           ${p.video ? `<source src="${attr(p.video)}" type="video/mp4" />` : ""}
         </video>
-        ${p.video ? `<button class="sound-toggle" type="button" aria-pressed="false" aria-label="Unmute video">
+        ${p.video ? `<button class="sound-toggle" type="button" aria-pressed="false" aria-label="${attr(I18N.s("sound_unmute"))}">
           <span class="sound-icon" aria-hidden="true">🔇</span>
-          <span class="sound-label">Sound off</span>
+          <span class="sound-label">${esc(I18N.s("sound_off"))}</span>
         </button>` : ""}
-      </div>
+      </div>` : ""}
 
       <header class="detail-head">
-        <span class="detail-year">${p.year}</span>
-        <h1 class="detail-title">${esc(p.title)}</h1>
-        ${p.role ? `<p class="detail-role">${esc(p.role)}</p>` : ""}
-        ${p.summary ? `<p class="detail-summary">${esc(p.summary)}</p>` : ""}
-        ${linksHtml(p.links)}
+        <span class="detail-year">${esc(t(p.yearLabel) || p.year)}</span>
+        <h1 class="detail-title">${esc(title)}</h1>
+        ${p.role ? `<p class="detail-role">${esc(t(p.role))}</p>` : ""}
+        ${p.summary ? `<p class="detail-summary">${esc(t(p.summary))}</p>` : ""}
+        ${linksHtml(t(p.links))}
       </header>
 
       <div class="detail-body">
-        ${section("Background", paragraphs(p.background))}
-        ${customSections(p.sections)}
-        ${gallery(p.gallery)}
-        ${section("Tech stack", list(p.stack))}
-        ${section("What I learned", list(p.learned))}
+        ${section(esc(I18N.s("block_background")), paragraphs(t(p.background)))}
+        ${customSections(t(p.sections))}
+        ${gallery(t(p.gallery))}
+        ${section(esc(I18N.s("block_stack")), list(t(p.stack)))}
+        ${section(esc(I18N.s("block_learned")), list(t(p.learned)))}
       </div>
 
       <nav class="detail-nav">${prevNext(p)}</nav>
@@ -64,9 +67,9 @@
       if (!video.muted && video.paused) video.play().catch(() => {});
       const on = !video.muted;
       toggle.setAttribute("aria-pressed", String(on));
-      toggle.setAttribute("aria-label", on ? "Mute video" : "Unmute video");
+      toggle.setAttribute("aria-label", I18N.s(on ? "sound_mute" : "sound_unmute"));
       icon.textContent = on ? "🔊" : "🔇";
-      label.textContent = on ? "Sound on" : "Sound off";
+      label.textContent = I18N.s(on ? "sound_on" : "sound_off");
     });
   }
 
@@ -103,7 +106,7 @@
   const toTop = document.createElement("button");
   toTop.className = "to-top";
   toTop.type = "button";
-  toTop.setAttribute("aria-label", "Back to top");
+  toTop.setAttribute("aria-label", I18N.s("to_top"));
   toTop.innerHTML = "&uarr;";
   document.body.appendChild(toTop);
 
@@ -156,7 +159,7 @@
         </figure>`
       )
       .join("");
-    return `<section class="block"><h2>Process &amp; demo</h2><div class="gallery">${cells}</div></section>`;
+    return `<section class="block"><h2>${esc(I18N.s("block_gallery"))}</h2><div class="gallery">${cells}</div></section>`;
   }
 
   function paragraphs(val) {
@@ -183,9 +186,9 @@
     const next = PROJECTS[i + 1]; // older
     const link = (proj, label) =>
       proj
-        ? `<a class="nav-side" href="project.html?id=${encodeURIComponent(proj.id)}">${label} ${esc(proj.title)}</a>`
+        ? `<a class="nav-side" href="project.html?id=${encodeURIComponent(proj.id)}">${label} ${esc(t(proj.title))}</a>`
         : `<span class="nav-side"></span>`;
-    const home = `<a class="nav-home" href="index.html">Home</a>`;
+    const home = `<a class="nav-home" href="index.html">${esc(I18N.s("nav_home"))}</a>`;
     return link(next, "&larr;") + home + link(prev, "&rarr;");
   }
 

@@ -69,6 +69,35 @@ img, video { display: block; max-width: 100%; }
 .site-nav a:hover { color: var(--fg); }
 .site-nav a[aria-current="page"] { color: var(--fg); border-color: var(--line); }
 
+/* KO / EN switch — a segmented pill, injected into .site-nav by js/i18n.js. */
+.lang-toggle {
+  display: flex;
+  align-items: center;
+  margin-left: 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.lang-btn {
+  appearance: none;
+  border: 0;
+  background: none;
+  color: var(--fg-dim);
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 0.3rem 0.6rem;
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s;
+}
+.lang-btn:hover { color: var(--fg); }
+.lang-btn[aria-pressed="true"] {
+  background: var(--fg);
+  color: var(--bg);
+  cursor: default;
+}
+
 /* Home header keeps its stacked layout; the first row holds logo + nav. */
 .header-row {
   display: flex;
@@ -386,6 +415,7 @@ img, video { display: block; max-width: 100%; }
 
 .post-list { list-style: none; margin: 0; padding: 0; }
 .post-empty { color: var(--fg-dim); padding: 1.5rem 0; }
+.post-empty-alt { display: inline-block; margin-left: 0.5rem; color: var(--fg); }
 
 .post-item { border-top: 1px solid var(--line); }
 .post-item:last-child { border-bottom: 1px solid var(--line); }
@@ -531,6 +561,19 @@ img, video { display: block; max-width: 100%; }
   .home-header .site-nav a[aria-current="page"] {
     background: rgba(255, 255, 255, 0.92);
     border-color: transparent;
+    color: #000;
+  }
+  /* The KO/EN pill floats over the same scrim, so it needs the same treatment. */
+  .home-header .lang-toggle {
+    pointer-events: auto;
+    margin-left: 0.35rem;
+    background: rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(4px);
+    border-color: rgba(255, 255, 255, 0.18);
+  }
+  .home-header .lang-btn { color: var(--fg); padding: 0.35rem 0.55rem; }
+  .home-header .lang-btn[aria-pressed="true"] {
+    background: rgba(255, 255, 255, 0.92);
     color: #000;
   }
 
@@ -696,6 +739,211 @@ img, video { display: block; max-width: 100%; }
     gap: 1.5rem;
   }
   .vuze-stage { padding: 3.5rem 1rem 1.25rem; }
+}
+
+/* --- Teachable Arm demo ------------------------------------------------------ */
+.ta-demo .ta-hint {
+  color: var(--fg-dim);
+  font-size: 0.9rem;
+  margin: 0 0 1rem;
+}
+
+.ta-stage {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  /* the photo-studio grey the real arm was shot against */
+  background: radial-gradient(ellipse at 50% 35%, #26282c, #0b0c0e 75%);
+}
+.ta-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ta-class {
+  position: absolute;
+  top: 0.8rem;
+  left: 0.9rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  color: var(--fg-dim);
+  opacity: 0;
+  transition: opacity 0.25s ease, color 0.25s ease;
+}
+.ta-class.is-on {
+  opacity: 1;
+  color: #fff;
+}
+
+.ta-cam[hidden] { display: none; }
+.ta-cam {
+  position: absolute;
+  right: 0.8rem;
+  bottom: 0.8rem;
+  width: clamp(100px, 22%, 160px);
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transform: scaleX(-1);   /* mirror, like every selfie view */
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #000;
+}
+
+.ta-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+}
+.ta-btn {
+  padding: 0.55rem 1rem;
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--fg);
+  background: #17181c;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.25s, background 0.25s;
+}
+.ta-btn:hover { border-color: #565a63; }
+.ta-btn:focus-visible {
+  outline: 2px solid #8ea2ff;
+  outline-offset: 2px;
+}
+.ta-btn.is-active,
+.ta-cam-btn[aria-pressed="true"] {
+  border-color: #8ea2ff;
+  background: #1d2030;
+}
+.ta-cam-btn { margin-left: auto; }
+
+.ta-status {
+  color: var(--fg-dim);
+  font-size: 0.8rem;
+  margin: 0.6rem 0 0;
+  min-height: 1.2em;
+}
+
+@media (max-width: 700px) {
+  .ta-cam-btn { margin-left: 0; }
+}
+
+/* --- Smileface runner demo --------------------------------------------------- */
+.sf-demo .sf-hint {
+  color: var(--fg-dim);
+  font-size: 0.9rem;
+  margin: 0 0 1rem;
+}
+
+.sf-stage {
+  position: relative;
+  aspect-ratio: 16 / 6;
+  min-height: 220px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #0a0a0e;
+}
+.sf-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sf-cam-wrap[hidden] { display: none; }
+.sf-cam-wrap {
+  position: absolute;
+  right: 0.8rem;
+  top: 0.8rem;
+  width: clamp(96px, 20%, 150px);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sf-cam {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transform: scaleX(-1);   /* mirror, like every selfie view */
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #000;
+}
+
+/* Two live input meters: how much you're smiling, how far you're tilting. */
+.sf-meters {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.sf-meter {
+  height: 4px;
+  border-radius: 999px;
+  background: #23242a;
+  overflow: hidden;
+}
+.sf-meter i {
+  display: block;
+  height: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.08s linear;
+}
+.sf-meter-smile i { background: #ffd166; }
+.sf-meter-tilt i { background: #6f9cff; }
+
+.sf-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+}
+.sf-btn {
+  padding: 0.55rem 1rem;
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--fg);
+  background: #17181c;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.25s, background 0.25s;
+}
+.sf-btn:hover { border-color: #565a63; }
+.sf-btn:focus-visible {
+  outline: 2px solid #ffd166;
+  outline-offset: 2px;
+}
+.sf-cam-btn {
+  margin-left: auto;
+}
+.sf-cam-btn[aria-pressed="true"] {
+  border-color: #ffd166;
+  background: #2a2418;
+}
+
+.sf-status {
+  color: var(--fg-dim);
+  font-size: 0.8rem;
+  margin: 0.6rem 0 0;
+  min-height: 1.2em;
+}
+
+@media (max-width: 700px) {
+  .sf-stage { aspect-ratio: 4 / 3; }
+  .sf-cam-btn { margin-left: 0; }
 }
 
 /* --- Motion preference ----------------------------------------------------- */

@@ -1,34 +1,36 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Blog — JaeHwan So</title>
-  <meta name="description" content="Notes on building things." />
+  <title data-i18n="blog_title">Blog</title>
+  <meta name="description" data-i18n-attr="content:blog_desc" content="Notes on building things." />
   <link rel="stylesheet" href="css/style.css" />
+  <!-- In <head> on purpose: sets <html lang> before the first paint. -->
+  <script src="js/i18n.js"></script>
 </head>
 <body>
   <header class="site-header">
-    <a class="logo" href="index.html">JaeHwan So</a>
-    <nav class="site-nav" aria-label="Site">
-      <a href="index.html">Portfolio</a>
-      <a href="blog.html" aria-current="page">Blog</a>
+    <a class="logo" href="index.html" data-i18n="site_name">JaeHwan So</a>
+    <nav class="site-nav" data-i18n-attr="aria-label:nav_label" aria-label="Site">
+      <a href="index.html" data-i18n="nav_portfolio">Portfolio</a>
+      <a href="blog.html" aria-current="page" data-i18n="nav_blog">Blog</a>
     </nav>
   </header>
 
-  <main class="blog" aria-label="Blog">
+  <main class="blog" data-i18n-attr="aria-label:blog_title" aria-label="Blog">
     <header class="blog-head">
-      <h1 class="page-title">Blog</h1>
-      <p class="page-lede">Notes on building things.</p>
+      <h1 class="page-title" data-i18n="blog_title">Blog</h1>
+      <p class="page-lede" data-i18n="blog_desc">Notes on building things.</p>
     </header>
     <ol id="post-list" class="post-list">
-      <li class="post-empty">Loading&hellip;</li>
+      <li class="post-empty" data-i18n="blog_loading">Loading&hellip;</li>
     </ol>
   </main>
 
   <footer class="site-footer">
-    <p>&copy; <span id="year"></span> JaeHwan So</p>
-    <p class="belief-foot">Creativity matters for all.</p>
+    <p>&copy; <span id="year"></span> <span data-i18n="site_name">JaeHwan So</span></p>
+    <p class="belief-foot" data-i18n="site_belief">Creativity matters for all.</p>
   </footer>
 
   <script src="js/md.js"></script>

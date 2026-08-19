@@ -17,6 +17,8 @@
 // ============================================================================
 
 const POSTS = [
+  "ko-unipass-rf-exemption.md",
+  "unipass-rf-exemption.md",
   "how-this-blog-works.md",
   "hello-world.md",
 ];

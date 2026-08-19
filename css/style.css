@@ -496,6 +496,30 @@ img, video { display: block; max-width: 100%; }
 .post-body img { border-radius: var(--radius); }
 .post-body hr { border: none; border-top: 1px solid var(--line); margin: 2rem 0; }
 
+.post-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 1.4rem;
+  font-size: 0.95rem;
+  display: block;
+  overflow-x: auto;
+}
+.post-body th, .post-body td {
+  border-bottom: 1px solid var(--line);
+  padding: 0.55rem 0.8rem 0.55rem 0;
+  text-align: left;
+  vertical-align: top;
+  white-space: nowrap;
+}
+.post-body th {
+  color: var(--fg-dim);
+  font-weight: 600;
+  font-size: 0.85rem;
+  border-bottom-color: var(--fg-dim);
+}
+.post-body td:last-child, .post-body th:last-child { padding-right: 0; }
+.post-body tbody tr:last-child td { border-bottom: none; }
+
 .post-body blockquote {
   margin: 0 0 1.1rem;
   padding: 0.2rem 0 0.2rem 1rem;

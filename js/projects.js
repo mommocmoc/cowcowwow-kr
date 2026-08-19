@@ -309,6 +309,90 @@ const PROJECTS = [
     ],
   },
   {
+    id: "pose-play-music-2020",
+    year: 2020,
+    title: "Pose Play Music",
+    summary: {
+      ko: "포즈로 음악을 연주하는 웹 악기. 참가자가 각자 학습시킨 포즈 모델을 들고 접속하면, 서로의 연주가 실시간으로 한 화면에 모인다.",
+      en: "A web instrument you play with your posture. Each participant arrives with a pose model they trained themselves, and everyone's playing lands on one shared screen in real time.",
+    },
+    role: {
+      ko: "크리에이티브 테크놀로지스트 · 프로그램 설계 및 개발 (아트센터 나비 〈닥터 퓨처 스튜디오〉)",
+      en: "Creative Technologist · Program design and development (Art Center Nabi, Dr. Future Studio)",
+    },
+    background: {
+      ko: [
+        "AI를 다루는 수업은 대개 화면 앞에 앉은 채로 끝난다. 모델이 무엇을 하고 있는지 눈에 보이지 않으니 학생에게 남는 것은 정확도가 올랐다는 숫자뿐이다. 머리로 이해시키는 대신 몸으로 겪게 하면 어떨까 하는 생각에서 출발했다.",
+        "Pose Play Music은 웹캠 앞에 선 사람의 자세를 최대 여덟 개까지 분류해 자세마다 다른 음을 내는 악기다. 참가자는 Teachable Machine에서 자기 몸으로 포즈를 학습시킨 뒤 그 모델의 공유 URL을 접속 화면에 붙여 넣는다. 남이 만들어 둔 악기를 받아 쓰는 것이 아니라, 각자 자기 몸에 맞춘 악기를 들고 들어오는 셈이다.",
+        "여기에 서버를 붙여 혼자 놀다 끝나지 않게 했다. Feathers와 Socket.IO로 접속자 전원의 현재 포즈를 주고받아, 누가 지금 어떤 자세를 취하고 있는지가 모두의 화면에 함께 뜬다. 개인 악기 여러 대가 모이면 합주가 된다.",
+      ],
+      en: [
+        "Most AI classes end with everyone still sitting in front of a screen. The model's work is invisible, so what the student takes away is a number that went up. I wanted to start somewhere else: let them feel the model instead of being told about it.",
+        "Pose Play Music sorts the posture of whoever stands in front of the webcam into as many as eight classes, and gives each one its own note. Participants train the poses on their own bodies in Teachable Machine, then paste that model's share URL into the login screen. Nobody is handed a finished instrument — each person walks in carrying one fitted to their own body.",
+        "A server keeps it from being a solitary toy. Feathers and Socket.IO pass every connected player's current pose around, so who is holding which posture right now shows up on everyone's screen. Enough personal instruments in one room make an ensemble.",
+      ],
+    },
+    sections: [
+      {
+        heading: { ko: "동작 방식", en: "How it works" },
+        list: {
+          ko: [
+            "학습 — 참가자가 Teachable Machine 포즈 프로젝트에서 자기 몸으로 클래스를 만들고, 공유 URL을 접속 화면에 입력한다. 설치할 것이 없다.",
+            "연주 — 웹캠 영상 위에 인식된 골격이 겹쳐 그려지고, 클래스마다 C5부터 C6까지의 음이 배정된다. 자세를 바꾸면 음이 바뀐다.",
+            "음색 — 사인·톱니·사각·삼각파 네 가지 오실레이터에 카시오 신스, 피아노, 드럼 샘플러를 더해 일곱 가지 중에서 고른다. Tone.js가 음원을 맡는다.",
+            "합주 — 접속자 전원의 이름과 지금 취한 자세가 서버를 거쳐 모두의 화면에 실시간으로 뜬다.",
+          ],
+          en: [
+            "Train — the participant builds pose classes with their own body in a Teachable Machine pose project and pastes the share URL into the login screen. Nothing to install.",
+            "Play — the detected skeleton is drawn over the webcam feed, and each class is assigned a note from C5 up to C6. Change your posture, change the note.",
+            "Timbre — seven voices to choose from: sine, sawtooth, square and triangle oscillators plus Casio, piano and drum samplers, all driven by Tone.js.",
+            "Ensemble — every connected player's name and current posture travel through the server and appear on everyone's screen in real time.",
+          ],
+        },
+      },
+      {
+        heading: { ko: "만들면서 정한 것", en: "Decisions that shaped it" },
+        list: {
+          ko: [
+            "분류 확률이 0.90을 넘고 직전 프레임보다 크게 뛰어오른 순간에만 소리를 내도록 했다. 매 프레임 소리를 내면 악기가 아니라 소음이 된다. 연속적인 확률값을 이산적인 타건으로 바꾸는 이 문턱이 연주감을 좌우했다.",
+            "공용 모델 하나를 나눠 쓰지 않고 참가자마다 따로 가져오게 했다. 키와 체형이 다르면 남의 모델은 내 몸을 잘 알아보지 못한다. 이 실패가 오히려 학습 데이터가 무엇인지 설명해 주는 장면이 됐다.",
+            "인식된 골격을 화면에 그려 모델이 무엇을 보고 있는지 드러냈다. 소리가 나지 않을 때 참가자가 스스로 원인을 찾을 수 있는 유일한 단서였다.",
+          ],
+          en: [
+            "A sound fires only when a class clears 0.90 confidence and jumps sharply from the previous frame. Firing every frame gives you noise, not an instrument; that threshold — turning a continuous probability into a discrete keystroke — is what decided whether it felt playable.",
+            "Rather than sharing one common model, every participant brings their own. A model trained on someone else's height and build reads your body badly — and that failure turned out to be the clearest possible lesson about what training data is.",
+            "Drawing the detected skeleton over the video exposed what the model was actually looking at. When no sound came out, it was the only clue a participant had for working out why.",
+          ],
+        },
+      },
+    ],
+    stack: [
+      "Teachable Machine (Pose)",
+      "TensorFlow.js",
+      "Tone.js",
+      "Feathers.js",
+      "Socket.IO",
+      "Express",
+      "jQuery",
+      "Heroku",
+    ],
+    learned: {
+      ko: [
+        "추상적인 모델을 몸에 연결하자 설명이 필요 없어졌다. 인식이 실패하는 순간이 곧 학습 데이터에 대한 수업이 됐고, 이 접근은 이듬해 Teachable Arm에서 로봇 팔로 이어졌다.",
+        "실시간 상호작용에서는 정확도보다 반응의 타이밍이 경험을 좌우한다. 임계값과 트리거 조건을 만지작거린 시간이 모델 자체를 손본 시간보다 길었다.",
+        "혼자 쓰는 도구에 서버를 붙여 서로가 보이게 하자 성격이 달라졌다. 각자 연습하던 방이 합주실이 됐다.",
+      ],
+      en: [
+        "Wiring an abstract model to the body removed the need to explain it. Every failed recognition became the lesson about training data — an approach I carried into Teachable Arm the following year, with a robot arm in place of sound.",
+        "In real-time interaction, the timing of the response matters more than accuracy. I spent longer tuning thresholds and trigger conditions than I spent on the model itself.",
+        "Adding a server so players could see each other changed what the tool was. A room where everyone practised alone became a room where they played together.",
+      ],
+    },
+    links: [
+      { label: "GitHub", url: "https://github.com/mommocmoc/pose-play-music" },
+    ],
+  },
+  {
     id: "smileface-2022",
     year: 2022,
     yearLabel: "2017–2024",
@@ -562,44 +646,6 @@ const PROJECTS = [
         url: "https://github.com/mommocmoc/say-00",
       },
     ],
-  },
-  {
-    id: "sample-2021",
-    year: 2021,
-    title: { ko: "중간 시기 프로젝트", en: "Mid-career Project" },
-    summary: { ko: "더 크고 야심찬 작업.", en: "A bigger, more ambitious build." },
-    poster: "media/sample-2021.jpg",
-    video: "media/sample-2021.mp4",
-    role: { ko: "리드 개발자", en: "Lead Developer" },
-    background: {
-      ko: "여기에 프로젝트의 이야기를 채우세요.",
-      en: "Replace this with the story behind the project.",
-    },
-    stack: ["React", "Node.js", "WebGL"],
-    learned: {
-      ko: ["다음에는 무엇을 다르게 할지."],
-      en: ["What you'd do differently next time."],
-    },
-    links: [],
-  },
-  {
-    id: "sample-2026",
-    year: 2026,
-    title: { ko: "최신 프로젝트", en: "Latest Project" },
-    summary: { ko: "지금 작업 중인 것.", en: "What you're working on now." },
-    poster: "media/sample-2026.jpg",
-    video: "media/sample-2026.mp4",
-    role: { ko: "크리에이티브 테크놀로지스트", en: "Creative Technologist" },
-    background: {
-      ko: "가장 최근 작업 — 맨 위에 두세요.",
-      en: "The most recent work — keep this at the top.",
-    },
-    stack: ["TypeScript", "Three.js", "GLSL"],
-    learned: {
-      ko: ["이 작업이 향하는 방향."],
-      en: ["Where this is heading next."],
-    },
-    links: [],
   },
 ];
 

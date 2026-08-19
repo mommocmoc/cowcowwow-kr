@@ -80,8 +80,9 @@ Add or edit an entry in the `PROJECTS` array in `js/projects.js` and drop the
 referenced files into `media/`; both pages update automatically. The field
 schema is documented in the header comment of that file (`id`, `year`,
 `yearLabel`, `title`, `summary`, `poster`, `video`, `role`, `background`,
-`sections`, `gallery`, `stack`, `learned`, `links`). `sample-2021` and
-`sample-2026` are placeholder templates — their media files don't exist yet.
+`sections`, `gallery`, `stack`, `learned`, `links`). Every entry in the array
+is real, shipped work — there are no placeholder templates; copy an existing
+block as the starting point for a new one.
 
 Write every user-facing string as a `{ ko, en }` pair (see "Bilingual site").
 A plain string still works and renders in both languages — use that only when
@@ -151,8 +152,15 @@ Detail-page video autoplays muted with a sound-toggle button to opt into audio.
 Standing tasks the owner wants tracked across sessions — check this list when
 asked "what's pending" and remove items once done:
 
-- **Say "00" Cam media** (added 2026-08-07): `say-00-cam-2026` is the only entry
-  with no `poster`/`video` — the source repo (`~/say-00`, public at
+- **Pose Play Music media** (added 2026-08-19): `pose-play-music-2020` has no
+  `poster`/`video` — footage from the 2020 Art Center Nabi sessions hasn't been
+  located yet. Its card renders as an empty tile and the detail page drops the
+  hero block. When a clip turns up, encode it per `media/README.md` to
+  `media/2020-pose-play-music.mp4` + `.jpg` and add the two fields.
+  The entry's prose is written from the source repo
+  (`mommocmoc/pose-play-music`); no participant/impact numbers are claimed yet.
+- **Say "00" Cam media** (added 2026-08-07): `say-00-cam-2026` has no
+  `poster`/`video` — the source repo (`~/say-00`, public at
   `mommocmoc/say-00`) ships no footage. Its card renders as an empty tile and
   the detail page drops the hero block entirely. When a screen recording of the
   app exists, encode it per `media/README.md` to

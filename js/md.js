@@ -9,7 +9,7 @@
 // `[inline, lists]`, and indented `- item` block lists.
 // Supported Markdown: #–###### headings, paragraphs, **bold**, *italic*,
 // ~~strike~~, `code`, ``` fenced code blocks, [links](url), ![images](src),
-// > blockquotes, -/* and 1. lists, and --- rules.
+// > blockquotes, -/* and 1. lists, | pipe tables |, and --- rules.
 
 (function () {
   // --- Frontmatter -----------------------------------------------------------
@@ -52,6 +52,7 @@
     let para = [];     // pending paragraph lines
     let listTag = null; // "ul" | "ol" while inside a list
     let quote = [];    // pending blockquote lines
+    let tbl = [];      // pending | pipe table | rows
     let fence = null;  // { lang, code } while inside ``` … ```
 
     const flushPara = () => {
@@ -67,7 +68,30 @@
         html.push(`<blockquote><p>${inline(quote.join("\n"))}</p></blockquote>`);
       quote = [];
     };
-    const flushAll = () => { flushPara(); closeList(); flushQuote(); };
+    // A table is a run of `| … |` lines whose 2nd line is a `| --- |` delimiter.
+    // Anything else that starts with a pipe falls back to plain paragraphs.
+    const flushTable = () => {
+      if (!tbl.length) return;
+      const rows = tbl; tbl = [];
+      const cells = (r) => r.replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
+      const isSep = rows.length > 1 && /-/.test(rows[1]) && /^[\s|:-]+$/.test(rows[1]);
+      if (!isSep) { rows.forEach((r) => html.push(`<p>${inline(r)}</p>`)); return; }
+      const align = cells(rows[1]).map((c) =>
+        /^:-+:$/.test(c) ? ' style="text-align:center"'
+        : /^-+:$/.test(c) ? ' style="text-align:right"' : ""
+      );
+      const out = ["<table>", "<thead>", "<tr>"];
+      cells(rows[0]).forEach((c, i) => out.push(`<th${align[i] || ""}>${inline(c)}</th>`));
+      out.push("</tr>", "</thead>", "<tbody>");
+      rows.slice(2).forEach((r) => {
+        out.push("<tr>");
+        cells(r).forEach((c, i) => out.push(`<td${align[i] || ""}>${inline(c)}</td>`));
+        out.push("</tr>");
+      });
+      out.push("</tbody>", "</table>");
+      html.push(out.join("\n"));
+    };
+    const flushAll = () => { flushPara(); closeList(); flushQuote(); flushTable(); };
 
     for (const line of lines) {
       if (fence) {
@@ -77,6 +101,13 @@
       }
       const open = line.match(/^```(\S*)\s*$/);
       if (open) { flushAll(); fence = { lang: open[1], code: [] }; continue; }
+
+      if (/^\s*\|.*\|\s*$/.test(line)) {
+        flushPara(); closeList(); flushQuote();
+        tbl.push(line.trim());
+        continue;
+      }
+      flushTable();
 
       if (!line.trim()) { flushAll(); continue; }
 

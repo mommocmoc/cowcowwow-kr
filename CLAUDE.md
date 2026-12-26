@@ -24,7 +24,11 @@ Then open <http://localhost:8000>. There is no build, lint, or test tooling.
 Four pages share one stylesheet; all pages carry the same `.site-nav`
 (Work / Blog, plus the KO/EN switch) in the header:
 
-- `index.html` → `js/main.js` — featured live work, then Archive & Past Experiments.
+- `index.html` → `js/main.js` — featured live work, then Early Experiments & R&D,
+  plus a short studio intro and inquiry CTA above the footer.
+- `404.html` — bilingual not-found page. `sitemap.xml`, `robots.txt`, `_headers`
+  (preview `noindex`), `assets/og-image.png`, and `assets/apple-touch-icon.png`
+  cover share cards and crawl defaults.
 - `project.html?id=<slug>` → `js/project.js` — detail page for one project,
   selected by the `?id=` query param.
 - `blog.html` → `js/blog.js` — blog list; `post.html?id=<slug>` → `js/post.js`

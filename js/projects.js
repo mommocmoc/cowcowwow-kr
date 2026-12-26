@@ -23,6 +23,7 @@
 //    links     array of { label, url } — optional
 //    featured  true for live flagship work shown above the archive
 //    live      URL of a running product — optional; cards get a Try Live link
+//    demo      true when the detail page has an in-page interactive demo
 //    cardTitle optional name shown on the main-page card
 //    cardSummary optional shorter summary for the main-page card
 //    portrait  true when the clip/poster is vertical
@@ -359,6 +360,10 @@ const PROJECTS = [
     featured: true,
     portrait: true,
     live: "https://beaverrocks.ahhaohho.com",
+    tags: {
+      ko: ["LED 월", "웹캠 인터랙션", "전시"],
+      en: ["LED wall", "Webcam interaction", "Exhibition"],
+    },
     date: {
       ko: "2026.12.18–20",
       en: "Dec 18–20, 2026",
@@ -454,6 +459,7 @@ const PROJECTS = [
   {
     id: "vuze-2017",
     year: 2017,
+    demo: true,
     title: "VUZE",
     summary: {
       ko: "라이브 공연을 위해 직접 만든 제스처 악기. 빛을 뮤즈 삼아 연주하다.",
@@ -633,6 +639,7 @@ const PROJECTS = [
   {
     id: "teachable-arm-2019",
     year: 2019,
+    demo: true,
     title: "Teachable Arm",
     summary: {
       ko: "설치도 코딩도 없이 교사가 몇 분 만에 AI를 학습시킬 수 있는 브라우저 기반 머신러닝 앱과 로봇 팔 키트.",
@@ -809,7 +816,12 @@ const PROJECTS = [
     year: 2022,
     yearLabel: "2017–2024",
     featured: true,
+    demo: true,
     live: "https://smileface-arcade.cowcowwow.kr/",
+    tags: {
+      ko: ["얼굴 컨트롤러", "아케이드", "접근성"],
+      en: ["Face controller", "Arcade", "Accessibility"],
+    },
     cardTitle: "Smileface Arcade",
     title: "Smileface",
     summary: {
@@ -923,6 +935,7 @@ const PROJECTS = [
         "내가 만든 가장 가치 있는 자산은 게임 자체가 아닌 그 바탕이 된 인프라 레이어였다. SDK로의 전환이 서비스보다 긴 생명력을 부여해 주었다.",
         "접근성은 단순 체크리스트가 아닌 디자인적 과제다. '두 손 조작이 어려운 사용자'라는 질문에서 시작했기에 보다 독창적인 매커닉이 탄생했다.",
         "경험이 핵심인 아이디어일수록 유통 방식 자체가 제품 디자인의 일부가 된다. 설치형 빌드에서 웹 브라우저 링크로의 전환이 유저 접점을 폭발적으로 확장시켰다.",
+        "만들기, 출시, 피드백 읽기, 우선순위 정하기, 업데이트, 그리고 스스로 비용을 감당할 수 있는지까지 — 메이커로서 전체 사이클을 직접 돌려 본 경험이, 지금은 그 과정이 얼마나 드는지 짐작하지 않고 관리하게 해 준다.",
       ],
       en: [
         "Cutting scope isn't losing the vision — keeping exactly one core mechanic is what got a build in front of players at all.",
@@ -953,6 +966,10 @@ const PROJECTS = [
     year: 2026,
     featured: true,
     live: "https://say-00-cam.cowcowwow.kr/",
+    tags: {
+      ko: ["음성 AI", "카메라", "에이전트"],
+      en: ["Voice AI", "Camera", "Agent"],
+    },
     title: 'Say "00" Cam',
     summary: {
       ko: '"세이 ○○"라고 외치면 자동으로 셔터를 누르고, 사진 속 피사체를 지정한 재질로 실시간 합성해 내는 음성 AI 카메라.',

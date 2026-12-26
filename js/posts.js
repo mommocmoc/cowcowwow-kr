@@ -19,6 +19,7 @@
 const POSTS = [
   "ko-unipass-rf-exemption.md",
   "unipass-rf-exemption.md",
-  "how-this-blog-works.md",
-  "hello-world.md",
+  // Placeholder English notes stay in /posts but are unpublished:
+  // "how-this-blog-works.md",
+  // "hello-world.md",
 ];

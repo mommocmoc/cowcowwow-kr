@@ -109,6 +109,15 @@
       }
     });
 
+    const intro = document.querySelector(".studio-intro");
+    const footer = document.querySelector(".home-footer");
+    const pastFeed = [intro, footer].some((el) => {
+      if (!el) return false;
+      const r = el.getBoundingClientRect();
+      return r.top < window.innerHeight * 0.72 && r.bottom > window.innerHeight * 0.2;
+    });
+    dots.classList.toggle("is-away", pastFeed);
+
     if (best === current) return;
     if (current) {
       const prev = items.find((i) => i.card === current);
@@ -168,6 +177,12 @@
 
     media.append(poster, video);
     if (p.video) media.appendChild(badge); // no clip, nothing to play
+    if (p.demo) {
+      const demo = document.createElement("span");
+      demo.className = "card-demo";
+      demo.textContent = I18N.s("try_demo");
+      media.appendChild(demo);
+    }
 
     const meta = document.createElement("div");
     meta.className = "card-meta";

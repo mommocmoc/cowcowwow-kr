@@ -23,6 +23,16 @@
 //    live      URL of a running product — optional; cards get a Try Live link
 //    cardTitle optional name shown on the main-page card
 //    portrait  true when the clip/poster is vertical
+//    subtitle  optional line under the detail-page title
+//    client    optional { label, url } badge linking to the client
+//    date      optional display date (e.g. "2026.09"); falls back to yearLabel/year
+//    tags      optional array of short role/category labels
+//    heroAspect optional CSS aspect-ratio for the detail hero (e.g. "3 / 4")
+//    videoPoster optional poster for the detail-page player (defaults to poster)
+//    videoControls true to show native video controls on the detail page
+//    curriculum optional { heading, items: [{ time, title, body }] }
+//    galleries optional extra photo sections:
+//              [{ heading, items: [{ image, caption, badge, portrait }] }]
 //
 //  --- Bilingual values ------------------------------------------------------
 //  Any user-facing value may be a plain string or a `{ ko, en }` pair. The
@@ -44,6 +54,253 @@
 // ============================================================================
 
 const PROJECTS = [
+  {
+    id: "prag-workshop-2026",
+    year: 2026,
+    yearLabel: "2026.09",
+    featured: true,
+    portrait: true,
+    heroAspect: "3 / 4",
+    videoControls: true,
+    title: {
+      ko: "PRAG × 노플라스틱선데이 — AI 하드웨어 R&D & 워크숍",
+      en: "PRAG × No Plastic Sunday — AI Hardware R&D & Workshop",
+    },
+    cardTitle: {
+      ko: "PRAG × 노플라스틱선데이",
+      en: "PRAG × No Plastic Sunday",
+    },
+    subtitle: "Hello, (Physical Computing) World",
+    summary: {
+      ko: "재활용 플라스틱 제조 팀을 위한 맞춤 ESP32-S3 AI 카메라 시제품과 180분 핸즈온 워크숍. 공개된 오픈소스 폼팩터로는 진행이 어려워, 보드 리서치부터 펌웨어, 현장 수업까지 새로 만들었다.",
+      en: "A custom ESP32-S3 AI camera prototype and a 180-minute hands-on workshop for a recycled-plastic manufacturing team. The published open-source form factor could not run as-is, so the board, firmware, and classroom were built from scratch.",
+    },
+    poster: "media/prag-workshop/prag-workshop-05-camera-devices-and-batteries-yellow-crate.jpg",
+    video: "media/prag-workshop/prag-workshop-overview.mp4",
+    videoPoster: "media/prag-workshop/prag-workshop-poster.jpg",
+    client: {
+      label: { ko: "PRAG / 노플라스틱선데이", en: "PRAG / No Plastic Sunday" },
+      url: "https://noplasticsunday.com/",
+    },
+    date: {
+      ko: "2026.09.04 · 13:00–16:00 · WAPLACE PRAG",
+      en: "2026.09.04 · 13:00–16:00 · WAPLACE PRAG",
+    },
+    tags: {
+      ko: ["크리에이티브 하드웨어 R&D", "시제품 엔지니어링", "팀 워크숍"],
+      en: ["Creative Hardware R&D", "Prototype Engineering", "Team Workshop"],
+    },
+    role: {
+      ko: "크리에이티브 하드웨어 R&D · 시제품 엔지니어링 · 팀 워크숍",
+      en: "Creative Hardware R&D · Prototype Engineering · Team Workshop",
+    },
+    background: {
+      ko: [
+        "주식회사 프래그(PRAG Corp.)는 재활용 플라스틱 제품 브랜드 노플라스틱선데이를 운영한다. NFC 스마트 굿즈와 BLE 트래커도 만들고 있지만, 팀은 물리 폼팩터와 그 연결 기기를 넘어 작은 AI 디지털 디바이스로 나아가고 싶어 했다. 다만 피지컬 컴퓨팅 경험은 없었다.",
+        "처음 요청은 오픈소스 ImageGenCam 콘셉트(imagegencam.com)를 중심으로 한 팀 워크숍이었다. 사진을 찍고 생성형 AI로 다시 그리는 DIY 카메라다. 공개된 폼팩터는 Raspberry Pi Zero 2 W, 디스플레이 HAT, 배터리 보드, 3D 프린트 셸을 전제로 한다.",
+        "그 구성 그대로는 이번 워크숍에서 돌릴 수 없었다. 그래서 Studio Cowcowwow가 보드를 다시 고르고, 부품을 구하고, 휴대용 시제품을 직접 만든 뒤, 같은 팀이 자기 손으로 기기를 완성하는 180분 수업까지 이어갔다.",
+      ],
+      en: [
+        "PRAG Corp. (주식회사 프래그) operates No Plastic Sunday, a recycled-plastic product brand that also develops NFC smart goods and BLE trackers. The team wanted to move beyond physical form factors and those connected products toward small AI-powered digital devices — and they had no prior physical-computing experience.",
+        "The first request was a team workshop built around the open-source ImageGenCam concept (imagegencam.com): a DIY camera that shoots a photo and reimagines it with generative AI. The published form factor assumes a Raspberry Pi Zero 2 W, a display HAT, a battery board, and a 3D-printed shell.",
+        "That stack was not feasible to run as-is for this workshop. Studio Cowcowwow independently researched the board, sourced the parts, and engineered a portable prototype, then carried the same work into a 180-minute class where the team built the devices themselves.",
+      ],
+    },
+    sections: [
+      {
+        heading: {
+          ko: "맞춤 ESP32-S3 R&D와 시제품",
+          en: "Custom ESP32-S3 R&D and prototype",
+        },
+        body: {
+          ko: [
+            "시제품은 Waveshare ESP32-S3-Touch-LCD-2-C 위에 올렸다. 카메라, microSD, LiPo 배터리를 붙여 손에 들고 다닐 수 있는 휴대용 기기로 만들었다. 공개된 ImageGenCam 키트를 그대로 조립하는 대신, 워크숍 현장에서 연결하고 올리고 고칠 수 있는 보드를 기준으로 다시 설계했다.",
+            "펌웨어는 AI 생성 이미지 카메라 파이프라인을 Gemini API로 옮기고, 터치스크린 스타일 필터 UI를 붙였다. OFF는 원본, CRYN은 크레용, GHBL은 지브리풍, WATR은 수채화다. 같은 보드에서 돌아가는 두 번째 펌웨어는 참가자가 직접 고치는 애니메이션 픽셀 아트 디지털 명찰이다.",
+          ],
+          en: [
+            "The prototype is built on the Waveshare ESP32-S3-Touch-LCD-2-C, with a camera, microSD, and a LiPo battery, so the board can be held and carried as a handheld device. Instead of assembling the published ImageGenCam kit, the hardware was redesigned around a board the workshop could connect, flash, and debug in the room.",
+            "The firmware ports the AI generative-image camera pipeline to the Gemini API, with a touchscreen style-filter UI: OFF for the original frame, CRYN for crayon, GHBL for Ghibli, and WATR for watercolor. A second firmware on the same board is a custom animated pixel-art digital name tag that each participant edits.",
+          ],
+        },
+      },
+      {
+        heading: { ko: "결과", en: "Outcome" },
+        body: {
+          ko: [
+            "참가자 전원이 동작하는 휴대용 AI 생성 이미지 카메라와, 자기만의 애니메이션 픽셀 아트 디지털 명찰을 만들어 가져갔다. 재활용 플라스틱을 제조하던 팀에게는 피지컬 컴퓨팅과 AI 시제품을 처음부터 끝까지 통과한 첫 경험이었다.",
+            "공개된 폼팩터로는 수업을 열 수 없었기 때문에, 리서치와 시제품과 워크숍이 한 줄로 이어졌다. 보드를 고르는 일부터 수료 후 기기를 들고 나가는 일까지가 이번 작업의 범위였다.",
+          ],
+          en: [
+            "Every participant built and took home a working handheld AI generative-image camera and their own custom animated pixel-art digital name tag. For a recycled-plastic manufacturing team, it was a first end-to-end physical computing and AI prototyping experience.",
+            "Because the published form factor could not carry the class, the research, the prototype, and the workshop stayed on one line. The scope ran from choosing the board to walking out with a finished device.",
+          ],
+        },
+      },
+    ],
+    curriculum: {
+      heading: {
+        ko: "180분 핸즈온 커리큘럼 — Hello, (Physical Computing) World",
+        en: "180-minute hands-on curriculum — Hello, (Physical Computing) World",
+      },
+      items: [
+        {
+          time: { ko: "40분", en: "40 min" },
+          title: { ko: "셋업", en: "Setup" },
+          body: {
+            ko: "보드 연결과 Arduino IDE / Google Antigravity 설치",
+            en: "Board connection and Arduino IDE / Google Antigravity setup",
+          },
+        },
+        {
+          time: { ko: "20분", en: "20 min" },
+          title: { ko: "조립", en: "Assemble" },
+          body: {
+            ko: "ESP32-S3 보드, 카메라, microSD 조립",
+            en: "ESP32-S3 board, camera, and microSD assembly",
+          },
+        },
+        {
+          time: { ko: "30분", en: "30 min" },
+          title: { ko: "Hello, Board!", en: "Hello, Board!" },
+          body: {
+            ko: "첫 펌웨어 업로드와 터치스크린 / microSD / 카메라 테스트",
+            en: "First firmware upload and touchscreen / microSD / camera test",
+          },
+        },
+        {
+          time: { ko: "60분", en: "60 min" },
+          title: { ko: "코딩", en: "Coding" },
+          body: {
+            ko: "AI 생성 이미지 카메라 코드 워크스루와 커스텀 프롬프트 / 픽셀 아트 명찰 커스터마이즈",
+            en: "AI generative-image camera code walkthrough and custom prompt / pixel-art name tag customization",
+          },
+        },
+        {
+          time: { ko: "30분", en: "30 min" },
+          title: { ko: "디자인 & 빌드", en: "Design & Build" },
+          body: {
+            ko: "완성한 기기 프로토타이핑과 테스트",
+            en: "Prototyping and testing finished devices",
+          },
+        },
+      ],
+    },
+    galleries: [
+      {
+        heading: { ko: "워크숍 현장", en: "Workshop photos" },
+        items: [
+          {
+            image: "media/prag-workshop/prag-workshop-01-camera-device-at-waplace-prag-sign.jpg",
+            portrait: true,
+            caption: {
+              ko: "WAPLACE PRAG 사인 앞에서 든 ESP32-S3 AI 카메라. 라이브 뷰파인더에 OFF / CRYN / GHBL / WATR 스타일 버튼이 보인다.",
+              en: "An ESP32-S3 AI camera held up in front of the WAPLACE PRAG sign, with OFF / CRYN / GHBL / WATR style buttons on the live viewfinder.",
+            },
+          },
+          {
+            image: "media/prag-workshop/prag-workshop-02-participants-coding-around-table.jpg",
+            caption: {
+              ko: "스튜디오 테이블에 둘러앉아 코딩하는 PRAG 팀. 큰 화면에는 Antigravity IDE가, 벽에는 노플라스틱선데이 재활용 플라스틱 키링이 걸려 있다.",
+              en: "The PRAG team coding around the studio table, with Antigravity IDE on the big display and No Plastic Sunday recycled-plastic keychains on the wall.",
+            },
+          },
+          {
+            image: "media/prag-workshop/prag-workshop-03-device-screen-character-select.jpg",
+            portrait: true,
+            caption: {
+              ko: "참가자의 Waveshare ESP32-S3-Touch-LCD-2-C에 올라간 맞춤 픽셀 아트 디지털 명찰.",
+              en: "A participant's Waveshare ESP32-S3-Touch-LCD-2-C displaying a custom pixel-art digital name tag.",
+            },
+          },
+          {
+            image: "media/prag-workshop/prag-workshop-04-participant-laptop-ai-generated-image.jpg",
+            caption: {
+              ko: "ESP32-S3 보드에 연결한 노트북에서 맞춤 픽셀 아트 스프라이트를 그리는 참가자.",
+              en: "A participant designing custom pixel-art sprites on a laptop plugged into their ESP32-S3 board.",
+            },
+          },
+          {
+            image: "media/prag-workshop/prag-workshop-05-camera-devices-and-batteries-yellow-crate.jpg",
+            portrait: true,
+            caption: {
+              ko: "노란 재활용 플라스틱 크레이트 위에 늘어놓은 완성 ESP32-S3 기기와 LiPo 배터리.",
+              en: "Finished ESP32-S3 devices and LiPo batteries laid out on the yellow recycled-plastic crate.",
+            },
+          },
+        ],
+      },
+      {
+        heading: {
+          ko: "참가자 DIY ESP32-S3 AI 카메라로 찍은 사진",
+          en: "Shot on participants' DIY ESP32-S3 AI cameras",
+        },
+        items: [
+          {
+            image: "media/prag-workshop/ai-sample-01-waplace-prag-watercolor.jpg",
+            badge: "WATR",
+            caption: {
+              ko: "WAPLACE PRAG 사인을 수채화 스타일 WATR로 변환한 결과.",
+              en: "Watercolor-style WATR output of the WAPLACE PRAG sign.",
+            },
+          },
+          {
+            image: "media/prag-workshop/ai-sample-02-atrium-ghibli.jpg",
+            badge: "GHBL",
+            caption: {
+              ko: "WAPLACE PRAG 건물 아트리움을 지브리 스타일 GHBL로 변환한 결과.",
+              en: "Ghibli-style GHBL output of the WAPLACE PRAG building atrium.",
+            },
+          },
+          {
+            image: "media/prag-workshop/ai-sample-03-studio-pegboard-crayon.jpg",
+            badge: "CRYN",
+            caption: {
+              ko: "노플라스틱선데이 스튜디오 페그보드 벽을 크레용 스타일 CRYN으로 변환한 결과.",
+              en: "Crayon-style CRYN output of the No Plastic Sunday studio pegboard wall.",
+            },
+          },
+          {
+            image: "media/prag-workshop/ai-sample-04-street-crayon.jpg",
+            badge: "CRYN",
+            caption: {
+              ko: "스튜디오 바깥 거리를 크레용 스타일 CRYN으로 변환한 결과.",
+              en: "Crayon-style CRYN output of the street outside the studio.",
+            },
+          },
+        ],
+      },
+    ],
+    stack: [
+      "Waveshare ESP32-S3-Touch-LCD-2-C",
+      "ESP32-S3",
+      "Arduino IDE",
+      "Google Antigravity",
+      "Gemini API",
+      "Camera + microSD + LiPo",
+    ],
+    learned: {
+      ko: [
+        "공개된 메이커 키트가 있어도, 팀의 경험과 현장 시간에 맞는 폼팩터가 아니면 수업이 성립하지 않는다. 보드를 다시 고르는 일이 커리큘럼의 첫 단계였다.",
+        "피지컬 컴퓨팅이 처음인 팀에게는 납땜 키트보다, 연결하고 올리고 화면에서 바로 확인되는 휴대용 보드가 180분 안에 끝나는 단위였다.",
+        "스타일 필터를 OFF / CRYN / GHBL / WATR처럼 짧은 터치 버튼으로 두면, 생성 모델을 설명하기 전에 결과부터 손에 쥘 수 있다.",
+      ],
+      en: [
+        "A published maker kit still fails the class if its form factor does not match the team's experience and the hours in the room. Choosing the board again was the first curriculum step.",
+        "For a team new to physical computing, a handheld board that connects, flashes, and shows a result on its own screen is a unit that can finish inside 180 minutes.",
+        "Short touch buttons — OFF, CRYN, GHBL, WATR — let people hold a generated result before anyone has to explain the model.",
+      ],
+    },
+    links: [
+      {
+        label: { ko: "노플라스틱선데이", en: "No Plastic Sunday" },
+        url: "https://noplasticsunday.com/",
+      },
+      {
+        label: { ko: "ImageGenCam (참고 콘셉트)", en: "ImageGenCam (reference concept)" },
+        url: "https://imagegencam.com/",
+      },
+    ],
+  },
   {
     id: "beaverrocks-2026",
     year: 2026,

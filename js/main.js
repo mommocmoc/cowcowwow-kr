@@ -130,7 +130,7 @@
     // Every user-facing field goes through t() first: it returns plain strings
     // untouched and resolves { ko, en } pairs to the active language.
     const title = t(p.cardTitle) || t(p.title);
-    const summary = t(p.summary);
+    const summary = t(p.cardSummary) || t(p.summary);
 
     const card = document.createElement("article");
     card.className = "card";

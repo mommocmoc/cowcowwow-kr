@@ -38,6 +38,8 @@ Four pages share one stylesheet; all pages carry the same `.site-nav`
   See "Bilingual site" below.
 - `css/style.css` — all styling, CSS-variable theming at `:root`.
 - `media/` — per-project `.mp4` clips (muted) and optional poster `.jpg`s.
+  A project with several stills can keep them in a subfolder
+  (`media/prag-workshop/`).
 - `posts/` — one Markdown file per blog post (YAML frontmatter + body).
 
 ### Bilingual site (Korean and English)
@@ -82,7 +84,8 @@ Add or edit an entry in the `PROJECTS` array in `js/projects.js` and drop the
 referenced files into `media/`; both pages update automatically. The field
 schema is documented in the header comment of that file (`id`, `year`,
 `yearLabel`, `title`, `summary`, `poster`, `video`, `role`, `background`,
-`sections`, `gallery`, `stack`, `learned`, `links`). Every entry in the array
+`sections`, `gallery`, `galleries`, `curriculum`, `client`, `stack`,
+`learned`, `links`). Every entry in the array
 is real, shipped work — there are no placeholder templates; copy an existing
 block as the starting point for a new one.
 

@@ -23,33 +23,58 @@
   const title = t(p.title);
   document.title = I18N.docTitle(title);
 
+  // When a curriculum block is present, every custom section except the last
+  // (Outcome) sits above the timed agenda; Outcome follows it.
+  const allSections = t(p.sections) || [];
+  const leadSections = p.curriculum ? allSections.slice(0, -1) : allSections;
+  const tailSections = p.curriculum ? allSections.slice(-1) : [];
+
+  const heroPoster = p.videoPoster || p.poster;
+  const heroStyle = p.heroAspect ? ` style="--hero-aspect:${attr(p.heroAspect)}"` : "";
+  const heroClass = [
+    "detail-media",
+    p.portrait ? "is-portrait" : "",
+    p.heroAspect ? "is-framed" : "",
+  ].filter(Boolean).join(" ");
+
   root.innerHTML = `
     <article>
-      ${p.video || p.poster ? `<div class="detail-media${p.portrait ? " is-portrait" : ""}">
-        <video ${p.poster ? `poster="${attr(p.poster)}"` : ""}
-               autoplay muted loop playsinline preload="metadata">
+      ${p.video || p.poster ? `<div class="${heroClass}"${heroStyle}>
+        <video ${heroPoster ? `poster="${attr(heroPoster)}"` : ""}
+               autoplay muted loop playsinline preload="metadata"
+               ${p.videoControls ? "controls" : ""}>
           ${p.video ? `<source src="${attr(p.video)}" type="video/mp4" />` : ""}
         </video>
-        ${p.video ? `<button class="sound-toggle" type="button" aria-pressed="false" aria-label="${attr(I18N.s("sound_unmute"))}">
+        ${p.video && !p.videoControls ? `<button class="sound-toggle" type="button" aria-pressed="false" aria-label="${attr(I18N.s("sound_unmute"))}">
           <span class="sound-icon" aria-hidden="true">🔇</span>
           <span class="sound-label">${esc(I18N.s("sound_off"))}</span>
         </button>` : ""}
       </div>` : ""}
 
       <header class="detail-head">
-        <span class="detail-year">${esc(t(p.yearLabel) || p.year)}</span>
+        <div class="detail-kicker">
+          <span class="detail-year">${esc(t(p.date) || t(p.yearLabel) || p.year)}</span>
+          ${clientBadge(t(p.client))}
+        </div>
         <h1 class="detail-title">${esc(title)}</h1>
+        ${p.subtitle ? `<p class="detail-subtitle">${esc(t(p.subtitle))}</p>` : ""}
         ${p.role ? `<p class="detail-role">${esc(t(p.role))}</p>` : ""}
+        ${tagsHtml(t(p.tags))}
         ${p.summary ? `<p class="detail-summary">${esc(t(p.summary))}</p>` : ""}
         ${linksHtml(t(p.links))}
       </header>
 
       <div class="detail-body">
         ${section(esc(I18N.s("block_background")), paragraphs(t(p.background)))}
-        ${customSections(t(p.sections))}
+        ${customSections(leadSections)}
+        ${curriculum(t(p.curriculum))}
+        ${customSections(tailSections)}
         ${gallery(t(p.gallery))}
+        ${galleries(t(p.galleries))}
         ${section(esc(I18N.s("block_stack")), list(t(p.stack)))}
         ${section(esc(I18N.s("block_learned")), list(t(p.learned)))}
+        ${references(t(p.references))}
+        ${cta(t(p.cta))}
       </div>
 
       <nav class="detail-nav">${prevNext(p)}</nav>
@@ -145,21 +170,82 @@
       .join("");
   }
 
-  // Optional video gallery: [{ video, poster, caption }].
-  function gallery(items) {
+  // Optional galleries: video items [{ video, poster, caption }] or
+  // photo items [{ image, caption, badge, portrait }].
+  function gallery(items, heading) {
     if (!items || !items.length) return "";
-    const cells = items
-      .map(
-        (g) => `
+    const photos = items.some((g) => g.image);
+    const cells = items.map(galleryItem).join("");
+    const title = heading || I18N.s("block_gallery");
+    return `<section class="block"><h2>${esc(title)}</h2><div class="gallery${photos ? " is-photos" : ""}">${cells}</div></section>`;
+  }
+
+  function galleries(groups) {
+    if (!groups || !groups.length) return "";
+    return groups.map((g) => gallery(g.items, g.heading)).join("");
+  }
+
+  function galleryItem(g) {
+    if (g.image) {
+      return `
+        <figure class="gallery-item${g.portrait ? " is-portrait" : ""}">
+          <div class="gallery-photo">
+            <img src="${attr(g.image)}" alt="${attr(g.caption || "")}" loading="lazy" />
+            ${g.badge ? `<span class="gallery-badge">${esc(g.badge)}</span>` : ""}
+          </div>
+          ${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ""}
+        </figure>`;
+    }
+    return `
         <figure class="gallery-item">
           <video ${g.poster ? `poster="${attr(g.poster)}"` : ""}
                  muted loop playsinline preload="none"
                  ${g.video ? `data-src="${attr(g.video)}"` : ""}></video>
           ${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ""}
-        </figure>`
+        </figure>`;
+  }
+
+  function curriculum(block) {
+    if (!block || !block.items || !block.items.length) return "";
+    const rows = block.items
+      .map(
+        (item) => `
+        <li class="curriculum-item">
+          <span class="curriculum-time">${esc(item.time)}</span>
+          <div>
+            <strong class="curriculum-title">${esc(item.title)}</strong>
+            ${item.body ? `<p>${esc(item.body)}</p>` : ""}
+          </div>
+        </li>`
       )
       .join("");
-    return `<section class="block"><h2>${esc(I18N.s("block_gallery"))}</h2><div class="gallery">${cells}</div></section>`;
+    return `<section class="block"><h2>${esc(block.heading)}</h2><ol class="curriculum">${rows}</ol></section>`;
+  }
+
+  function references(block) {
+    if (!block || !block.items || !block.items.length) return "";
+    return `<section class="block"><h2>${esc(block.heading)}</h2>${linksHtml(block.items)}</section>`;
+  }
+
+  function cta(block) {
+    if (!block || !block.url) return "";
+    return `<section class="detail-cta">
+      ${block.heading ? `<h2>${esc(block.heading)}</h2>` : ""}
+      ${block.body ? `<p>${esc(block.body)}</p>` : ""}
+      <a href="${attr(block.url)}">${esc(block.label || block.url)}</a>
+    </section>`;
+  }
+
+  function clientBadge(client) {
+    if (!client || !client.label) return "";
+    const label = esc(client.label);
+    if (!client.url) return `<span class="client-badge">${label}</span>`;
+    return `<a class="client-badge" href="${attr(client.url)}" target="_blank" rel="noopener">${label}</a>`;
+  }
+
+  function tagsHtml(tags) {
+    if (!tags || !tags.length) return "";
+    return `<ul class="detail-tags">${tags.map((tag) => `<li>${esc(tag)}</li>`).join("")}</ul>`;
   }
 
   function paragraphs(val) {

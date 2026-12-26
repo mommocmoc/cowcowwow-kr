@@ -353,6 +353,19 @@ img, video { display: block; max-width: 100%; }
   object-position: center 42%;
 }
 
+/* Contained portrait hero — keep a 3:4 clip from filling the viewport. */
+.detail-media.is-framed {
+  aspect-ratio: var(--hero-aspect, 3 / 4);
+  width: min(100%, 26rem);
+  max-height: min(72vh, 36rem);
+  margin-left: auto;
+  margin-right: auto;
+}
+.detail-media.is-framed video {
+  object-fit: contain;
+  object-position: center;
+}
+
 .sound-toggle {
   position: absolute;
   bottom: 1rem;
@@ -377,7 +390,27 @@ img, video { display: block; max-width: 100%; }
 
 .detail-head { margin-bottom: 2.5rem; }
 
+.detail-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+}
+
 .detail-year { color: var(--fg-dim); font-size: 0.85rem; letter-spacing: 0.05em; }
+
+.client-badge {
+  display: inline-flex;
+  align-items: center;
+  color: var(--fg);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.18rem 0.7rem;
+}
+a.client-badge:hover { border-color: var(--fg); background: var(--bg-soft); }
 
 .detail-title {
   margin: 0.25rem 0 0.5rem;
@@ -386,8 +419,32 @@ img, video { display: block; max-width: 100%; }
   line-height: 1.1;
 }
 
+.detail-subtitle {
+  margin: 0 0 0.65rem;
+  color: var(--fg);
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+}
+
 .detail-role { color: var(--fg-dim); margin: 0 0 0.75rem; }
 .detail-summary { font-size: 1.15rem; margin: 0 0 1.25rem; }
+
+.detail-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 0.9rem;
+  padding: 0;
+  list-style: none;
+}
+.detail-tags li {
+  color: var(--fg-dim);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.18rem 0.7rem;
+}
 
 .detail-links { display: flex; flex-wrap: wrap; gap: 0.6rem; }
 .detail-links a {
@@ -433,6 +490,90 @@ img, video { display: block; max-width: 100%; }
   color: var(--fg-dim);
   line-height: 1.45;
 }
+
+.gallery.is-photos {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  align-items: start;
+}
+.gallery-photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: #000;
+}
+.gallery-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.gallery-item.is-portrait img { aspect-ratio: 3 / 4; }
+.gallery-badge {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  padding: 0.18rem 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--fg);
+  background: rgba(0, 0, 0, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+}
+
+.curriculum {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.curriculum-item {
+  display: grid;
+  grid-template-columns: 4.6rem 1fr;
+  gap: 0.75rem 1rem;
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--line);
+}
+.curriculum-item:last-child { border-bottom: 1px solid var(--line); }
+.curriculum-time {
+  color: var(--fg-dim);
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  padding-top: 0.15rem;
+}
+.curriculum-title { display: block; font-weight: 600; }
+.curriculum-item p { margin: 0.2rem 0 0; color: var(--fg-dim); }
+
+.detail-cta {
+  margin: 0.5rem 0 2rem;
+  padding: 1.25rem 1.35rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-soft);
+}
+.detail-cta h2 {
+  margin: 0 0 0.45rem;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--fg);
+}
+.detail-cta p {
+  margin: 0 0 0.9rem;
+  color: var(--fg-dim);
+}
+.detail-cta a {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.4rem 1rem;
+  font-size: 0.9rem;
+  text-decoration: none;
+  color: var(--fg);
+}
+.detail-cta a:hover { border-color: var(--fg); }
 
 .detail-nav {
   display: grid;

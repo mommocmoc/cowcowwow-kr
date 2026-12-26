@@ -180,6 +180,17 @@ html[lang="ko"] .studio-intro-list li {
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
+.section-lead {
+  margin: 0.4rem 0 0;
+  padding: 0 var(--gap);
+  color: var(--fg-dim);
+  font-size: 0.92rem;
+  max-width: 40rem;
+}
+html[lang="ko"] .section-lead {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
 .archive-section { margin-top: 1.5rem; }
 
 .studio-intro {
@@ -964,6 +975,9 @@ a.client-badge:hover { border-color: var(--fg); background: var(--bg-soft); }
   .archive-section .section-head {
     scroll-snap-align: start;
     padding-top: 0.4rem;
+  }
+  .archive-section .section-lead {
+    padding: 0.15rem var(--gap) 0.55rem;
   }
 
   /* Archive cards stay compact on the phone feed so featured work keeps

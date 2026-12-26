@@ -113,7 +113,11 @@
     },
     home_title: { ko: "Studio Cowcowwow", en: "Studio Cowcowwow" },
     featured_label: { ko: "주요 작업", en: "Featured work" },
-    archive_label: { ko: "초기 실험 & R&D", en: "Early Experiments & R&D" },
+    archive_label: { ko: "R&D", en: "R&D" },
+    archive_lead: {
+      ko: "스튜디오에서 이어 온 실험과 시제품.",
+      en: "Studio experiments and prototypes.",
+    },
     try_live: { ko: "라이브 체험", en: "Try Live" },
     try_demo: { ko: "직접 해보기", en: "Try live" },
 

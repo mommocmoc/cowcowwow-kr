@@ -24,7 +24,7 @@ Then open <http://localhost:8000>. There is no build, lint, or test tooling.
 Four pages share one stylesheet; all pages carry the same `.site-nav`
 (Work / Blog, plus the KO/EN switch) in the header:
 
-- `index.html` → `js/main.js` — featured live work, then Early Experiments & R&D,
+- `index.html` → `js/main.js` — featured Work, then R&D,
   plus a short studio intro and inquiry CTA above the footer.
 - `404.html` — bilingual not-found page. `sitemap.xml`, `robots.txt`, `_headers`
   (preview `noindex`), `assets/og-image.png`, and `assets/apple-touch-icon.png`
@@ -106,8 +106,8 @@ entries with a `YYYY.MM` label sort by that month. Optional `date` (plain string
 or `{ ko, en }`) is what the detail head shows, and can carry the full range
 (`2026.12.18–20` / `Dec 18–20, 2026`).
 
-Set `featured: true` on live flagship work so the main page lists it above
-Archive & Past Experiments. Optional `live` is the running-product URL (cards
+Set `featured: true` on Work so the main page lists it above
+R&D. Optional `live` is the running-product URL (cards
 get a Try Live link). Optional `cardTitle` overrides the name on the main-page
 card. Set `portrait: true` when the clip and poster are vertical.
 

@@ -95,7 +95,11 @@ the text really is language-neutral.
 
 `year` is always a number (it drives the newest-first sort). For work spanning
 several years, add `yearLabel: "2017–2024"` — both the card and the detail head
-show it instead, and sorting still uses `year`.
+show it instead, and sorting still uses `year`. For a dated event, use a month
+label such as `yearLabel: "2026.12"` so the card shows the month; same-year
+entries with a `YYYY.MM` label sort by that month. Optional `date` (plain string
+or `{ ko, en }`) is what the detail head shows, and can carry the full range
+(`2026.12.18–20` / `Dec 18–20, 2026`).
 
 Set `featured: true` on live flagship work so the main page lists it above
 Archive & Past Experiments. Optional `live` is the running-product URL (cards

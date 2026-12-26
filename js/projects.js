@@ -6,7 +6,9 @@
 //    id        unique slug (used in the URL: project.html?id=...)
 //    year      number — projects are grouped/sorted by this
 //    yearLabel optional string shown instead of `year` — for work that spans
-//              several years (e.g. "2017–2024"); `year` still does the sorting
+//              several years (e.g. "2017–2024") or a specific month
+//              (e.g. "2026.12"). A "YYYY.MM" label also sorts newest-first
+//              within the same `year`.
 //    title     project name
 //    summary   one line shown on the card
 //    poster    image shown before the video loads (media/xxx.jpg) — optional
@@ -353,9 +355,14 @@ const PROJECTS = [
   {
     id: "beaverrocks-2026",
     year: 2026,
+    yearLabel: "2026.12",
     featured: true,
     portrait: true,
     live: "https://beaverrocks.ahhaohho.com",
+    date: {
+      ko: "2026.12.18–20",
+      en: "Dec 18–20, 2026",
+    },
     title: {
       ko: "반짝 우주 탐험대",
       en: "Beaver Rocks — Twinkling Space Expedition",
@@ -1059,5 +1066,14 @@ const PROJECTS = [
   },
 ];
 
-// Newest first on the main page.
-PROJECTS.sort((a, b) => b.year - a.year);
+// Newest first on the main page. Same-year work with a "YYYY.MM" yearLabel
+// sorts by that month; anything else keeps `year` and the original order.
+(function () {
+  function projectSortKey(p) {
+    const label = typeof p.yearLabel === "string" ? p.yearLabel : "";
+    const month = /^(\d{4})\.(\d{2})$/.exec(label);
+    if (month) return Number(month[1]) * 100 + Number(month[2]);
+    return (p.year || 0) * 100;
+  }
+  PROJECTS.sort((a, b) => projectSortKey(b) - projectSortKey(a) || b.year - a.year);
+})();

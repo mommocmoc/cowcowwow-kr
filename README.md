@@ -35,7 +35,8 @@ Then open <http://localhost:8000>.
 2. Add an entry to the `PROJECTS` array in `js/projects.js`.
 
 That's it — the main page and detail page update automatically. Projects are
-sorted newest-first by `year`.
+sorted newest-first by `year`, and a `yearLabel` like `"2026.12"` also sorts
+by month within the same year.
 
 ## How autoplay works
 

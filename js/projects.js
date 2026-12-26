@@ -64,12 +64,12 @@ const PROJECTS = [
     heroAspect: "3 / 4",
     videoControls: true,
     title: {
-      ko: "PRAG × 노플라스틱선데이 — AI 하드웨어 R&D & 워크숍",
-      en: "PRAG × No Plastic Sunday — AI Hardware R&D & Workshop",
+      ko: "Cowcowwow × 노플라스틱선데이 — AI 하드웨어 R&D & 워크숍",
+      en: "Cowcowwow × No Plastic Sunday — AI Hardware R&D & Workshop",
     },
     cardTitle: {
-      ko: "PRAG × 노플라스틱선데이",
-      en: "PRAG × No Plastic Sunday",
+      ko: "Cowcowwow × 노플라스틱선데이",
+      en: "Cowcowwow × No Plastic Sunday",
     },
     cardSummary: {
       ko: "부품을 구하기 어렵고 작은 컴퓨터를 켜야 하는 AI 카메라 대신, 스마트폰처럼 전원만 켜면 되는 손바닥만 한 ESP32-S3 보드로 다시 설계했다. 하드웨어가 처음인 팀도 3시간 만에 자기 AI 카메라를 완성했다.",
@@ -83,7 +83,7 @@ const PROJECTS = [
     video: "media/prag-workshop/prag-workshop-overview.mp4",
     videoPoster: "media/prag-workshop/prag-workshop-poster.jpg",
     client: {
-      label: { ko: "PRAG / 노플라스틱선데이", en: "PRAG / No Plastic Sunday" },
+      label: { ko: "주식회사 프래그 (노플라스틱선데이)", en: "PRAG Corp. (No Plastic Sunday)" },
       url: "https://noplasticsunday.com/",
     },
     date: {

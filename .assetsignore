@@ -3,6 +3,7 @@
 .assetsignore
 .wrangler
 wrangler.jsonc
+worker.js
 CLAUDE.md
 README.md
 ForRest-LinkedIn-post.md

@@ -28,7 +28,8 @@ Four pages share one stylesheet; all pages carry the same `.site-nav`
   plus a short studio intro and inquiry CTA above the footer.
 - `404.html` — bilingual not-found page. `sitemap.xml`, `robots.txt`, `_headers`
   (preview `noindex`), `assets/og-image.png`, and `assets/apple-touch-icon.png`
-  cover share cards and crawl defaults.
+  cover share cards and crawl defaults. `worker.js` serves `404.html` on Preview
+  URLs, where `wrangler preview` currently ignores `not_found_handling`.
 - `project.html?id=<slug>` → `js/project.js` — detail page for one project,
   selected by the `?id=` query param.
 - `blog.html` → `js/blog.js` — blog list; `post.html?id=<slug>` → `js/post.js`

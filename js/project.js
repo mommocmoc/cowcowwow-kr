@@ -10,6 +10,11 @@
 
   if (!p) {
     document.title = I18N.s("project_notfound_title");
+    I18N.applyShare({
+      title: I18N.s("project_notfound_title"),
+      description: I18N.s("project_notfound_head"),
+      url: I18N.canonicalFor("/project"),
+    });
     root.innerHTML = `
       <div class="notfound">
         <h1>${esc(I18N.s("project_notfound_head"))}</h1>
@@ -22,6 +27,12 @@
   // fields (id, year, poster, video, stack, link URLs) pass through unchanged.
   const title = t(p.title);
   document.title = I18N.docTitle(title);
+  I18N.applyShare({
+    title: title,
+    docTitle: I18N.docTitle(title),
+    description: t(p.summary) || I18N.s("home_desc"),
+    url: I18N.canonicalFor("/project?id=" + encodeURIComponent(p.id)),
+  });
 
   // When a curriculum block is present, every custom section except the last
   // (Outcome) sits above the timed agenda; Outcome follows it.
@@ -74,7 +85,7 @@
         ${section(esc(I18N.s("block_stack")), list(t(p.stack)))}
         ${section(esc(I18N.s("block_learned")), list(t(p.learned)))}
         ${references(t(p.references))}
-        ${cta(t(p.cta))}
+        ${cta(projectCta(p))}
       </div>
 
       <nav class="detail-nav">${prevNext(p)}</nav>
@@ -225,6 +236,20 @@
   function references(block) {
     if (!block || !block.items || !block.items.length) return "";
     return `<section class="block"><h2>${esc(block.heading)}</h2>${linksHtml(block.items)}</section>`;
+  }
+
+  // Featured work shares one inquiry CTA. A project may still override it
+  // (PRAG keeps its workshop-specific copy). Archive pages stay quiet unless
+  // they declare their own `cta`.
+  function projectCta(project) {
+    if (project.cta) return t(project.cta);
+    if (!project.featured) return null;
+    return {
+      heading: I18N.s("cta_heading"),
+      body: I18N.s("cta_body"),
+      label: I18N.s("cta_label"),
+      url: "mailto:admin@cowcowwow.kr",
+    };
   }
 
   function cta(block) {

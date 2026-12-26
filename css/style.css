@@ -33,6 +33,22 @@ a { color: inherit; }
 
 img, video { display: block; max-width: 100%; }
 
+/* Korean headings keep whole words together on narrow screens. */
+html[lang="ko"] h1,
+html[lang="ko"] h2,
+html[lang="ko"] h3,
+html[lang="ko"] .belief,
+html[lang="ko"] .card-title,
+html[lang="ko"] .detail-title,
+html[lang="ko"] .page-title,
+html[lang="ko"] .post-title,
+html[lang="ko"] .studio-intro-title,
+html[lang="ko"] .studio-intro-body,
+html[lang="ko"] .studio-intro-list li {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
 /* --- Header / footer ------------------------------------------------------- */
 .site-header {
   display: flex;
@@ -165,6 +181,54 @@ img, video { display: block; max-width: 100%; }
   text-transform: uppercase;
 }
 .archive-section { margin-top: 1.5rem; }
+
+.studio-intro {
+  max-width: var(--maxw);
+  margin: 3rem auto 0;
+  padding: 2.25rem var(--gap) 0;
+  border-top: 1px solid var(--line);
+}
+.studio-intro-title {
+  margin: 0 0 0.55rem;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+}
+.studio-intro-body {
+  margin: 0 0 1.4rem;
+  max-width: 38rem;
+  color: var(--fg-dim);
+}
+.studio-intro-offer {
+  margin: 0 0 0.7rem;
+  color: var(--fg-dim);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.studio-intro-list {
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+  max-width: 38rem;
+}
+.studio-intro-list li {
+  padding: 0.45rem 0;
+  border-top: 1px solid var(--line);
+  color: var(--fg);
+}
+.studio-intro-list li:last-child { border-bottom: 1px solid var(--line); }
+.studio-intro-cta {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.4rem 1rem;
+  font-size: 0.9rem;
+  text-decoration: none;
+  color: var(--fg);
+}
+.studio-intro-cta:hover { border-color: var(--fg); }
 
 .site-footer {
   display: flex;
@@ -328,6 +392,30 @@ img, video { display: block; max-width: 100%; }
 .card:hover .card-title::after { opacity: 1; transform: none; }
 
 .card-summary { margin: 0; color: var(--fg-dim); font-size: 0.95rem; }
+
+.card-demo {
+  position: absolute;
+  top: 0.7rem;
+  left: 0.7rem;
+  padding: 0.22rem 0.6rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  color: var(--fg);
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.archive-grid {
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+.archive-grid .card-title { font-size: 1.05rem; }
+.archive-grid .card-summary { font-size: 0.85rem; }
+.archive-grid .card-meta { padding: 0.75rem 0.9rem 1rem; }
+.archive-grid .card-media { aspect-ratio: 16 / 10; }
 
 /* --- Detail page ----------------------------------------------------------- */
 .detail {
@@ -626,6 +714,17 @@ a.client-badge:hover { border-color: var(--fg); background: var(--bg-soft); }
 
 .notfound { text-align: center; padding: 4rem 0; }
 .notfound a { color: var(--fg-dim); }
+.notfound-home {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.45rem 1.1rem;
+  color: var(--fg) !important;
+  text-decoration: none;
+}
+.notfound-home:hover { border-color: var(--fg); }
 
 /* --- Blog list -------------------------------------------------------------- */
 .blog {
@@ -785,7 +884,11 @@ a.client-badge:hover { border-color: var(--fg); background: var(--bg-soft); }
 
 /* --- Mobile: full-screen vertical snap "dial" feed ------------------------- */
 @media (max-width: 700px) {
-  html { scroll-snap-type: y mandatory; }
+  html {
+    scroll-snap-type: y mandatory;
+    /* Snap targets sit below the fixed studio header. */
+    scroll-padding-top: 9.2rem;
+  }
 
   /* Only the main feed header floats over the first panel. */
   .home-header {
@@ -853,10 +956,55 @@ a.client-badge:hover { border-color: var(--fg); background: var(--bg-soft); }
   /* Keep the first snap panel flush with the viewport; the studio header
      already names the page. Archive still gets a labeled break. */
   .work-section:not(.archive-section) .section-head { display: none; }
-  .archive-section { margin-top: 0; }
+  .archive-section {
+    margin-top: 0;
+    /* Clear the fixed studio header so compact archive titles stay readable. */
+    padding-top: 9.2rem;
+  }
   .archive-section .section-head {
     scroll-snap-align: start;
-    padding-top: 1.4rem;
+    padding-top: 0.4rem;
+  }
+
+  /* Archive cards stay compact on the phone feed so featured work keeps
+     the full-screen stage. */
+  .archive-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    padding: 0 var(--gap) 1.25rem;
+  }
+  .archive-grid .card {
+    height: auto;
+    border-radius: var(--radius);
+    scroll-snap-align: none;
+    scroll-snap-stop: normal;
+  }
+  .archive-grid .card-link { height: auto; }
+  .archive-grid .card-media {
+    position: relative;
+    inset: auto;
+    aspect-ratio: 16 / 10;
+    height: auto;
+  }
+  .archive-grid .card-meta {
+    position: static;
+    padding: 0.7rem 0.75rem 0.9rem;
+    background: none;
+  }
+  .archive-grid .card-title { font-size: 0.95rem; }
+  .archive-grid .card-summary { font-size: 0.78rem; }
+  .archive-grid .card-live {
+    position: static;
+    margin: 0 0.75rem 0.85rem;
+    min-height: 0;
+    padding: 0.28rem 0.7rem;
+  }
+
+  .studio-intro {
+    margin-top: 0;
+    padding: 9.2rem var(--gap) 1.5rem;
+    scroll-snap-align: start;
   }
 
   .grid {
@@ -864,6 +1012,12 @@ a.client-badge:hover { border-color: var(--fg); background: var(--bg-soft); }
     max-width: none;
     margin: 0;
     padding: 0;
+  }
+  .archive-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    padding: 0 var(--gap) 1.25rem;
   }
 
   /* Each project = one full-viewport panel that snaps into place. */
@@ -910,6 +1064,16 @@ a.client-badge:hover { border-color: var(--fg); background: var(--bg-soft); }
     padding: 0.55rem 1rem;
     align-items: center;
   }
+  .card-demo {
+    top: 9rem;
+    bottom: auto;
+    left: var(--gap);
+  }
+  .archive-grid .card-demo {
+    top: 0.55rem;
+    bottom: auto;
+    left: 0.55rem;
+  }
 
   .play-badge { display: none; }
   .home-footer {
@@ -931,6 +1095,7 @@ a.client-badge:hover { border-color: var(--fg); background: var(--bg-soft); }
     flex-direction: column;
     gap: 0.55rem;
   }
+  .feed-dots.is-away { display: none; }
   .feed-dot {
     width: 6px;
     height: 6px;

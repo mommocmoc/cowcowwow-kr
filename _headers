@@ -1,0 +1,13 @@
+# Production https://cowcowwow.kr stays indexable.
+# Custom-domain and workers.dev preview hosts should not be indexed.
+# This repo is Cloudflare Workers Static Assets (no Worker script), so
+# host-specific X-Robots-Tag belongs in _headers rather than a Worker.
+
+https://dev.cowcowwow.kr/*
+  X-Robots-Tag: noindex, nofollow
+
+https://:preview.previews.cowcowwow.kr/*
+  X-Robots-Tag: noindex, nofollow
+
+https://:version.:worker.workers.dev/*
+  X-Robots-Tag: noindex, nofollow

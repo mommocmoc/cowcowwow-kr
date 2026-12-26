@@ -4,9 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A minimal, media-first personal portfolio (JaeHwan So / cowcowwow). Plain HTML,
-CSS, and vanilla JavaScript — **no build step, no framework, no dependencies, no
-package.json.**
+A minimal, media-first site for **Studio Cowcowwow**, a one-person interactive
+media studio (cowcowwow.kr). Plain HTML, CSS, and vanilla JavaScript — **no
+build step, no framework, no dependencies, no package.json.**
 
 ## Running
 
@@ -22,9 +22,9 @@ Then open <http://localhost:8000>. There is no build, lint, or test tooling.
 ## Architecture
 
 Four pages share one stylesheet; all pages carry the same `.site-nav`
-(Portfolio / Blog, plus the KO/EN switch) in the header:
+(Work / Blog, plus the KO/EN switch) in the header:
 
-- `index.html` → `js/main.js` — grid of project cards.
+- `index.html` → `js/main.js` — featured live work, then Archive & Past Experiments.
 - `project.html?id=<slug>` → `js/project.js` — detail page for one project,
   selected by the `?id=` query param.
 - `blog.html` → `js/blog.js` — blog list; `post.html?id=<slug>` → `js/post.js`
@@ -40,16 +40,18 @@ Four pages share one stylesheet; all pages carry the same `.site-nav`
 - `media/` — per-project `.mp4` clips (muted) and optional poster `.jpg`s.
 - `posts/` — one Markdown file per blog post (YAML frontmatter + body).
 
-### Bilingual site (Korean default, English one toggle away)
+### Bilingual site (Korean and English)
 
 `js/i18n.js` is the only script loaded from `<head>` rather than the end of
 `<body>` — it stamps `<html lang>`/`data-lang` before the first paint, so the
 page never flashes the wrong language. It exposes three globals and must load
 before `js/projects.js` and any page script.
 
-Language resolution is **`?lang=` in the URL → `localStorage` → `"ko"`**. The
-KO/EN pill is injected into every `.site-nav` on `DOMContentLoaded`; clicking it
-stores the choice and reloads via `I18N.hrefFor(lang)`, which preserves `?id=`
+Language resolution is **`?lang=` in the URL → `localStorage` → browser
+language**. If `navigator.language` starts with `ko`, the site opens in Korean;
+otherwise it opens in English. Static HTML defaults are English studio copy.
+The KO/EN pill is injected into every `.site-nav` on `DOMContentLoaded`; clicking
+it stores the choice and reloads via `I18N.hrefFor(lang)`, which preserves `?id=`
 and every other param.
 
 - **`t(value)`** — the workhorse. A value is either a plain string (identical in
@@ -91,6 +93,11 @@ the text really is language-neutral.
 `year` is always a number (it drives the newest-first sort). For work spanning
 several years, add `yearLabel: "2017–2024"` — both the card and the detail head
 show it instead, and sorting still uses `year`.
+
+Set `featured: true` on live flagship work so the main page lists it above
+Archive & Past Experiments. Optional `live` is the running-product URL (cards
+get a Try Live link). Optional `cardTitle` overrides the name on the main-page
+card. Set `portrait: true` when the clip and poster are vertical.
 
 ### Per-project interactive demos
 

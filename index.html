@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title data-i18n="home_title">JaeHwan So</title>
-  <meta name="description" data-i18n-attr="content:home_desc" content="Selected work, 2017–2026." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230d0d0f'/><text x='16' y='22' text-anchor='middle' font-size='16' font-family='sans-serif' fill='%23f2f2f0'>C</text></svg>" />
+  <title data-i18n="home_title">Studio Cowcowwow</title>
+  <meta name="description" data-i18n-attr="content:home_desc" content="Studio Cowcowwow — creative hardware, interactive experiences, and AI-native creative tools." />
   <link rel="stylesheet" href="css/style.css" />
   <!-- In <head> on purpose: sets <html lang> before the first paint. -->
   <script src="js/i18n.js"></script>
@@ -12,20 +13,41 @@
 <body>
   <header class="site-header home-header">
     <div class="header-row">
-      <a class="logo" href="index.html" data-i18n="site_name">JaeHwan So</a>
+      <a class="logo" href="index.html" data-i18n="site_name">Studio Cowcowwow</a>
       <nav class="site-nav" data-i18n-attr="aria-label:nav_label" aria-label="Site">
-        <a href="index.html" aria-current="page" data-i18n="nav_portfolio">Portfolio</a>
+        <a href="index.html" aria-current="page" data-i18n="nav_work">Work</a>
         <a href="blog.html" data-i18n="nav_blog">Blog</a>
       </nav>
     </div>
-    <p class="role" data-i18n="site_role">Creative Technologist</p>
     <h1 class="belief" data-i18n="site_belief">Creativity matters for all.</h1>
+    <p class="role" data-i18n="site_role">An independent interactive media studio building creative hardware, interactive &amp; immersive experiences, and AI-native creative tools.</p>
+    <ul class="pillars">
+      <li data-i18n="pillar_hardware">Creative Hardware</li>
+      <li data-i18n="pillar_experiences">Interactive &amp; Immersive Experiences</li>
+      <li data-i18n="pillar_ai">AI Creative Tools</li>
+    </ul>
   </header>
 
-  <main id="grid" class="grid" data-i18n-attr="aria-label:projects_label" aria-label="Projects"></main>
+  <section class="work-section" aria-labelledby="featured-heading">
+    <h2 id="featured-heading" class="section-head" data-i18n="featured_label">Featured work</h2>
+    <div id="featured-grid" class="grid" data-i18n-attr="aria-label:featured_label" aria-label="Featured work"></div>
+  </section>
+
+  <section class="work-section archive-section" aria-labelledby="archive-heading">
+    <h2 id="archive-heading" class="section-head" data-i18n="archive_label">Archive &amp; Past Experiments</h2>
+    <div id="archive-grid" class="grid archive-grid" data-i18n-attr="aria-label:archive_label" aria-label="Archive &amp; Past Experiments"></div>
+  </section>
 
   <footer class="site-footer home-footer">
-    <p>&copy; <span id="year"></span> <span data-i18n="site_name">JaeHwan So</span></p>
+    <div class="footer-brand">
+      <p>&copy; <span id="year"></span> <span data-i18n="site_name">Studio Cowcowwow</span> · <span data-i18n="footer_founded">Founded by JaeHwan So</span></p>
+      <p data-i18n="footer_location">Based in Korea</p>
+    </div>
+    <div class="footer-links">
+      <a href="mailto:admin@cowcowwow.kr">admin@cowcowwow.kr</a>
+      <a href="https://x.com/theseoulpreneur" target="_blank" rel="noopener">@theseoulpreneur</a>
+      <a href="https://github.com/mommocmoc" target="_blank" rel="noopener">GitHub</a>
+    </div>
     <p class="belief-foot" data-i18n="site_belief">Creativity matters for all.</p>
   </footer>
 

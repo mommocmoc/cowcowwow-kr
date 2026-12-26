@@ -1,9 +1,10 @@
 // ============================================================================
 //  I18N — one global `LANG`, the `t()` value picker, and the UI string table.
-//  Korean is the default (the site's first audience is domestic); English is
-//  one toggle away and every page exists in both.
+//  Korean and English are both first-class; the KO/EN toggle is always available.
 //
-//  Resolution order:  ?lang= in the URL  ->  localStorage  ->  "ko".
+//  Resolution order:  ?lang= in the URL  ->  localStorage  ->  browser language.
+//  If `navigator.language` starts with "ko", the site opens in Korean; otherwise
+//  it opens in English. Static HTML defaults are English studio copy.
 //
 //  Loaded from <head>, not the end of <body>, so `document.documentElement`
 //  carries the right `lang`/`data-lang` before the first paint — otherwise the
@@ -20,7 +21,7 @@
 //  field keeps rendering exactly as it did before.
 //
 //    t("Unity")                     -> "Unity"
-//    t({ ko: "배경", en: "Background" }) -> "배경"        (when LANG === "ko")
+//    t({ ko: "배경", en: "Background" }) -> "Background"   (when LANG === "en")
 //    t([{ heading: {...}, body: {...} }]) -> same shape, resolved
 //
 //  Missing side falls back to the other one rather than rendering nothing.
@@ -28,7 +29,6 @@
 
 (function () {
   const SUPPORTED = ["ko", "en"];
-  const FALLBACK = "ko";
   const STORE_KEY = "cowcowwow-lang";
 
   // --- Resolve the active language -------------------------------------------
@@ -40,12 +40,17 @@
     }
   }
 
+  function browserDefault() {
+    const lang = String(navigator.language || navigator.userLanguage || "").toLowerCase();
+    return lang.startsWith("ko") ? "ko" : "en";
+  }
+
   function resolve() {
     const q = new URLSearchParams(location.search).get("lang");
     if (SUPPORTED.includes(q)) return q;
     const s = stored();
     if (SUPPORTED.includes(s)) return s;
-    return FALLBACK;
+    return browserDefault();
   }
 
   const LANG = resolve();
@@ -62,7 +67,8 @@
     // A { ko, en } pair — resolve it (and recurse, so nesting is allowed).
     if ("ko" in v || "en" in v) {
       const picked = v[LANG];
-      return t(picked == null ? (v[FALLBACK] == null ? v.en : v[FALLBACK]) : picked);
+      const other = LANG === "ko" ? v.en : v.ko;
+      return t(picked == null ? other : picked);
     }
 
     // A structural object ({ heading, body }, { label, url }, …) — map values.
@@ -73,11 +79,17 @@
 
   // --- Static UI strings ------------------------------------------------------
   const STRINGS = {
-    site_name: { ko: "소재환", en: "JaeHwan So" },
-    site_role: { ko: "크리에이티브 테크놀로지스트", en: "Creative Technologist" },
+    site_name: { ko: "Studio Cowcowwow", en: "Studio Cowcowwow" },
+    site_role: {
+      ko: "크리에이티브 하드웨어, 인터랙티브·이머시브 경험, AI 네이티브 창작 도구를 만드는 1인 인터랙티브 미디어 스튜디오.",
+      en: "An independent interactive media studio building creative hardware, interactive & immersive experiences, and AI-native creative tools.",
+    },
     site_belief: { ko: "창의성은 모두의 것입니다.", en: "Creativity matters for all." },
+    pillar_hardware: { ko: "크리에이티브 하드웨어", en: "Creative Hardware" },
+    pillar_experiences: { ko: "인터랙티브 & 이머시브 경험", en: "Interactive & Immersive Experiences" },
+    pillar_ai: { ko: "AI 창작 도구", en: "AI Creative Tools" },
 
-    nav_portfolio: { ko: "포트폴리오", en: "Portfolio" },
+    nav_work: { ko: "작업", en: "Work" },
     nav_blog: { ko: "블로그", en: "Blog" },
     nav_label: { ko: "사이트", en: "Site" },
 
@@ -85,10 +97,22 @@
     lang_to_ko: { ko: "한국어로 보기", en: "View in Korean" },
     lang_to_en: { ko: "영어로 보기", en: "View in English" },
 
-    home_desc: { ko: "선별한 작업들, 2017–2026.", en: "Selected work, 2017–2026." },
-    home_title: { ko: "소재환", en: "JaeHwan So" },
+    home_desc: {
+      ko: "Studio Cowcowwow — 크리에이티브 하드웨어, 인터랙티브 경험, AI 네이티브 창작 도구.",
+      en: "Studio Cowcowwow — creative hardware, interactive experiences, and AI-native creative tools.",
+    },
+    home_title: { ko: "Studio Cowcowwow", en: "Studio Cowcowwow" },
+    featured_label: { ko: "주요 작업", en: "Featured work" },
+    archive_label: { ko: "아카이브 & 실험", en: "Archive & Past Experiments" },
+    try_live: { ko: "라이브 체험", en: "Try Live" },
     projects_label: { ko: "프로젝트", en: "Projects" },
     project_nth: { ko: "%n번째 프로젝트로 이동", en: "Go to project %n" },
+
+    footer_founded: { ko: "소재환 설립", en: "Founded by JaeHwan So" },
+    footer_location: { ko: "경기도 용인", en: "Based in Korea" },
+    footer_email: { ko: "이메일", en: "Email" },
+    footer_x: { ko: "X", en: "X" },
+    footer_github: { ko: "GitHub", en: "GitHub" },
 
     project_title: { ko: "프로젝트", en: "Project" },
     project_notfound_title: { ko: "찾을 수 없음", en: "Not found" },

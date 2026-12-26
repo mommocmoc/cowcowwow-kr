@@ -1,6 +1,6 @@
-# Portfolio
+# Studio Cowcowwow
 
-A minimal, media-first portfolio. Plain HTML, CSS, and JavaScript — no build step.
+A minimal, media-first site for Studio Cowcowwow, a one-person interactive media studio. Plain HTML, CSS, and JavaScript — no build step.
 
 ## Run it
 
@@ -20,11 +20,12 @@ Then open <http://localhost:8000>.
 
 | File | Purpose |
 |------|---------|
-| `index.html` | Main page — a grid of project cards |
+| `index.html` | Main page — featured live work, then the archive |
 | `project.html` | Detail page — reads `?id=` from the URL |
 | `js/projects.js` | **All project data. Edit this to add work.** |
-| `js/main.js` | Builds the grid; autoplays videos on scroll (muted) |
+| `js/main.js` | Builds the featured and archive grids; autoplays videos on intent (muted) |
 | `js/project.js` | Renders a single project's detail page |
+| `js/i18n.js` | Korean / English strings and language resolution |
 | `css/style.css` | Styles |
 | `media/` | Your `.mp4` clips and poster images |
 

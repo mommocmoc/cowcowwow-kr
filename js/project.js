@@ -25,7 +25,7 @@
 
   root.innerHTML = `
     <article>
-      ${p.video || p.poster ? `<div class="detail-media">
+      ${p.video || p.poster ? `<div class="detail-media${p.portrait ? " is-portrait" : ""}">
         <video ${p.poster ? `poster="${attr(p.poster)}"` : ""}
                autoplay muted loop playsinline preload="metadata">
           ${p.video ? `<source src="${attr(p.video)}" type="video/mp4" />` : ""}

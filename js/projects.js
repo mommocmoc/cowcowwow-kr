@@ -19,6 +19,10 @@
 //    stack     array of tech used
 //    learned   array of takeaways
 //    links     array of { label, url } — optional
+//    featured  true for live flagship work shown above the archive
+//    live      URL of a running product — optional; cards get a Try Live link
+//    cardTitle optional name shown on the main-page card
+//    portrait  true when the clip/poster is vertical
 //
 //  --- Bilingual values ------------------------------------------------------
 //  Any user-facing value may be a plain string or a `{ ko, en }` pair. The
@@ -35,10 +39,105 @@
 //    summary: { ko: "한 줄 요약", en: "One-line summary" },
 //    background: { ko: ["문단 1", "문단 2"], en: ["Para 1", "Para 2"] },
 //
-//  Korean is the site's default language.
+//  Language follows ?lang=, then localStorage, then the browser (ko → Korean,
+//  otherwise English).
 // ============================================================================
 
 const PROJECTS = [
+  {
+    id: "beaverrocks-2026",
+    year: 2026,
+    featured: true,
+    portrait: true,
+    live: "https://beaverrocks.ahhaohho.com",
+    title: {
+      ko: "반짝 우주 탐험대",
+      en: "Beaver Rocks — Twinkling Space Expedition",
+    },
+    summary: {
+      ko: "손대지 않고 웹캠만으로 노는 1.5m × 2m LED 월. 8비트 우주 게임, AR 얼굴 필터, 참가자 갤러리가 한 전시 체험존에서 돌아간다.",
+      en: "A touchless webcam LED wall, 1.5m × 2m: 8-bit space play, live AR face filters, and a visitor gallery in one exhibition zone.",
+    },
+    poster: "media/2026-beaverrocks.jpg",
+    video: "media/2026-beaverrocks.mp4",
+    role: {
+      ko: "콘셉트·아이디어 리드 — 라이브 전시 체험존 (BeaverRocks 2026)",
+      en: "Concept and idea lead — live exhibition zone (BeaverRocks 2026)",
+    },
+    background: {
+      ko: [
+        "BeaverRocks 2026 전시장에 1.5m × 2m LED 월 체험존이 필요했다. 화면을 만지지 않고도, 지나가는 사람이 바로 들어와 놀 수 있어야 했다.",
+        "반짝 우주 탐험대는 웹캠 하나로 전신, 미소, 표정, 손가락을 읽어 LED 월을 조작하는 설치 작품이다. 화면은 레트로 8비트 우주 픽셀 아트이고, 얼굴 위에는 왕관 같은 AR 파츠가 실시간으로 붙는다.",
+        "메뉴는 손가락 개수로 고른다. 예를 들어 손가락 두 개를 들면 화면을 터치하지 않고 스마일 점프가 선택된다. 전시장 동선 안에서 대기 없이 바로 체험이 시작되도록 만든 구조다.",
+      ],
+      en: [
+        "BeaverRocks 2026 needed a live exhibition zone on a 1.5m × 2m LED wall — something a visitor could walk up to and play without touching a screen.",
+        "Twinkling Space Expedition reads the body, a smile, a facial expression, and a finger count from a single webcam. The wall runs in retro 8-bit space pixel art, with live AR face pieces — including a crown — sitting on the visitor's face.",
+        "The menu is chosen with a hand gesture. Holding up two fingers selects Smile Jump with no tap required, so the zone can start the moment someone steps into the webcam's view.",
+      ],
+    },
+    sections: [
+      {
+        heading: { ko: "네 가지 모드", en: "Four interactive modes" },
+        list: {
+          ko: [
+            "전신 점프 — 실제로 점프하면 픽셀 캐릭터가 함께 뛰고, 공중에 뜬 순간을 자동으로 촬영한다.",
+            "스마일 점프 — 미소로 우주 암석을 피한다. 웃으면 캐릭터가 점프한다.",
+            "표정 연기 챌린지 — 환하게 웃기, 윙크, 입술 내밀기 같은 표정으로 점수를 얻고, 성공할 때마다 자동으로 찍힌다.",
+            "우주 갤러리 — 체험 중 찍힌 참가자 순간이 LED 월의 라이브 갤러리에 바로 올라간다.",
+          ],
+          en: [
+            "Full-body Jump — a physical jump makes the pixel character jump, and the installation auto-captures the mid-air pose.",
+            "Smile Jump — smile to dodge space rocks. The jump is the smile, not a button.",
+            "Facial Expression Challenge — smile brightly, wink, or kiss to score; each successful pose auto-snaps a photo.",
+            "Space Gallery — a live participant gallery on the wall, showing the visitor moments captured during play.",
+          ],
+        },
+      },
+      {
+        heading: { ko: "전시 현장", en: "On the exhibition floor" },
+        list: {
+          ko: [
+            "세로로 세운 LED 월 상단에 웹캠을 달고, 노란 차단 테이프로 플레이 거리를 표시했다.",
+            "메인 메뉴에는 네 모드가 나란히 뜨고, 오른쪽 아래 카메라 창에서 손가락 인식 상태가 보인다. 데모 영상 첫 장면에서 손가락 2개가 스마일 점프로 이어진다.",
+            "표정 연기 챌린지에서는 왕관 AR 필터를 쓴 참가자가 윙크와 입술 표정을 수행하고, 결과는 2×2 사진 그리드로 모인다.",
+            "같은 빌드는 전시장 LED 월뿐 아니라 세로 모니터에서도 돌아간다.",
+          ],
+          en: [
+            "A webcam sits on top of the freestanding LED wall, with a taped barrier marking the play distance.",
+            "The main menu shows the four modes side by side, with a camera picture-in-picture confirming the finger count. In the demo, two raised fingers select Smile Jump.",
+            "In the Facial Expression Challenge, a visitor wearing the AR crown filter hits wink and kiss prompts; the keepers land in a 2×2 photo grid.",
+            "The same build runs on the exhibition LED wall and on a vertical desktop monitor.",
+          ],
+        },
+      },
+    ],
+    stack: [
+      "MediaPipe",
+      "Canvas",
+      "getUserMedia",
+      "LED wall",
+      "Webcam",
+    ],
+    learned: {
+      ko: [
+        "전시장에서는 터치 UI보다 '이미 서 있는 자리'가 인터페이스다. 웹캠 거리와 차단선이 곧 시작 버튼이 됐다.",
+        "손가락 개수처럼 멀리서도 읽히는 제스처가, 작은 화면 버튼보다 큰 LED 월에 맞았다.",
+        "자동 촬영은 게임이 끝난 뒤의 기념품이 아니라, 플레이 중에 바로 갤러리로 돌아가야 다음 사람이 구경하고 줄을 선다.",
+      ],
+      en: [
+        "On an exhibition floor the interface is the spot where someone is already standing. Webcam distance and a taped barrier became the start button.",
+        "A gesture that reads from across the wall — two fingers, a smile, a jump — fits a large LED surface better than a small on-screen control.",
+        "Auto-capture has to return to a live gallery while the next person is still watching, or the installation never gathers a line.",
+      ],
+    },
+    links: [
+      {
+        label: { ko: "라이브 체험", en: "Try Live" },
+        url: "https://beaverrocks.ahhaohho.com",
+      },
+    ],
+  },
   {
     id: "vuze-2017",
     year: 2017,
@@ -396,6 +495,9 @@ const PROJECTS = [
     id: "smileface-2022",
     year: 2022,
     yearLabel: "2017–2024",
+    featured: true,
+    live: "https://smileface-arcade.cowcowwow.kr/",
+    cardTitle: "Smileface Arcade",
     title: "Smileface",
     summary: {
       ko: "얼굴을 컨트롤러로 활용한 7년의 기록 — 수업 실험에서 시작해 STOVE 정식 출시, 오픈소스 유니티 SDK, 리더보드가 포함된 브라우저 아케이드로 이어진 프로젝트.",
@@ -536,6 +638,8 @@ const PROJECTS = [
   {
     id: "say-00-cam-2026",
     year: 2026,
+    featured: true,
+    live: "https://say-00-cam.cowcowwow.kr/",
     title: 'Say "00" Cam',
     summary: {
       ko: '"세이 ○○"라고 외치면 자동으로 셔터를 누르고, 사진 속 피사체를 지정한 재질로 실시간 합성해 내는 음성 AI 카메라.',

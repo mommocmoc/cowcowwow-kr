@@ -23,11 +23,11 @@
   const title = t(p.title);
   document.title = I18N.docTitle(title);
 
-  // When a curriculum block is present, the first custom section is the R&D
-  // chapter and the rest (Outcome, …) follow the timed agenda.
+  // When a curriculum block is present, every custom section except the last
+  // (Outcome) sits above the timed agenda; Outcome follows it.
   const allSections = t(p.sections) || [];
-  const leadSections = p.curriculum ? allSections.slice(0, 1) : allSections;
-  const tailSections = p.curriculum ? allSections.slice(1) : [];
+  const leadSections = p.curriculum ? allSections.slice(0, -1) : allSections;
+  const tailSections = p.curriculum ? allSections.slice(-1) : [];
 
   const heroPoster = p.videoPoster || p.poster;
   const heroStyle = p.heroAspect ? ` style="--hero-aspect:${attr(p.heroAspect)}"` : "";
@@ -73,6 +73,7 @@
         ${galleries(t(p.galleries))}
         ${section(esc(I18N.s("block_stack")), list(t(p.stack)))}
         ${section(esc(I18N.s("block_learned")), list(t(p.learned)))}
+        ${references(t(p.references))}
       </div>
 
       <nav class="detail-nav">${prevNext(p)}</nav>
@@ -218,6 +219,11 @@
       )
       .join("");
     return `<section class="block"><h2>${esc(block.heading)}</h2><ol class="curriculum">${rows}</ol></section>`;
+  }
+
+  function references(block) {
+    if (!block || !block.items || !block.items.length) return "";
+    return `<section class="block"><h2>${esc(block.heading)}</h2>${linksHtml(block.items)}</section>`;
   }
 
   function clientBadge(client) {

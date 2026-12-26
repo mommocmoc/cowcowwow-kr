@@ -1,6 +1,11 @@
 # Studio Cowcowwow
 
-A minimal, media-first site for Studio Cowcowwow, a one-person interactive media studio. Plain HTML, CSS, and JavaScript — no build step.
+**Studio Cowcowwow** is an independent interactive media studio based in Korea, founded by JaeHwan So.
+The studio builds playful AI cameras, ESP32 creative hardware, and interactive web and arcade experiences.
+
+Live site: <https://cowcowwow.kr>
+
+A minimal, media-first site. Plain HTML, CSS, and JavaScript — no build step.
 
 ## Run it
 

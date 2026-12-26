@@ -18,6 +18,12 @@
       const { meta, body } = MD.parse(text);
       const tags = Array.isArray(meta.tags) ? meta.tags : [];
       document.title = I18N.docTitle(meta.title || id);
+      I18N.applyShare({
+        title: meta.title || id,
+        docTitle: I18N.docTitle(meta.title || id),
+        description: meta.summary || I18N.s("blog_desc"),
+        url: I18N.canonicalFor("/post?id=" + encodeURIComponent(id)),
+      });
 
       // A post is only ever written in one language, and a direct link should
       // open it whatever the site is set to — so don't filter here (that's the
@@ -45,6 +51,11 @@
 
   function notFound() {
     document.title = I18N.docTitle(I18N.s("post_notfound_title"));
+    I18N.applyShare({
+      title: I18N.s("post_notfound_title"),
+      description: I18N.s("post_notfound_head"),
+      url: I18N.canonicalFor("/post"),
+    });
     root.innerHTML = `
       <div class="notfound">
         <h1>${esc(I18N.s("post_notfound_head"))}</h1>

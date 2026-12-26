@@ -6,7 +6,9 @@
 //    id        unique slug (used in the URL: project.html?id=...)
 //    year      number — projects are grouped/sorted by this
 //    yearLabel optional string shown instead of `year` — for work that spans
-//              several years (e.g. "2017–2024"); `year` still does the sorting
+//              several years (e.g. "2017–2024") or a specific month
+//              (e.g. "2026.12"). A "YYYY.MM" label also sorts newest-first
+//              within the same `year`.
 //    title     project name
 //    summary   one line shown on the card
 //    poster    image shown before the video loads (media/xxx.jpg) — optional
@@ -19,6 +21,22 @@
 //    stack     array of tech used
 //    learned   array of takeaways
 //    links     array of { label, url } — optional
+//    featured  true for live flagship work shown above the archive
+//    live      URL of a running product — optional; cards get a Try Live link
+//    demo      true when the detail page has an in-page interactive demo
+//    cardTitle optional name shown on the main-page card
+//    cardSummary optional shorter summary for the main-page card
+//    portrait  true when the clip/poster is vertical
+//    subtitle  optional line under the detail-page title
+//    client    optional { label, url } badge linking to the client
+//    date      optional display date (e.g. "2026.09"); falls back to yearLabel/year
+//    tags      optional array of short role/category labels
+//    heroAspect optional CSS aspect-ratio for the detail hero (e.g. "3 / 4")
+//    videoPoster optional poster for the detail-page player (defaults to poster)
+//    videoControls true to show native video controls on the detail page
+//    curriculum optional { heading, items: [{ time, title, body }] }
+//    galleries optional extra photo sections:
+//              [{ heading, items: [{ image, caption, badge, portrait }] }]
 //
 //  --- Bilingual values ------------------------------------------------------
 //  Any user-facing value may be a plain string or a `{ ko, en }` pair. The
@@ -35,13 +53,413 @@
 //    summary: { ko: "한 줄 요약", en: "One-line summary" },
 //    background: { ko: ["문단 1", "문단 2"], en: ["Para 1", "Para 2"] },
 //
-//  Korean is the site's default language.
+//  Language follows ?lang=, then localStorage, then the browser (ko → Korean,
+//  otherwise English).
 // ============================================================================
 
 const PROJECTS = [
   {
+    id: "prag-workshop-2026",
+    year: 2026,
+    yearLabel: "2026.09",
+    featured: true,
+    portrait: true,
+    heroAspect: "3 / 4",
+    videoControls: true,
+    title: {
+      ko: "Cowcowwow × 노플라스틱선데이 — AI 하드웨어 R&D & 워크숍",
+      en: "Cowcowwow × No Plastic Sunday — AI Hardware R&D & Workshop",
+    },
+    cardTitle: {
+      ko: "Cowcowwow × 노플라스틱선데이",
+      en: "Cowcowwow × No Plastic Sunday",
+    },
+    cardSummary: {
+      ko: "부품을 구하기 어렵고 작은 컴퓨터를 켜야 하는 AI 카메라 대신, 스마트폰처럼 전원만 켜면 되는 손바닥만 한 ESP32-S3 보드로 다시 설계했다. 하드웨어가 처음인 팀도 3시간 만에 자기 AI 카메라를 완성했다.",
+      en: "The original AI camera needed scarce parts and a mini computer setup. I rebuilt it on a palm-sized ESP32-S3 board that turns on like a phone, and a team new to hardware finished their own cameras in 3 hours.",
+    },
+    summary: {
+      ko: "원래 참고한 AI 카메라는 부품을 구하기 어렵고, 작은 컴퓨터를 켜는 복잡한 초기 세팅이 필요해 그대로 진행할 수 없었다. 그래서 스마트폰처럼 전원만 켜면 바로 동작하는 손바닥만 한 ESP32-S3 보드로 AI 카메라를 다시 설계했다. 하드웨어를 처음 만져 보는 팀원들도 3시간 만에 자기만의 AI 카메라를 완성하고, AI 코딩 도구로 기능을 바꿔 보았다.",
+      en: "The original AI camera reference could not be built as-is: parts were hard to source, and starting a mini Linux computer was too steep for a team new to hardware. I rebuilt the camera on a palm-sized ESP32-S3 board that turns on like a phone. In 3 hours, teammates with no hardware background made and remixed their own working AI cameras.",
+    },
+    poster: "media/prag-workshop/prag-workshop-05-camera-devices-and-batteries-yellow-crate.jpg",
+    video: "media/prag-workshop/prag-workshop-overview.mp4",
+    videoPoster: "media/prag-workshop/prag-workshop-poster.jpg",
+    client: {
+      label: { ko: "주식회사 프래그 (노플라스틱선데이)", en: "PRAG Corp. (No Plastic Sunday)" },
+      url: "https://noplasticsunday.com/",
+    },
+    date: {
+      ko: "2026.09.04 · 13:00–16:00 · WAPLACE PRAG",
+      en: "2026.09.04 · 13:00–16:00 · WAPLACE PRAG",
+    },
+    tags: {
+      ko: ["기업 워크숍", "AI 카메라", "ESP32-S3"],
+      en: ["Team workshop", "AI camera", "ESP32-S3"],
+    },
+    role: {
+      ko: "하드웨어 R&D · 펌웨어 설계 · 워크숍 설계 및 진행",
+      en: "Hardware R&D · Firmware Architecture · Workshop Design & Facilitation",
+    },
+    background: {
+      ko: [
+        "주식회사 프래그(PRAG Corp.)는 재활용 플라스틱 제품 브랜드 노플라스틱선데이를 운영한다. NFC 스마트 굿즈와 BLE 트래커도 만들고 있지만, 팀은 그다음으로 작은 AI 기기를 직접 만들어 보고 싶어 했다. 하드웨어를 다뤄 본 경험은 없었다.",
+        "첫 요청은 사진을 찍고, 생성형 AI가 그 사진을 다시 그려 주는 DIY 카메라 워크숍이었다. 참고한 공개 프로젝트는 OpenAI ImageGenCam이다. 팀원들이 자기 손으로 기기를 만들고, 결과를 바로 확인할 수 있는 3시간 수업이 필요했다.",
+      ],
+      en: [
+        "PRAG Corp. (주식회사 프래그) runs No Plastic Sunday, a recycled-plastic product brand that also makes NFC smart goods and BLE trackers. The team wanted to try making a small AI device with their own hands. They had never worked with hardware before.",
+        "The first request was a workshop around a DIY camera that takes a photo, then lets generative AI redraw it. The public reference was OpenAI ImageGenCam. The team needed a 3-hour class where people could build the device themselves and see a result right away.",
+      ],
+    },
+    sections: [
+      {
+        heading: {
+          ko: "R&D와 하드웨어 아키텍처 결정",
+          en: "R&D and the hardware architecture decision",
+        },
+        body: {
+          ko: [
+            "참고한 OpenAI ImageGenCam은 부품 네 가지로 된 키트다. Raspberry Pi Zero 2 W, Pimoroni Display HAT Mini, PiSugar 3, 그리고 3D 프린트 케이스가 필요하다. 작은 리눅스 컴퓨터를 조립하고 켜는 방식이라, 부품 수급도 어렵고 초기 세팅도 3시간 수업에는 너무 무거웠다.",
+            "그래서 나는 구할 수 있는 일체형 모듈 하나로 다시 설계했다. Waveshare ESP32-S3-Touch-LCD-2-C에는 카메라, 터치 화면, microSD, LiPo 배터리가 한 보드에 들어 있다. 전원만 켜면 스마트폰처럼 바로 동작한다.",
+            "리눅스에서 돌아가던 AI 카메라 흐름을 작은 원칩 보드에 올리려면, 보드만 바꾸는 것으로는 부족했다. 나는 전용 펌웨어를 처음부터 직접 설계하고 구현한 뒤 GitHub에 공개했다. 메모리가 작은 보드에서도 사진을 찍고, Gemini로 그림을 바꾸고, 화면에 결과를 보여 주게 만들었다.",
+            "같은 보드에 펌웨어를 두 개 만든 이유가 있다. esp32-nanobanana-cam은 Gemini AI 카메라 경험용이다. 화면에서 OFF, CRYN(크레용), GHBL(지브리풍), WATR(수채화)를 고른다. esp32-namepad는 이름과 픽셀 그림을 바로 바꿔 보는 디지털 명찰용이다. 참가자가 브레드보드 배선에 지치지 않고, 자기다운 결과물을 가져가게 하려는 구성이었다.",
+          ],
+          en: [
+            "The OpenAI ImageGenCam reference is a four-part kit: a Raspberry Pi Zero 2 W, a Pimoroni Display HAT Mini, a PiSugar 3, and a 3D-printed shell. It asks people to assemble and boot a mini Linux computer. Those parts were hard to source in time, and that setup was too heavy for a 3-hour class.",
+            "I re-architected the camera around one sourceable all-in-one module: the Waveshare ESP32-S3-Touch-LCD-2-C, with camera, touch screen, microSD, and LiPo battery on a single board. It turns on like a phone and runs right away.",
+            "Moving a Linux AI-camera pipeline onto a small microcontroller takes more than a board swap. I wrote dedicated firmware from scratch, then built and open-sourced it. The board can take a photo, send it through Gemini, and show the new picture on its own screen.",
+            "I made two firmwares for the same board on purpose. esp32-nanobanana-cam is the Gemini AI camera: OFF, CRYN for crayon, GHBL for a Ghibli-like look, and WATR for watercolor. esp32-namepad is a digital name badge people can personalize right away. The split let every participant make something of their own without getting worn out by breadboard wiring.",
+          ],
+        },
+      },
+      {
+        heading: {
+          ko: "워크숍 설계 — 팀에 맞춘 AI 작업 방식",
+          en: "Workshop design — an AI workflow that fits the team",
+        },
+        body: {
+          ko: [
+            "PRAG는 이미 Google Workspace로 일한다. 그래서 AI 코딩 도구로 Google Antigravity를 골랐다. 새 개발 환경을 처음부터 배우게 하지 않고, 팀이 이미 쓰는 구글 계정 흐름 안에서 펌웨어를 바꿔 보게 하려는 선택이었다.",
+            "여기에 GitHub에 올려 둔 템플릿 두 개를 바로 열어 쓰게 했다. 개발자가 아닌 팀원도 AI 코딩 도구에게 말로 요청하며 카메라 스타일과 명찰 그림을 고칠 수 있었다. 문법을 오래 설명하기보다, 자기 결과물이 빨리 바뀌는 경험을 먼저 주게 설계했다.",
+          ],
+          en: [
+            "PRAG already works in Google Workspace, so I chose Google Antigravity as the AI coding tool. The team could remix firmware inside a Google-account workflow they already use, without learning a new developer setup first.",
+            "I paired that with the two GitHub templates, ready to remix. Teammates who do not write code could ask the AI coding agent, in plain language, to change a camera style or a name-badge drawing. The class was built so people felt ownership quickly, by changing a working device instead of starting from a blank file.",
+          ],
+        },
+      },
+      {
+        heading: { ko: "결과", en: "Outcome" },
+        body: {
+          ko: [
+            "이번 작업은 가능 여부 확인부터 부품 수급, ESP32-S3 맞춤 펌웨어, 3시간 핸즈온 워크숍까지 한 흐름으로 진행했다. 참가자 전원이 배터리로 동작하는 AI 카메라와 자기만의 픽셀 아트 명찰을 만들어 가져갔다.",
+            "수업이 끝난 뒤 참가자들은 완성한 ESP32-S3 카메라를 들고 WAPLACE PRAG 안팎을 걸어 다니며, 그 자리에서 Gemini가 다시 그린 그림을 남겼다. 아래 샘플 갤러리가 그때 찍은 결과다.",
+          ],
+          en: [
+            "I carried the work from the first feasibility check through parts sourcing, custom ESP32-S3 firmware, and the 3-hour hands-on workshop. Every participant left with a battery-powered AI camera and a pixel-art name badge of their own.",
+            "After the build, people walked around WAPLACE PRAG and outside with those cameras and captured Gemini-generated artwork on the spot. The sample gallery below is from that walk.",
+          ],
+        },
+      },
+    ],
+    curriculum: {
+      heading: {
+        ko: "180분 핸즈온 커리큘럼 — Hello, (Physical Computing) World",
+        en: "180-minute hands-on curriculum — Hello, (Physical Computing) World",
+      },
+      items: [
+        {
+          time: { ko: "40분", en: "40 min" },
+          title: { ko: "셋업", en: "Setup" },
+          body: {
+            ko: "보드 연결과 Arduino IDE / Google Antigravity 설치",
+            en: "Board connection and Arduino IDE / Google Antigravity setup",
+          },
+        },
+        {
+          time: { ko: "20분", en: "20 min" },
+          title: { ko: "조립", en: "Assemble" },
+          body: {
+            ko: "ESP32-S3 보드, 카메라, microSD 조립",
+            en: "ESP32-S3 board, camera, and microSD assembly",
+          },
+        },
+        {
+          time: { ko: "30분", en: "30 min" },
+          title: { ko: "Hello, Board!", en: "Hello, Board!" },
+          body: {
+            ko: "첫 펌웨어 업로드와 터치스크린 / microSD / 카메라 테스트",
+            en: "First firmware upload and touchscreen / microSD / camera test",
+          },
+        },
+        {
+          time: { ko: "60분", en: "60 min" },
+          title: { ko: "코딩", en: "Coding" },
+          body: {
+            ko: "AI 생성 이미지 카메라 코드 워크스루와, Antigravity로 템플릿을 리믹스하며 커스텀 프롬프트 / 픽셀 아트 명찰 커스터마이즈",
+            en: "AI generative-image camera code walkthrough, then remixing the templates in Antigravity to customize prompts and the pixel-art name tag",
+          },
+        },
+        {
+          time: { ko: "30분", en: "30 min" },
+          title: { ko: "현장 테스트 & 공유", en: "Live test & showcase" },
+          body: {
+            ko: "완성한 기기 현장 테스트 및 결과 공유",
+            en: "Live device testing and team showcase",
+          },
+        },
+      ],
+    },
+    galleries: [
+      {
+        heading: { ko: "워크숍 현장", en: "Workshop photos" },
+        items: [
+          {
+            image: "media/prag-workshop/prag-workshop-01-camera-device-at-waplace-prag-sign.jpg",
+            portrait: true,
+            caption: {
+              ko: "WAPLACE PRAG 사인 앞에서 든 ESP32-S3 AI 카메라. 라이브 뷰파인더에 OFF / CRYN / GHBL / WATR 스타일 버튼이 보인다.",
+              en: "An ESP32-S3 AI camera held up in front of the WAPLACE PRAG sign, with OFF / CRYN / GHBL / WATR style buttons on the live viewfinder.",
+            },
+          },
+          {
+            image: "media/prag-workshop/prag-workshop-02-participants-coding-around-table.jpg",
+            caption: {
+              ko: "스튜디오 테이블에 둘러앉아 코딩하는 PRAG 팀. 큰 화면에는 Antigravity IDE가, 벽에는 노플라스틱선데이 재활용 플라스틱 키링이 걸려 있다.",
+              en: "The PRAG team coding around the studio table, with Antigravity IDE on the big display and No Plastic Sunday recycled-plastic keychains on the wall.",
+            },
+          },
+          {
+            image: "media/prag-workshop/prag-workshop-03-device-screen-character-select.jpg",
+            portrait: true,
+            caption: {
+              ko: "참가자의 Waveshare ESP32-S3-Touch-LCD-2-C에 올라간 맞춤 픽셀 아트 디지털 명찰.",
+              en: "A participant's Waveshare ESP32-S3-Touch-LCD-2-C displaying a custom pixel-art digital name tag.",
+            },
+          },
+          {
+            image: "media/prag-workshop/prag-workshop-04-participant-laptop-ai-generated-image.jpg",
+            caption: {
+              ko: "ESP32-S3 보드에 연결한 노트북에서 맞춤 픽셀 아트 스프라이트를 그리는 참가자.",
+              en: "A participant designing custom pixel-art sprites on a laptop plugged into their ESP32-S3 board.",
+            },
+          },
+          {
+            image: "media/prag-workshop/prag-workshop-05-camera-devices-and-batteries-yellow-crate.jpg",
+            portrait: true,
+            caption: {
+              ko: "노란 재활용 플라스틱 크레이트 위에 늘어놓은 완성 ESP32-S3 기기와 LiPo 배터리.",
+              en: "Finished ESP32-S3 devices and LiPo batteries laid out on the yellow recycled-plastic crate.",
+            },
+          },
+        ],
+      },
+      {
+        heading: {
+          ko: "참가자 DIY ESP32-S3 AI 카메라로 찍은 사진",
+          en: "Shot on participants' DIY ESP32-S3 AI cameras",
+        },
+        items: [
+          {
+            image: "media/prag-workshop/ai-sample-01-waplace-prag-watercolor.jpg",
+            badge: "WATR",
+            caption: {
+              ko: "WAPLACE PRAG 사인을 수채화 스타일 WATR로 변환한 결과.",
+              en: "Watercolor-style WATR output of the WAPLACE PRAG sign.",
+            },
+          },
+          {
+            image: "media/prag-workshop/ai-sample-02-atrium-ghibli.jpg",
+            badge: "GHBL",
+            caption: {
+              ko: "WAPLACE PRAG 건물 아트리움을 지브리 스타일 GHBL로 변환한 결과.",
+              en: "Ghibli-style GHBL output of the WAPLACE PRAG building atrium.",
+            },
+          },
+          {
+            image: "media/prag-workshop/ai-sample-03-studio-pegboard-crayon.jpg",
+            badge: "CRYN",
+            caption: {
+              ko: "노플라스틱선데이 스튜디오 페그보드 벽을 크레용 스타일 CRYN으로 변환한 결과.",
+              en: "Crayon-style CRYN output of the No Plastic Sunday studio pegboard wall.",
+            },
+          },
+          {
+            image: "media/prag-workshop/ai-sample-04-street-crayon.jpg",
+            badge: "CRYN",
+            caption: {
+              ko: "스튜디오 바깥 거리를 크레용 스타일 CRYN으로 변환한 결과.",
+              en: "Crayon-style CRYN output of the street outside the studio.",
+            },
+          },
+        ],
+      },
+    ],
+    stack: [
+      "Waveshare ESP32-S3-Touch-LCD-2-C",
+      "ESP32-S3",
+      "Arduino IDE",
+      "Google Antigravity",
+      "Gemini API",
+      "Camera + microSD + LiPo",
+    ],
+    learned: {
+      ko: [
+        "공개된 키트가 좋아 보여도, 팀이 실제로 구하고 켤 수 있는 구성인지부터 확인해야 한다. 가능성 검토가 시제품의 첫 단계다.",
+        "하드웨어가 처음인 팀에게는 배선 연습보다, 전원을 켜면 바로 결과가 보이는 기기가 자신감을 만든다.",
+        "동작하는 템플릿과, 팀이 이미 쓰는 도구를 함께 주면 사람들은 설명보다 먼저 자기 결과물을 고치기 시작한다.",
+      ],
+      en: [
+        "A published kit is only a starting point. The first prototype step is checking whether the team can actually source it and turn it on.",
+        "For a team new to hardware, confidence comes from a device that shows a result as soon as it powers on.",
+        "A working template, plus tools the team already uses, gets people editing their own result before a long explanation.",
+      ],
+    },
+    cta: {
+      heading: {
+        ko: "함께 만들어 볼까요?",
+        en: "Want to build something together?",
+      },
+      body: {
+        ko: "AI 하드웨어 시제품 R&D나 팀 핸즈온 워크숍이 필요하시면 편하게 연락 주세요.",
+        en: "If your team wants AI hardware prototyping R&D or a custom hands-on workshop, write anytime.",
+      },
+      label: { ko: "메일 보내기", en: "Send an email" },
+      url: "mailto:admin@cowcowwow.kr",
+    },
+    references: {
+      heading: {
+        ko: "오픈소스 템플릿 & 참고",
+        en: "Open-Source Templates & References",
+      },
+      items: [
+        {
+          label: { ko: "OpenAI ImageGenCam (GitHub)", en: "OpenAI ImageGenCam (GitHub)" },
+          url: "https://github.com/openai/imagegencam",
+        },
+        {
+          label: { ko: "esp32-nanobanana-cam (GitHub)", en: "esp32-nanobanana-cam (GitHub)" },
+          url: "https://github.com/mommocmoc/esp32-nanobanana-cam",
+        },
+        {
+          label: { ko: "esp32-namepad (GitHub)", en: "esp32-namepad (GitHub)" },
+          url: "https://github.com/mommocmoc/esp32-namepad",
+        },
+        {
+          label: { ko: "노플라스틱선데이", en: "No Plastic Sunday" },
+          url: "https://noplasticsunday.com/",
+        },
+      ],
+    },
+    links: [],
+  },
+  {
+    id: "beaverrocks-2026",
+    year: 2026,
+    yearLabel: "2026.12",
+    featured: true,
+    portrait: true,
+    live: "https://beaverrocks.ahhaohho.com",
+    tags: {
+      ko: ["LED 월", "웹캠 인터랙션", "전시"],
+      en: ["LED wall", "Webcam interaction", "Exhibition"],
+    },
+    date: {
+      ko: "2026.12.18–20",
+      en: "Dec 18–20, 2026",
+    },
+    title: {
+      ko: "반짝 우주 탐험대",
+      en: "Beaver Rocks — Twinkling Space Expedition",
+    },
+    summary: {
+      ko: "손대지 않고 웹캠만으로 노는 1.5m × 2m LED 월. 8비트 우주 게임, AR 얼굴 필터, 참가자 갤러리가 한 전시 체험존에서 돌아간다.",
+      en: "A touchless webcam LED wall, 1.5m × 2m: 8-bit space play, live AR face filters, and a visitor gallery in one exhibition zone.",
+    },
+    poster: "media/2026-beaverrocks.jpg",
+    video: "media/2026-beaverrocks.mp4",
+    role: {
+      ko: "콘셉트·아이디어 리드 — 라이브 전시 체험존 (BeaverRocks 2026)",
+      en: "Concept and idea lead — live exhibition zone (BeaverRocks 2026)",
+    },
+    background: {
+      ko: [
+        "BeaverRocks 2026 전시장에 1.5m × 2m LED 월 체험존이 필요했다. 화면을 만지지 않고도, 지나가는 사람이 바로 들어와 놀 수 있어야 했다.",
+        "반짝 우주 탐험대는 웹캠 하나로 전신, 미소, 표정, 손가락을 읽어 LED 월을 조작하는 설치 작품이다. 화면은 레트로 8비트 우주 픽셀 아트이고, 얼굴 위에는 왕관 같은 AR 파츠가 실시간으로 붙는다.",
+        "메뉴는 손가락 개수로 고른다. 예를 들어 손가락 두 개를 들면 화면을 터치하지 않고 스마일 점프가 선택된다. 전시장 동선 안에서 대기 없이 바로 체험이 시작되도록 만든 구조다.",
+      ],
+      en: [
+        "BeaverRocks 2026 needed a live exhibition zone on a 1.5m × 2m LED wall — something a visitor could walk up to and play without touching a screen.",
+        "Twinkling Space Expedition reads the body, a smile, a facial expression, and a finger count from a single webcam. The wall runs in retro 8-bit space pixel art, with live AR face pieces — including a crown — sitting on the visitor's face.",
+        "The menu is chosen with a hand gesture. Holding up two fingers selects Smile Jump with no tap required, so the zone can start the moment someone steps into the webcam's view.",
+      ],
+    },
+    sections: [
+      {
+        heading: { ko: "네 가지 모드", en: "Four interactive modes" },
+        list: {
+          ko: [
+            "전신 점프 — 실제로 점프하면 픽셀 캐릭터가 함께 뛰고, 공중에 뜬 순간을 자동으로 촬영한다.",
+            "스마일 점프 — 미소로 우주 암석을 피한다. 웃으면 캐릭터가 점프한다.",
+            "표정 연기 챌린지 — 환하게 웃기, 윙크, 입술 내밀기 같은 표정으로 점수를 얻고, 성공할 때마다 자동으로 찍힌다.",
+            "우주 갤러리 — 체험 중 찍힌 참가자 순간이 LED 월의 라이브 갤러리에 바로 올라간다.",
+          ],
+          en: [
+            "Full-body Jump — a physical jump makes the pixel character jump, and the installation auto-captures the mid-air pose.",
+            "Smile Jump — smile to dodge space rocks. The jump is the smile, not a button.",
+            "Facial Expression Challenge — smile brightly, wink, or kiss to score; each successful pose auto-snaps a photo.",
+            "Space Gallery — a live participant gallery on the wall, showing the visitor moments captured during play.",
+          ],
+        },
+      },
+      {
+        heading: { ko: "전시 현장", en: "On the exhibition floor" },
+        list: {
+          ko: [
+            "세로로 세운 LED 월 상단에 웹캠을 달고, 노란 차단 테이프로 플레이 거리를 표시했다.",
+            "메인 메뉴에는 네 모드가 나란히 뜨고, 오른쪽 아래 카메라 창에서 손가락 인식 상태가 보인다. 데모 영상 첫 장면에서 손가락 2개가 스마일 점프로 이어진다.",
+            "표정 연기 챌린지에서는 왕관 AR 필터를 쓴 참가자가 윙크와 입술 표정을 수행하고, 결과는 2×2 사진 그리드로 모인다.",
+            "같은 빌드는 전시장 LED 월뿐 아니라 세로 모니터에서도 돌아간다.",
+          ],
+          en: [
+            "A webcam sits on top of the freestanding LED wall, with a taped barrier marking the play distance.",
+            "The main menu shows the four modes side by side, with a camera picture-in-picture confirming the finger count. In the demo, two raised fingers select Smile Jump.",
+            "In the Facial Expression Challenge, a visitor wearing the AR crown filter hits wink and kiss prompts; the keepers land in a 2×2 photo grid.",
+            "The same build runs on the exhibition LED wall and on a vertical desktop monitor.",
+          ],
+        },
+      },
+    ],
+    stack: [
+      "MediaPipe",
+      "Canvas",
+      "getUserMedia",
+      "LED wall",
+      "Webcam",
+    ],
+    learned: {
+      ko: [
+        "전시장에서는 터치 UI보다 '이미 서 있는 자리'가 인터페이스다. 웹캠 거리와 차단선이 곧 시작 버튼이 됐다.",
+        "손가락 개수처럼 멀리서도 읽히는 제스처가, 작은 화면 버튼보다 큰 LED 월에 맞았다.",
+        "자동 촬영은 게임이 끝난 뒤의 기념품이 아니라, 플레이 중에 바로 갤러리로 돌아가야 다음 사람이 구경하고 줄을 선다.",
+      ],
+      en: [
+        "On an exhibition floor the interface is the spot where someone is already standing. Webcam distance and a taped barrier became the start button.",
+        "A gesture that reads from across the wall — two fingers, a smile, a jump — fits a large LED surface better than a small on-screen control.",
+        "Auto-capture has to return to a live gallery while the next person is still watching, or the installation never gathers a line.",
+      ],
+    },
+    links: [
+      {
+        label: { ko: "라이브 체험", en: "Try Live" },
+        url: "https://beaverrocks.ahhaohho.com",
+      },
+    ],
+  },
+  {
     id: "vuze-2017",
     year: 2017,
+    demo: true,
     title: "VUZE",
     summary: {
       ko: "라이브 공연을 위해 직접 만든 제스처 악기. 빛을 뮤즈 삼아 연주하다.",
@@ -221,6 +639,7 @@ const PROJECTS = [
   {
     id: "teachable-arm-2019",
     year: 2019,
+    demo: true,
     title: "Teachable Arm",
     summary: {
       ko: "설치도 코딩도 없이 교사가 몇 분 만에 AI를 학습시킬 수 있는 브라우저 기반 머신러닝 앱과 로봇 팔 키트.",
@@ -396,6 +815,14 @@ const PROJECTS = [
     id: "smileface-2022",
     year: 2022,
     yearLabel: "2017–2024",
+    featured: true,
+    demo: true,
+    live: "https://smileface-arcade.cowcowwow.kr/",
+    tags: {
+      ko: ["얼굴 컨트롤러", "아케이드", "접근성"],
+      en: ["Face controller", "Arcade", "Accessibility"],
+    },
+    cardTitle: "Smileface Arcade",
     title: "Smileface",
     summary: {
       ko: "얼굴을 컨트롤러로 활용한 7년의 기록 — 수업 실험에서 시작해 STOVE 정식 출시, 오픈소스 유니티 SDK, 리더보드가 포함된 브라우저 아케이드로 이어진 프로젝트.",
@@ -508,6 +935,7 @@ const PROJECTS = [
         "내가 만든 가장 가치 있는 자산은 게임 자체가 아닌 그 바탕이 된 인프라 레이어였다. SDK로의 전환이 서비스보다 긴 생명력을 부여해 주었다.",
         "접근성은 단순 체크리스트가 아닌 디자인적 과제다. '두 손 조작이 어려운 사용자'라는 질문에서 시작했기에 보다 독창적인 매커닉이 탄생했다.",
         "경험이 핵심인 아이디어일수록 유통 방식 자체가 제품 디자인의 일부가 된다. 설치형 빌드에서 웹 브라우저 링크로의 전환이 유저 접점을 폭발적으로 확장시켰다.",
+        "만들기, 출시, 피드백 읽기, 우선순위 정하기, 업데이트, 그리고 스스로 비용을 감당할 수 있는지까지 — 메이커로서 전체 사이클을 직접 돌려 본 경험이, 지금은 그 과정이 얼마나 드는지 짐작하지 않고 관리하게 해 준다.",
       ],
       en: [
         "Cutting scope isn't losing the vision — keeping exactly one core mechanic is what got a build in front of players at all.",
@@ -536,6 +964,12 @@ const PROJECTS = [
   {
     id: "say-00-cam-2026",
     year: 2026,
+    featured: true,
+    live: "https://say-00-cam.cowcowwow.kr/",
+    tags: {
+      ko: ["음성 AI", "카메라", "에이전트"],
+      en: ["Voice AI", "Camera", "Agent"],
+    },
     title: 'Say "00" Cam',
     summary: {
       ko: '"세이 ○○"라고 외치면 자동으로 셔터를 누르고, 사진 속 피사체를 지정한 재질로 실시간 합성해 내는 음성 AI 카메라.',
@@ -649,5 +1083,14 @@ const PROJECTS = [
   },
 ];
 
-// Newest first on the main page.
-PROJECTS.sort((a, b) => b.year - a.year);
+// Newest first on the main page. Same-year work with a "YYYY.MM" yearLabel
+// sorts by that month; anything else keeps `year` and the original order.
+(function () {
+  function projectSortKey(p) {
+    const label = typeof p.yearLabel === "string" ? p.yearLabel : "";
+    const month = /^(\d{4})\.(\d{2})$/.exec(label);
+    if (month) return Number(month[1]) * 100 + Number(month[2]);
+    return (p.year || 0) * 100;
+  }
+  PROJECTS.sort((a, b) => projectSortKey(b) - projectSortKey(a) || b.year - a.year);
+})();

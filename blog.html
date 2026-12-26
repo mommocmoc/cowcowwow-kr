@@ -1,19 +1,34 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230d0d0f'/><text x='16' y='22' text-anchor='middle' font-size='16' font-family='sans-serif' fill='%23f2f2f0'>C</text></svg>" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="canonical" href="https://cowcowwow.kr/blog" />
   <title data-i18n="blog_title">Blog</title>
   <meta name="description" data-i18n-attr="content:blog_desc" content="Notes on building things." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Studio Cowcowwow" />
+  <meta property="og:title" data-i18n-attr="content:blog_title" content="Blog" />
+  <meta property="og:description" data-i18n-attr="content:blog_desc" content="Notes on building things." />
+  <meta property="og:url" content="https://cowcowwow.kr/blog" />
+  <meta property="og:image" content="https://cowcowwow.kr/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" data-i18n-attr="content:blog_title" content="Blog" />
+  <meta name="twitter:description" data-i18n-attr="content:blog_desc" content="Notes on building things." />
+  <meta name="twitter:image" content="https://cowcowwow.kr/assets/og-image.png" />
   <link rel="stylesheet" href="css/style.css" />
   <!-- In <head> on purpose: sets <html lang> before the first paint. -->
   <script src="js/i18n.js"></script>
 </head>
 <body>
   <header class="site-header">
-    <a class="logo" href="index.html" data-i18n="site_name">JaeHwan So</a>
+    <a class="logo" href="index.html" data-i18n="site_name">Studio Cowcowwow</a>
     <nav class="site-nav" data-i18n-attr="aria-label:nav_label" aria-label="Site">
-      <a href="index.html" data-i18n="nav_portfolio">Portfolio</a>
+      <a href="index.html" data-i18n="nav_work">Work</a>
       <a href="blog.html" aria-current="page" data-i18n="nav_blog">Blog</a>
     </nav>
   </header>
@@ -29,7 +44,15 @@
   </main>
 
   <footer class="site-footer">
-    <p>&copy; <span id="year"></span> <span data-i18n="site_name">JaeHwan So</span></p>
+    <div class="footer-brand">
+      <p>&copy; <span id="year"></span> <span data-i18n="site_name">Studio Cowcowwow</span> · <span data-i18n="footer_founded">Founded by JaeHwan So</span></p>
+      <p data-i18n="footer_location">Based in Korea</p>
+    </div>
+    <div class="footer-links">
+      <a href="mailto:admin@cowcowwow.kr">admin@cowcowwow.kr</a>
+      <a href="https://x.com/theseoulpreneur" target="_blank" rel="noopener">@theseoulpreneur</a>
+      <a href="https://github.com/mommocmoc" target="_blank" rel="noopener">GitHub</a>
+    </div>
     <p class="belief-foot" data-i18n="site_belief">Creativity matters for all.</p>
   </footer>
 

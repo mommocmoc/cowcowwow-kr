@@ -1,9 +1,10 @@
 // ============================================================================
 //  I18N — one global `LANG`, the `t()` value picker, and the UI string table.
-//  Korean is the default (the site's first audience is domestic); English is
-//  one toggle away and every page exists in both.
+//  Korean and English are both first-class; the KO/EN toggle is always available.
 //
-//  Resolution order:  ?lang= in the URL  ->  localStorage  ->  "ko".
+//  Resolution order:  ?lang= in the URL  ->  localStorage  ->  browser language.
+//  If `navigator.language` starts with "ko", the site opens in Korean; otherwise
+//  it opens in English. Static HTML defaults are English studio copy.
 //
 //  Loaded from <head>, not the end of <body>, so `document.documentElement`
 //  carries the right `lang`/`data-lang` before the first paint — otherwise the
@@ -20,7 +21,7 @@
 //  field keeps rendering exactly as it did before.
 //
 //    t("Unity")                     -> "Unity"
-//    t({ ko: "배경", en: "Background" }) -> "배경"        (when LANG === "ko")
+//    t({ ko: "배경", en: "Background" }) -> "Background"   (when LANG === "en")
 //    t([{ heading: {...}, body: {...} }]) -> same shape, resolved
 //
 //  Missing side falls back to the other one rather than rendering nothing.
@@ -28,7 +29,6 @@
 
 (function () {
   const SUPPORTED = ["ko", "en"];
-  const FALLBACK = "ko";
   const STORE_KEY = "cowcowwow-lang";
 
   // --- Resolve the active language -------------------------------------------
@@ -40,18 +40,33 @@
     }
   }
 
+  function browserDefault() {
+    const lang = String(navigator.language || navigator.userLanguage || "").toLowerCase();
+    return lang.startsWith("ko") ? "ko" : "en";
+  }
+
   function resolve() {
     const q = new URLSearchParams(location.search).get("lang");
     if (SUPPORTED.includes(q)) return q;
     const s = stored();
     if (SUPPORTED.includes(s)) return s;
-    return FALLBACK;
+    return browserDefault();
   }
 
   const LANG = resolve();
+  const SITE_ORIGIN = "https://cowcowwow.kr";
+  const PRODUCTION_HOSTS = ["cowcowwow.kr", "www.cowcowwow.kr"];
 
   document.documentElement.lang = LANG;
   document.documentElement.dataset.lang = LANG;
+
+  // Preview / local hosts must not be indexed. Production stays crawlable.
+  if (!PRODUCTION_HOSTS.includes(location.hostname)) {
+    const robots = document.createElement("meta");
+    robots.name = "robots";
+    robots.content = "noindex, nofollow";
+    document.head.appendChild(robots);
+  }
 
   // --- t(): pick the current language out of a value --------------------------
   function t(v) {
@@ -62,7 +77,8 @@
     // A { ko, en } pair — resolve it (and recurse, so nesting is allowed).
     if ("ko" in v || "en" in v) {
       const picked = v[LANG];
-      return t(picked == null ? (v[FALLBACK] == null ? v.en : v[FALLBACK]) : picked);
+      const other = LANG === "ko" ? v.en : v.ko;
+      return t(picked == null ? other : picked);
     }
 
     // A structural object ({ heading, body }, { label, url }, …) — map values.
@@ -73,11 +89,17 @@
 
   // --- Static UI strings ------------------------------------------------------
   const STRINGS = {
-    site_name: { ko: "소재환", en: "JaeHwan So" },
-    site_role: { ko: "크리에이티브 테크놀로지스트", en: "Creative Technologist" },
+    site_name: { ko: "Studio Cowcowwow", en: "Studio Cowcowwow" },
+    site_role: {
+      ko: "크리에이티브 하드웨어, 인터랙티브·이머시브 경험, AI 네이티브 창작 도구를 만드는 1인 인터랙티브 미디어 스튜디오.",
+      en: "An independent interactive media studio building creative hardware, interactive & immersive experiences, and AI-native creative tools.",
+    },
     site_belief: { ko: "창의성은 모두의 것입니다.", en: "Creativity matters for all." },
+    pillar_hardware: { ko: "크리에이티브 하드웨어", en: "Creative Hardware" },
+    pillar_experiences: { ko: "인터랙티브 & 이머시브 경험", en: "Interactive & Immersive Experiences" },
+    pillar_ai: { ko: "AI 창작 도구", en: "AI Creative Tools" },
 
-    nav_portfolio: { ko: "포트폴리오", en: "Portfolio" },
+    nav_work: { ko: "작업", en: "Work" },
     nav_blog: { ko: "블로그", en: "Blog" },
     nav_label: { ko: "사이트", en: "Site" },
 
@@ -85,10 +107,56 @@
     lang_to_ko: { ko: "한국어로 보기", en: "View in Korean" },
     lang_to_en: { ko: "영어로 보기", en: "View in English" },
 
-    home_desc: { ko: "선별한 작업들, 2017–2026.", en: "Selected work, 2017–2026." },
-    home_title: { ko: "소재환", en: "JaeHwan So" },
+    home_desc: {
+      ko: "Studio Cowcowwow — 크리에이티브 하드웨어, 인터랙티브 경험, AI 네이티브 창작 도구.",
+      en: "Studio Cowcowwow — creative hardware, interactive experiences, and AI-native creative tools.",
+    },
+    home_title: { ko: "Studio Cowcowwow", en: "Studio Cowcowwow" },
+    featured_label: { ko: "주요 작업", en: "Featured work" },
+    archive_label: { ko: "초기 실험 & R&D", en: "Early Experiments & R&D" },
+    try_live: { ko: "라이브 체험", en: "Try Live" },
+    try_demo: { ko: "직접 해보기", en: "Try live" },
+
+    intro_heading: { ko: "Studio Cowcowwow", en: "Studio Cowcowwow" },
+    intro_body: {
+      ko: "1인 인터랙티브 미디어 스튜디오. 창의성은 모두의 것입니다.",
+      en: "An independent interactive media studio. Creativity matters for all.",
+    },
+    intro_offer_heading: { ko: "함께 만들 수 있는 것", en: "What we can build together" },
+    intro_offer_1: {
+      ko: "인터랙티브 웹, 설치 작품, 게임",
+      en: "Interactive web, installations, and games",
+    },
+    intro_offer_2: {
+      ko: "AI와 하드웨어를 결합한 빠른 시제품 R&D",
+      en: "Rapid AI and hardware prototyping R&D",
+    },
+    intro_offer_3: {
+      ko: "손으로 익히는 AI·피지컬 컴퓨팅 워크숍",
+      en: "Hands-on AI and physical computing workshops",
+    },
+    intro_cta: { ko: "문의하기", en: "Inquire" },
+
+    cta_heading: { ko: "함께 만들어 볼까요?", en: "Want to build something together?" },
+    cta_body: {
+      ko: "인터랙티브 설치, AI·하드웨어 시제품, 핸즈온 워크숍이 필요하시면 편하게 연락 주세요.",
+      en: "If you want an interactive installation, AI hardware prototype, or a hands-on workshop, write anytime.",
+    },
+    cta_label: { ko: "메일 보내기", en: "Send an email" },
+
+    notfound_title: { ko: "페이지를 찾을 수 없음 — Studio Cowcowwow", en: "Page not found — Studio Cowcowwow" },
+    notfound_desc: { ko: "Studio Cowcowwow에 없는 페이지입니다.", en: "This page is not on Studio Cowcowwow." },
+    notfound_head: { ko: "페이지를 찾을 수 없습니다", en: "Page not found" },
+    notfound_body: { ko: "요청하신 페이지가 없습니다.", en: "The page you asked for is not here." },
+    notfound_home: { ko: "홈으로 돌아가기", en: "Back to Home" },
     projects_label: { ko: "프로젝트", en: "Projects" },
     project_nth: { ko: "%n번째 프로젝트로 이동", en: "Go to project %n" },
+
+    footer_founded: { ko: "소재환 설립", en: "Founded by JaeHwan So" },
+    footer_location: { ko: "경기도 용인", en: "Based in Korea" },
+    footer_email: { ko: "이메일", en: "Email" },
+    footer_x: { ko: "X", en: "X" },
+    footer_github: { ko: "GitHub", en: "GitHub" },
 
     project_title: { ko: "프로젝트", en: "Project" },
     project_notfound_title: { ko: "찾을 수 없음", en: "Not found" },
@@ -162,6 +230,46 @@
     return url.pathname + url.search + url.hash;
   }
 
+  function setMeta(selector, attr, value) {
+    let el = document.querySelector(selector);
+    if (!el) {
+      if (selector.indexOf("link") === 0) {
+        el = document.createElement("link");
+        el.rel = "canonical";
+      } else {
+        el = document.createElement("meta");
+        const prop = selector.match(/property="([^"]+)"/);
+        const name = selector.match(/name="([^"]+)"/);
+        if (prop) el.setAttribute("property", prop[1]);
+        if (name) el.setAttribute("name", name[1]);
+      }
+      document.head.appendChild(el);
+    }
+    el.setAttribute(attr, value);
+  }
+
+  // Keep canonical + share tags aligned with the page crawlers actually fetch.
+  function applyShare(opts) {
+    const title = opts.title || document.title;
+    const description = opts.description || "";
+    const url = opts.url || SITE_ORIGIN + "/";
+    const image = opts.image || SITE_ORIGIN + "/assets/og-image.png";
+    if (opts.title) document.title = opts.docTitle || title;
+    if (description) setMeta('meta[name="description"]', "content", description);
+    setMeta('link[rel="canonical"]', "href", url);
+    setMeta('meta[property="og:title"]', "content", title);
+    setMeta('meta[property="og:description"]', "content", description);
+    setMeta('meta[property="og:url"]', "content", url);
+    setMeta('meta[property="og:image"]', "content", image);
+    setMeta('meta[name="twitter:title"]', "content", title);
+    setMeta('meta[name="twitter:description"]', "content", description);
+    setMeta('meta[name="twitter:image"]', "content", image);
+  }
+
+  function canonicalFor(path) {
+    return SITE_ORIGIN + path;
+  }
+
   function setLang(lang) {
     if (!SUPPORTED.includes(lang) || lang === LANG) return;
     try {
@@ -221,5 +329,8 @@
 
   window.LANG = LANG;
   window.t = t;
-  window.I18N = { LANG, t, s, docTitle, fmtDate, postLang, hrefFor, setLang, applyStatic };
+  window.I18N = {
+    LANG, t, s, docTitle, fmtDate, postLang, hrefFor, setLang, applyStatic,
+    applyShare, canonicalFor, SITE_ORIGIN,
+  };
 })();

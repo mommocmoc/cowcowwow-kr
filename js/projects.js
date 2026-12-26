@@ -22,6 +22,7 @@
 //    featured  true for live flagship work shown above the archive
 //    live      URL of a running product — optional; cards get a Try Live link
 //    cardTitle optional name shown on the main-page card
+//    cardSummary optional shorter summary for the main-page card
 //    portrait  true when the clip/poster is vertical
 //    subtitle  optional line under the detail-page title
 //    client    optional { label, url } badge linking to the client
@@ -70,10 +71,13 @@ const PROJECTS = [
       ko: "PRAG × 노플라스틱선데이",
       en: "PRAG × No Plastic Sunday",
     },
-    subtitle: "Hello, (Physical Computing) World",
+    cardSummary: {
+      ko: "부품을 구하기 어렵고 작은 컴퓨터를 켜야 하는 AI 카메라 대신, 스마트폰처럼 전원만 켜면 되는 손바닥만 한 ESP32-S3 보드로 다시 설계했다. 하드웨어가 처음인 팀도 3시간 만에 자기 AI 카메라를 완성했다.",
+      en: "The original AI camera needed scarce parts and a mini computer setup. I rebuilt it on a palm-sized ESP32-S3 board that turns on like a phone, and a team new to hardware finished their own cameras in 3 hours.",
+    },
     summary: {
-      ko: "OpenAI ImageGenCam을 ESP32-S3로 옮기고(리눅스 없이, 배선 없이), PRAG / 노플라스틱선데이를 위한 AI 에이전트 하드웨어 리믹스 워크숍을 진행했다.",
-      en: "Ported OpenAI's ImageGenCam to ESP32-S3 (no Linux, no wiring) and led an AI-agent hardware remix workshop for PRAG / No Plastic Sunday.",
+      ko: "원래 참고한 AI 카메라는 부품을 구하기 어렵고, 작은 컴퓨터를 켜는 복잡한 초기 세팅이 필요해 그대로 진행할 수 없었다. 그래서 스마트폰처럼 전원만 켜면 바로 동작하는 손바닥만 한 ESP32-S3 보드로 AI 카메라를 다시 설계했다. 하드웨어를 처음 만져 보는 팀원들도 3시간 만에 자기만의 AI 카메라를 완성하고, AI 코딩 도구로 기능을 바꿔 보았다.",
+      en: "The original AI camera reference could not be built as-is: parts were hard to source, and starting a mini Linux computer was too steep for a team new to hardware. I rebuilt the camera on a palm-sized ESP32-S3 board that turns on like a phone. In 3 hours, teammates with no hardware background made and remixed their own working AI cameras.",
     },
     poster: "media/prag-workshop/prag-workshop-05-camera-devices-and-batteries-yellow-crate.jpg",
     video: "media/prag-workshop/prag-workshop-overview.mp4",
@@ -87,23 +91,21 @@ const PROJECTS = [
       en: "2026.09.04 · 13:00–16:00 · WAPLACE PRAG",
     },
     tags: {
-      ko: ["크리에이티브 하드웨어 R&D", "시제품 엔지니어링", "팀 워크숍"],
-      en: ["Creative Hardware R&D", "Prototype Engineering", "Team Workshop"],
+      ko: ["기업 워크숍", "AI 카메라", "ESP32-S3"],
+      en: ["Team workshop", "AI camera", "ESP32-S3"],
     },
     role: {
-      ko: "크리에이티브 하드웨어 R&D · 시제품 엔지니어링 · 팀 워크숍",
-      en: "Creative Hardware R&D · Prototype Engineering · Team Workshop",
+      ko: "하드웨어 R&D · 펌웨어 설계 · 워크숍 설계 및 진행",
+      en: "Hardware R&D · Firmware Architecture · Workshop Design & Facilitation",
     },
     background: {
       ko: [
-        "주식회사 프래그(PRAG Corp.)는 재활용 플라스틱 제품 브랜드 노플라스틱선데이를 운영한다. NFC 스마트 굿즈와 BLE 트래커도 만들고 있지만, 팀은 그다음으로 작은 AI 물리 디바이스를 직접 다뤄 보고 싶어 했다. 피지컬 컴퓨팅 경험은 없었다.",
-        "첫 요청은 OpenAI가 공개한 ImageGenCam(github.com/openai/imagegencam)을 중심으로 한 팀 워크숍이었다. 사진을 찍고 생성형 AI로 다시 그리는 DIY 카메라다. 공개된 폼팩터는 Raspberry Pi Zero 2 W, Pimoroni Display HAT Mini, PiSugar 3, 3D 프린트 셸을 전제로 한다.",
-        "그 구성으로는 이번 워크숍을 열 수 없었다. 이유는 두 가지였다. 첫째, 원 키트 부품을 팀 전원 워크숍 일정에 맞춰 안정적으로 구할 수 없었다. 둘째, ImageGenCam은 리눅스 기반 싱글보드 컴퓨터에서 돌아가므로 OS 플래시, 부팅, 시스템 설정이 하드웨어 경험이 없는 팀에게 3시간 수업의 문턱이 너무 높았다.",
+        "주식회사 프래그(PRAG Corp.)는 재활용 플라스틱 제품 브랜드 노플라스틱선데이를 운영한다. NFC 스마트 굿즈와 BLE 트래커도 만들고 있지만, 팀은 그다음으로 작은 AI 기기를 직접 만들어 보고 싶어 했다. 하드웨어를 다뤄 본 경험은 없었다.",
+        "첫 요청은 사진을 찍고, 생성형 AI가 그 사진을 다시 그려 주는 DIY 카메라 워크숍이었다. 참고한 공개 프로젝트는 OpenAI ImageGenCam이다. 팀원들이 자기 손으로 기기를 만들고, 결과를 바로 확인할 수 있는 3시간 수업이 필요했다.",
       ],
       en: [
-        "PRAG Corp. (주식회사 프래그) operates No Plastic Sunday, a recycled-plastic product brand that also develops NFC smart goods and BLE trackers. The team wanted to move on to small AI-powered physical devices, and they had no prior physical-computing experience.",
-        "The first request was a team workshop built around OpenAI's ImageGenCam (github.com/openai/imagegencam): a DIY camera that shoots a photo and reimagines it with generative AI. The published form factor assumes a Raspberry Pi Zero 2 W, a Pimoroni Display HAT Mini, a PiSugar 3, and a 3D-printed shell.",
-        "That stack could not carry this workshop, for two concrete reasons. First, the original kit parts could not be sourced reliably in time for a full team session. Second, ImageGenCam runs on a Linux single-board computer, so OS flashing, boot, and system setup are too high a hurdle for a team with zero hardware experience inside a three-hour class.",
+        "PRAG Corp. (주식회사 프래그) runs No Plastic Sunday, a recycled-plastic product brand that also makes NFC smart goods and BLE trackers. The team wanted to try making a small AI device with their own hands. They had never worked with hardware before.",
+        "The first request was a workshop around a DIY camera that takes a photo, then lets generative AI redraw it. The public reference was OpenAI ImageGenCam. The team needed a 3-hour class where people could build the device themselves and see a result right away.",
       ],
     },
     sections: [
@@ -114,32 +116,32 @@ const PROJECTS = [
         },
         body: {
           ko: [
-            "같은 AI 생성 이미지 카메라 경험을 마이크로컨트롤러(ESP32-S3)에서 내는 쪽으로 다시 조사했다. OS 설치가 없고, 리눅스 부팅 순서가 없고, 전원을 켜면 바로 켜지며, 부품도 구할 수 있어야 했다.",
-            "보드는 일체형 Waveshare ESP32-S3-Touch-LCD-2-C를 골랐다. 터치스크린, 카메라, microSD, LiPo 배터리 지원이 한 기판에 들어 있다. 브레드보드와 점퍼 와이어 디버깅에 힘을 쓰지 않고, 자기 성격이 담긴 물건을 만드는 데 시간을 쓰게 하려는 선택이었다.",
-            "펌웨어는 생성 이미지 카메라 파이프라인을 Gemini API로 옮기고, 터치스크린 스타일 필터를 붙였다. OFF는 원본, CRYN은 크레용, GHBL은 지브리풍, WATR은 수채화다. 같은 보드의 두 번째 펌웨어는 참가자가 직접 고치는 애니메이션 픽셀 아트 디지털 명찰이다.",
+            "참고한 OpenAI ImageGenCam은 부품 네 가지로 된 키트다. Raspberry Pi Zero 2 W, Pimoroni Display HAT Mini, PiSugar 3, 그리고 3D 프린트 케이스가 필요하다. 작은 리눅스 컴퓨터를 조립하고 켜는 방식이라, 부품 수급도 어렵고 초기 세팅도 3시간 수업에는 너무 무거웠다.",
+            "그래서 나는 구할 수 있는 일체형 모듈 하나로 다시 설계했다. Waveshare ESP32-S3-Touch-LCD-2-C에는 카메라, 터치 화면, microSD, LiPo 배터리가 한 보드에 들어 있다. 전원만 켜면 스마트폰처럼 바로 동작한다.",
+            "리눅스에서 돌아가던 AI 카메라 흐름을 작은 원칩 보드에 올리려면, 보드만 바꾸는 것으로는 부족했다. 나는 전용 펌웨어를 처음부터 직접 설계하고 구현한 뒤 GitHub에 공개했다. 메모리가 작은 보드에서도 사진을 찍고, Gemini로 그림을 바꾸고, 화면에 결과를 보여 주게 만들었다.",
+            "같은 보드에 펌웨어를 두 개 만든 이유가 있다. esp32-nanobanana-cam은 Gemini AI 카메라 경험용이다. 화면에서 OFF, CRYN(크레용), GHBL(지브리풍), WATR(수채화)를 고른다. esp32-namepad는 이름과 픽셀 그림을 바로 바꿔 보는 디지털 명찰용이다. 참가자가 브레드보드 배선에 지치지 않고, 자기다운 결과물을 가져가게 하려는 구성이었다.",
           ],
           en: [
-            "The research restarted from a microcontroller: deliver the same AI generative-image camera experience on an ESP32-S3, with no OS install, no Linux boot sequence, instant power-on, and parts that could actually be sourced.",
-            "The board chosen was the all-in-one Waveshare ESP32-S3-Touch-LCD-2-C, with touchscreen, camera, microSD, and LiPo battery support on one module. Participants would not burn the session on breadboards and jumper-wire debugging; they could put that energy into an object with their own personality.",
-            "The firmware ports the generative-image camera pipeline to the Gemini API, with a touchscreen style-filter UI: OFF for the original frame, CRYN for crayon, GHBL for Ghibli, and WATR for watercolor. A second firmware on the same board is a custom animated pixel-art digital name tag that each participant edits.",
+            "The OpenAI ImageGenCam reference is a four-part kit: a Raspberry Pi Zero 2 W, a Pimoroni Display HAT Mini, a PiSugar 3, and a 3D-printed shell. It asks people to assemble and boot a mini Linux computer. Those parts were hard to source in time, and that setup was too heavy for a 3-hour class.",
+            "I re-architected the camera around one sourceable all-in-one module: the Waveshare ESP32-S3-Touch-LCD-2-C, with camera, touch screen, microSD, and LiPo battery on a single board. It turns on like a phone and runs right away.",
+            "Moving a Linux AI-camera pipeline onto a small microcontroller takes more than a board swap. I wrote dedicated firmware from scratch, then built and open-sourced it. The board can take a photo, send it through Gemini, and show the new picture on its own screen.",
+            "I made two firmwares for the same board on purpose. esp32-nanobanana-cam is the Gemini AI camera: OFF, CRYN for crayon, GHBL for a Ghibli-like look, and WATR for watercolor. esp32-namepad is a digital name badge people can personalize right away. The split let every participant make something of their own without getting worn out by breadboard wiring.",
           ],
         },
       },
       {
         heading: {
-          ko: "워크숍 설계 — AI 코딩 에이전트와 리믹스 템플릿",
-          en: "Workshop design — AI coding agent and remixable templates",
+          ko: "워크숍 설계 — 팀에 맞춘 AI 작업 방식",
+          en: "Workshop design — an AI workflow that fits the team",
         },
         body: {
           ko: [
-            "PRAG는 이미 Google Workspace를 쓰고 있어서, AI 코딩 에이전트로 Google Antigravity를 골랐다. 참가자가 익숙한 환경에서 바로 펌웨어를 고칠 수 있게 하려는 선택이었다.",
-            "현장에서 바로 리믹스할 수 있도록 오픈소스 템플릿 두 개를 GitHub에 올려 두었다. esp32-nanobanana-cam은 ESP32-S3 AI 생성 이미지 카메라 템플릿이고, esp32-namepad는 ESP32-S3 맞춤 디지털 네임패드 / 픽셀 아트 배지 템플릿이다. 참가자는 AI 코딩 에이전트와 대화하며 펌웨어를 바꿨다.",
-            "수업의 우선순위는 빠른 창작 속도, 개인 표현, 그리고 실제로 만들어 보는 재미였다. 팀이 작은 AI 물리 디바이스를 탐색하게 돕는다는 목표를, 설명보다 손에 남는 결과로 맞추려 했다.",
+            "PRAG는 이미 Google Workspace로 일한다. 그래서 AI 코딩 도구로 Google Antigravity를 골랐다. 새 개발 환경을 처음부터 배우게 하지 않고, 팀이 이미 쓰는 구글 계정 흐름 안에서 펌웨어를 바꿔 보게 하려는 선택이었다.",
+            "여기에 GitHub에 올려 둔 템플릿 두 개를 바로 열어 쓰게 했다. 개발자가 아닌 팀원도 AI 코딩 도구에게 말로 요청하며 카메라 스타일과 명찰 그림을 고칠 수 있었다. 문법을 오래 설명하기보다, 자기 결과물이 빨리 바뀌는 경험을 먼저 주게 설계했다.",
           ],
           en: [
-            "PRAG already uses Google Workspace, so Google Antigravity was the AI coding agent. Participants could remix firmware in an environment they already knew how to open.",
-            "Two remixable open-source templates were published on GitHub so the room could start immediately: esp32-nanobanana-cam, an ESP32-S3 AI generative-image camera template, and esp32-namepad, an ESP32-S3 custom digital namepad / pixel-art badge template. Participants changed the firmware by talking to the coding agent.",
-            "The class was designed for fast creative momentum, personal expression, and genuine excitement. That was the practical way to meet the client's goal: help the team explore small AI-powered physical devices by making one.",
+            "PRAG already works in Google Workspace, so I chose Google Antigravity as the AI coding tool. The team could remix firmware inside a Google-account workflow they already use, without learning a new developer setup first.",
+            "I paired that with the two GitHub templates, ready to remix. Teammates who do not write code could ask the AI coding agent, in plain language, to change a camera style or a name-badge drawing. The class was built so people felt ownership quickly, by changing a working device instead of starting from a blank file.",
           ],
         },
       },
@@ -147,12 +149,12 @@ const PROJECTS = [
         heading: { ko: "결과", en: "Outcome" },
         body: {
           ko: [
-            "참가자 전원이 동작하는 휴대용 AI 생성 이미지 카메라와, 자기만의 애니메이션 픽셀 아트 디지털 명찰을 만들어 가져갔다. 재활용 플라스틱을 제조하던 팀에게는 피지컬 컴퓨팅과 AI 시제품을 처음부터 끝까지 통과한 첫 경험이었다.",
-            "원 폼팩터로는 부품과 리눅스 설정이 수업을 막을 상황이었다. 그래서 부품 소싱, ESP32-S3 아키텍처, 시제품 펌웨어, AI 에이전트 워크숍이 한 작업으로 이어졌다. 보드를 고르는 일부터 수료 후 기기를 들고 나가는 일까지가 범위였다.",
+            "이번 작업은 가능 여부 확인부터 부품 수급, ESP32-S3 맞춤 펌웨어, 3시간 핸즈온 워크숍까지 한 흐름으로 진행했다. 참가자 전원이 배터리로 동작하는 AI 카메라와 자기만의 픽셀 아트 명찰을 만들어 가져갔다.",
+            "수업이 끝난 뒤 참가자들은 완성한 ESP32-S3 카메라를 들고 WAPLACE PRAG 안팎을 걸어 다니며, 그 자리에서 Gemini가 다시 그린 그림을 남겼다. 아래 샘플 갤러리가 그때 찍은 결과다.",
           ],
           en: [
-            "Every participant built and took home a working handheld AI generative-image camera and their own custom animated pixel-art digital name tag. For a recycled-plastic manufacturing team, it was a first end-to-end physical computing and AI prototyping experience.",
-            "The original form factor would have stopped the class on parts and Linux setup. Parts sourcing, the ESP32-S3 architecture, the prototype firmware, and the AI-agent workshop therefore stayed one job. The scope ran from choosing the board to walking out with a finished device.",
+            "I carried the work from the first feasibility check through parts sourcing, custom ESP32-S3 firmware, and the 3-hour hands-on workshop. Every participant left with a battery-powered AI camera and a pixel-art name badge of their own.",
+            "After the build, people walked around WAPLACE PRAG and outside with those cameras and captured Gemini-generated artwork on the spot. The sample gallery below is from that walk.",
           ],
         },
       },
@@ -197,10 +199,10 @@ const PROJECTS = [
         },
         {
           time: { ko: "30분", en: "30 min" },
-          title: { ko: "디자인 & 빌드", en: "Design & Build" },
+          title: { ko: "현장 테스트 & 공유", en: "Live test & showcase" },
           body: {
-            ko: "완성한 기기 프로토타이핑과 테스트",
-            en: "Prototyping and testing finished devices",
+            ko: "완성한 기기 현장 테스트 및 결과 공유",
+            en: "Live device testing and team showcase",
           },
         },
       ],
@@ -300,15 +302,27 @@ const PROJECTS = [
     ],
     learned: {
       ko: [
-        "공개된 메이커 키트가 있어도, 부품을 기한 안에 구할 수 없거나 리눅스 설정이 수업 시간을 먹으면 워크숍이 성립하지 않는다. 보드를 다시 고르는 일이 커리큘럼의 첫 단계였다.",
-        "피지컬 컴퓨팅이 처음인 팀에게는 배선 디버깅보다, 전원을 켜고 올리고 화면에서 바로 확인되는 일체형 보드가 180분 안에 끝나는 단위였다.",
-        "동작하는 템플릿을 먼저 주고 AI 코딩 에이전트로 리믹스하게 하면, 문법 설명보다 개인 표현이 먼저 나온다. 그게 작은 AI 물리 디바이스를 탐색하게 하는 가장 빠른 길이었다.",
+        "공개된 키트가 좋아 보여도, 팀이 실제로 구하고 켤 수 있는 구성인지부터 확인해야 한다. 가능성 검토가 시제품의 첫 단계다.",
+        "하드웨어가 처음인 팀에게는 배선 연습보다, 전원을 켜면 바로 결과가 보이는 기기가 자신감을 만든다.",
+        "동작하는 템플릿과, 팀이 이미 쓰는 도구를 함께 주면 사람들은 설명보다 먼저 자기 결과물을 고치기 시작한다.",
       ],
       en: [
-        "A published maker kit still fails the class if the parts cannot be sourced in time, or if Linux setup eats the hours in the room. Choosing the board again was the first curriculum step.",
-        "For a team new to physical computing, an all-in-one board that powers on, flashes, and shows a result on its own screen is a unit that can finish inside 180 minutes.",
-        "Handing over a working template and letting people remix it with an AI coding agent gets to personal expression faster than a syntax lesson. That was the shortest path into small AI-powered physical devices.",
+        "A published kit is only a starting point. The first prototype step is checking whether the team can actually source it and turn it on.",
+        "For a team new to hardware, confidence comes from a device that shows a result as soon as it powers on.",
+        "A working template, plus tools the team already uses, gets people editing their own result before a long explanation.",
       ],
+    },
+    cta: {
+      heading: {
+        ko: "함께 만들어 볼까요?",
+        en: "Want to build something together?",
+      },
+      body: {
+        ko: "AI 하드웨어 시제품 R&D나 팀 핸즈온 워크숍이 필요하시면 편하게 연락 주세요.",
+        en: "If your team wants AI hardware prototyping R&D or a custom hands-on workshop, write anytime.",
+      },
+      label: { ko: "메일 보내기", en: "Send an email" },
+      url: "mailto:admin@cowcowwow.kr",
     },
     references: {
       heading: {

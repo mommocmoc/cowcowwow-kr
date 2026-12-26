@@ -74,6 +74,7 @@
         ${section(esc(I18N.s("block_stack")), list(t(p.stack)))}
         ${section(esc(I18N.s("block_learned")), list(t(p.learned)))}
         ${references(t(p.references))}
+        ${cta(t(p.cta))}
       </div>
 
       <nav class="detail-nav">${prevNext(p)}</nav>
@@ -224,6 +225,15 @@
   function references(block) {
     if (!block || !block.items || !block.items.length) return "";
     return `<section class="block"><h2>${esc(block.heading)}</h2>${linksHtml(block.items)}</section>`;
+  }
+
+  function cta(block) {
+    if (!block || !block.url) return "";
+    return `<section class="detail-cta">
+      ${block.heading ? `<h2>${esc(block.heading)}</h2>` : ""}
+      ${block.body ? `<p>${esc(block.body)}</p>` : ""}
+      <a href="${attr(block.url)}">${esc(block.label || block.url)}</a>
+    </section>`;
   }
 
   function clientBadge(client) {

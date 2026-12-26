@@ -545,6 +545,36 @@ a.client-badge:hover { border-color: var(--fg); background: var(--bg-soft); }
 .curriculum-title { display: block; font-weight: 600; }
 .curriculum-item p { margin: 0.2rem 0 0; color: var(--fg-dim); }
 
+.detail-cta {
+  margin: 0.5rem 0 2rem;
+  padding: 1.25rem 1.35rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-soft);
+}
+.detail-cta h2 {
+  margin: 0 0 0.45rem;
+  font-size: 1.05rem;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--fg);
+}
+.detail-cta p {
+  margin: 0 0 0.9rem;
+  color: var(--fg-dim);
+}
+.detail-cta a {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.4rem 1rem;
+  font-size: 0.9rem;
+  text-decoration: none;
+  color: var(--fg);
+}
+.detail-cta a:hover { border-color: var(--fg); }
+
 .detail-nav {
   display: grid;
   grid-template-columns: 1fr auto 1fr;

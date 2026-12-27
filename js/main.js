@@ -1,4 +1,4 @@
-// Main page: render featured live work, then the archive, with "motion on intent".
+// Main page: render featured Work, then R&D, with "motion on intent".
 //   Desktop (hover-capable): poster by default; the hovered card plays.
 //   Touch (no hover): only the card nearest the viewport center plays.
 //   Reduced motion: poster only, with native controls.

@@ -238,8 +238,8 @@
     return `<section class="block"><h2>${esc(block.heading)}</h2>${linksHtml(block.items)}</section>`;
   }
 
-  // Featured work shares one inquiry CTA. A project may still override it
-  // (PRAG keeps its workshop-specific copy). Archive pages stay quiet unless
+  // Work pages share one inquiry CTA. A project may still override it
+  // (PRAG keeps its workshop-specific copy). R&D pages stay quiet unless
   // they declare their own `cta`.
   function projectCta(project) {
     if (project.cta) return t(project.cta);

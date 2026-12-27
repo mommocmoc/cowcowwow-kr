@@ -21,7 +21,7 @@
 //    stack     array of tech used
 //    learned   array of takeaways
 //    links     array of { label, url } — optional
-//    featured  true for live flagship work shown above the archive
+//    featured  true for Work shown above the R&D section
 //    live      URL of a running product — optional; cards get a Try Live link
 //    demo      true when the detail page has an in-page interactive demo
 //    cardTitle optional name shown on the main-page card
@@ -639,26 +639,27 @@ const PROJECTS = [
   {
     id: "teachable-arm-2019",
     year: 2019,
+    featured: true,
     demo: true,
     title: "Teachable Arm",
     summary: {
-      ko: "설치도 코딩도 없이 교사가 몇 분 만에 AI를 학습시킬 수 있는 브라우저 기반 머신러닝 앱과 로봇 팔 키트.",
-      en: "A browser-based machine-learning app and robot-arm kit that let teachers train an AI in minutes — no install, no code.",
+      ko: "과학창의재단 STEAM 교육 프로그램 연구 결과물. 설치도 코딩도 없이 교사가 몇 분 만에 AI를 학습시킬 수 있는 브라우저 기반 머신러닝 앱과 로봇 팔 키트.",
+      en: "A research output from the Korea Foundation for the Advancement of Science and Creativity (KOFAC) STEAM education program: a browser-based machine-learning app and robot-arm kit that let teachers train an AI in minutes — no install, no code.",
     },
     poster: "media/2019-teachable-arm.jpg",
     video: "media/2019-teachable-arm.mp4",
     role: {
-      ko: "크리에이티브 테크놀로지스트 · AI/로보틱스 교육 연구 (아트센터 나비, 한국과학창의재단 융합인재교육 사업)",
-      en: "Creative Technologist · AI/Robotics Education Researcher (Art Center Nabi, KOFAC STEAM program)",
+      ko: "크리에이티브 테크놀로지스트 · AI/로보틱스 교육 연구 (아트센터 나비, 과학창의재단 STEAM 교육 프로그램)",
+      en: "Creative Technologist · AI/Robotics Education Researcher (Art Center Nabi, KOFAC STEAM education program)",
     },
     background: {
       ko: [
-        "2019년 아트센터 나비에서 AI·로보틱스 융합 교육 프로그램을 개발했다. 'AI 로봇 팔과 함께 춤을'처럼 학생이 비전 모델을 학습시키면 로봇 팔이 동작으로 응답하는 수업이었다. 시범 수업에서 매번 벽에 부딪힌 것은 학생이 아닌 교사들이었다. 수업을 시작하기도 전에 설치와 환경 설정, 복잡한 배선 문제로 애를 먹었다.",
+        "Teachable Arm은 과학창의재단 STEAM 교육 프로그램 연구 결과물이다. 2019년 아트센터 나비에서 AI·로보틱스 융합 교육 프로그램을 개발했다. 'AI 로봇 팔과 함께 춤을'처럼 학생이 비전 모델을 학습시키면 로봇 팔이 동작으로 응답하는 수업이었다. 시범 수업에서 매번 벽에 부딪힌 것은 학생이 아닌 교사들이었다. 수업을 시작하기도 전에 설치와 환경 설정, 복잡한 배선 문제로 애를 먹었다.",
         "이 문제를 해결하고자 Teachable Arm을 제작했다. 구글 Teachable Machine의 컨셉을 접목한 웹 앱과 하드웨어 키트 조합이다. 교사가 크롬 브라우저를 열고 웹캠으로 세 가지 이미지 클래스를 실시간 학습시키면, 해당 모델이 WebUSB를 통해 마이크로비트와 연결된 3축 서보 로봇 팔을 즉시 구동한다. 별도 설치 없이 브라우저 자체가 하나의 완결된 개발 환경이 된다.",
         "이 키트 덕분에 AI 수업은 소프트웨어 설치와의 씨름에서 '손을 흔들면 로봇 팔이 춤추는' 직관적인 경험으로 탈바꿈했다. 교사의 수업 준비 시간은 절반 이하로 줄었고, 9개 학교 706명의 초·중학생을 대상으로 활발히 활용되었다.",
       ],
       en: [
-        "In 2019 I was developing AI·robotics STEAM programs at Art Center Nabi — sessions like 'Dancing with an AI Robot Arm', where students train a vision model and a robot arm answers with movement. The pilot classes had one recurring failure mode, and it wasn't the students: teachers hit a wall of installs, environments, and wiring before class even started.",
+        "Teachable Arm is a research output from the Korea Foundation for the Advancement of Science and Creativity (KOFAC) STEAM education program. In 2019 I was developing AI·robotics STEAM programs at Art Center Nabi — sessions like 'Dancing with an AI Robot Arm', where students train a vision model and a robot arm answers with movement. The pilot classes had one recurring failure mode, and it wasn't the students: teachers hit a wall of installs, environments, and wiring before class even started.",
         "So we built Teachable Arm: a web app inspired by Google's Teachable Machine, paired with a hardware kit. A teacher opens Chrome, trains three image classes on the webcam in real time — hands, poses, whatever the class invents — and the model drives a 3-axis servo robot arm through micro:bit over WebUSB. Nothing to install; the browser is the whole toolchain.",
         "The kit turned 'AI class' from a software-setup ordeal into show-your-hand-and-the-arm-dances. Teacher onboarding time dropped by more than half, and the program scaled to 706 elementary and middle-school students across 9 schools.",
       ],
@@ -730,22 +731,26 @@ const PROJECTS = [
   {
     id: "pose-play-music-2020",
     year: 2020,
+    featured: true,
+    live: "https://pose-play-music.cowcowwow.kr",
     title: "Pose Play Music",
     summary: {
-      ko: "포즈로 음악을 연주하는 웹 악기. 참가자가 각자 학습시킨 포즈 모델을 들고 접속하면, 서로의 연주가 실시간으로 한 화면에 모인다.",
-      en: "A web instrument you play with your posture. Each participant arrives with a pose model they trained themselves, and everyone's playing lands on one shared screen in real time.",
+      ko: "포즈로 음악을 연주하는 웹 악기. 아트센터나비 ‘닥터 퓨처’와 한국문화예술진흥원 ‘드림아트랩 4.0’ 미디어아트 교육에 사용했다. 참가자가 각자 학습시킨 포즈 모델을 들고 접속하면, 서로의 연주가 실시간으로 한 화면에 모인다.",
+      en: "A web instrument you play with your posture, used in Art Center Nabi's \"Dr. Future\" and Arts Council Korea's \"Dream Art Lab 4.0\" media art education programs. Each participant arrives with a pose model they trained themselves, and everyone's playing lands on one shared screen in real time. The live app is in Korean (Korean UI).",
     },
     role: {
-      ko: "크리에이티브 테크놀로지스트 · 프로그램 설계 및 개발 (아트센터 나비 〈닥터 퓨처 스튜디오〉)",
-      en: "Creative Technologist · Program design and development (Art Center Nabi, Dr. Future Studio)",
+      ko: "크리에이티브 테크놀로지스트 · 프로그램 설계 및 개발 (아트센터나비 ‘닥터 퓨처’, 한국문화예술진흥원 ‘드림아트랩 4.0’)",
+      en: "Creative Technologist · Program design and development (Art Center Nabi, Dr. Future; Arts Council Korea, Dream Art Lab 4.0)",
     },
     background: {
       ko: [
+        "아트센터나비 ‘닥터 퓨처’와 한국문화예술진흥원 ‘드림아트랩 4.0’ 미디어아트 교육 프로그램에서 이 악기를 사용했다.",
         "AI를 다루는 수업은 대개 화면 앞에 앉은 채로 끝난다. 모델이 무엇을 하고 있는지 눈에 보이지 않으니 학생에게 남는 것은 정확도가 올랐다는 숫자뿐이다. 머리로 이해시키는 대신 몸으로 겪게 하면 어떨까 하는 생각에서 출발했다.",
         "Pose Play Music은 웹캠 앞에 선 사람의 자세를 최대 여덟 개까지 분류해 자세마다 다른 음을 내는 악기다. 참가자는 Teachable Machine에서 자기 몸으로 포즈를 학습시킨 뒤 그 모델의 공유 URL을 접속 화면에 붙여 넣는다. 남이 만들어 둔 악기를 받아 쓰는 것이 아니라, 각자 자기 몸에 맞춘 악기를 들고 들어오는 셈이다.",
         "여기에 서버를 붙여 혼자 놀다 끝나지 않게 했다. Feathers와 Socket.IO로 접속자 전원의 현재 포즈를 주고받아, 누가 지금 어떤 자세를 취하고 있는지가 모두의 화면에 함께 뜬다. 개인 악기 여러 대가 모이면 합주가 된다.",
       ],
       en: [
+        "The instrument was used in Art Center Nabi's \"Dr. Future\" and Arts Council Korea's \"Dream Art Lab 4.0\" media art education programs. The live app is in Korean (Korean UI).",
         "Most AI classes end with everyone still sitting in front of a screen. The model's work is invisible, so what the student takes away is a number that went up. I wanted to start somewhere else: let them feel the model instead of being told about it.",
         "Pose Play Music sorts the posture of whoever stands in front of the webcam into as many as eight classes, and gives each one its own note. Participants train the poses on their own bodies in Teachable Machine, then paste that model's share URL into the login screen. Nobody is handed a finished instrument — each person walks in carrying one fitted to their own body.",
         "A server keeps it from being a solitary toy. Feathers and Socket.IO pass every connected player's current pose around, so who is holding which posture right now shows up on everyone's screen. Enough personal instruments in one room make an ensemble.",
@@ -808,6 +813,10 @@ const PROJECTS = [
       ],
     },
     links: [
+      {
+        label: { ko: "라이브 체험", en: "Try Live (Korean UI)" },
+        url: "https://pose-play-music.cowcowwow.kr",
+      },
       { label: "GitHub", url: "https://github.com/mommocmoc/pose-play-music" },
     ],
   },
@@ -815,7 +824,6 @@ const PROJECTS = [
     id: "smileface-2022",
     year: 2022,
     yearLabel: "2017–2024",
-    featured: true,
     demo: true,
     live: "https://smileface-arcade.cowcowwow.kr/",
     tags: {
@@ -964,7 +972,6 @@ const PROJECTS = [
   {
     id: "say-00-cam-2026",
     year: 2026,
-    featured: true,
     live: "https://say-00-cam.cowcowwow.kr/",
     tags: {
       ko: ["음성 AI", "카메라", "에이전트"],
